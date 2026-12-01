@@ -70,7 +70,13 @@ Requires [just](https://just.systems) and [uv](https://docs.astral.sh/uv/).
 
 4. **Start sessions from the repo root.** The load-on-demand files are referenced relative to the consumer repo root, so launch `claude` there, not a subdirectory. Worth repeating in each consumer repo's README.
 
-5. **First run.** Accept Claude Code's external-import dialog for `@.fieldkit` - declining permanently disables it. Verify with `/memory`: your own `CLAUDE.md`, the kit's `KIT.md`, and the convention files should show as loaded.
+5. **First run.** Accept Claude Code's external-import dialog for `@.fieldkit` - declining permanently disables it. Then verify with `/memory`: your own `CLAUDE.md`, the kit's `KIT.md`, and any convention file you import should show as loaded.
+
+   Check this even if no dialog appeared. Some Claude Code versions (seen on 2.1.333) never ask about an import that reaches the kit through the symlink: they load your `CLAUDE.md` without `KIT.md` and say nothing. To get the dialog:
+
+   1. Add the line `@<absolute path to the kit>/conventions/git.md` to `CLAUDE.local.md` at the consumer repo root, creating the file if needed.
+   2. Start `claude` there and choose "Yes, allow external imports". The approval is stored for the project.
+   3. Remove that line, or the file if it held nothing else, then start `claude` again and check that `/memory` lists `KIT.md`.
 
 ## Planning a change
 
