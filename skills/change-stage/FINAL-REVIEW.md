@@ -4,7 +4,7 @@ Reached from [SKILL.md](SKILL.md) when every stage of a change built in stages i
 
 Record rows here go in the change's issue record, carried forward with the planning rows, the offer included, whether made here or by `GATE.md` "Approved" step 7. Write it ("Writing the record" in `skills/change-stage/GATE.md`) at each stop: the offer, the findings reported, the close.
 
-Brief's Not yet specified still holds work: tell the reviewer and stop; the change has stages left to plan.
+Brief's Not yet specified still holds work: tell the reviewer, write the record ("Writing the record" in `skills/change-stage/GATE.md`), and stop; the change has stages left to plan.
 
 Reviewer has not asked for the final review: offer it, saying what it would read, its size, the agent and effort proposed ("Sizing a suggestion" in `skills/change-stage/GATE.md`) and why that is or is not worth it for this change; ask whether to close the change; write the record ("Writing the record" in `skills/change-stage/GATE.md`); stop. Close it on their yes, writing the record ("Writing the record" in `skills/change-stage/GATE.md`).
 
@@ -14,7 +14,7 @@ When they ask for it:
 2. Dispatch fresh agents, at the agent and effort proposed or the reviewer's change, over those diffs, with the brief's requirements, one per direction: requirements unmet; things built that no requirement asked for; requirements no test holds. A fourth reads them against the repo's conventions.
 3. Re-read every issue the change cites in code, comments and docs: open, and about the thing cited.
 4. Reproduce each finding, then triage: one more stage to fix it, or an issue to file.
-5. Post the findings on the change's issue under `## Final review`, with anything the change showed the process got wrong. Where a mechanical check would have caught a mistake, propose the check. With them, from the records: reviews suggested, run as proposed, run changed, declined, said enough and not addressed; the models and efforts that did the work; `no record` for a stage with none. An answer still `awaiting` on a closed stage or in a planning row counts as not addressed: `merge` alone never updates a record.
+5. Post the findings on the change's issue under `## Final review`, with anything the change showed the process got wrong. Where a mechanical check would have caught a mistake, propose the check. With them, from the records: reviews suggested, run as proposed, run changed, declined, said enough and not addressed; the models and efforts that did the work; `no record` for a stage with none. This final review's own suggestion counts as run. An answer still `awaiting` on a closed stage or in a planning row counts as not addressed: `merge` alone never updates a record.
 6. Tell the reviewer what is left: each stage proposed and each issue to file, or that nothing is. On their yes to a stage, add it to the brief with its comment and create its sub-issue. Nothing left: ask whether to close the change, close it on their yes. Write the record ("Writing the record" in `skills/change-stage/GATE.md`) once reported, and again at the close.
 
 Done when every requirement in the brief has been reported as met with a named test, or as a finding, and the reviewer has been asked.

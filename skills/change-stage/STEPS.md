@@ -14,7 +14,7 @@ A *fresh* agent is a subagent given only what is listed here, nothing from this 
    - each `Done when` that running or looking at something could not check;
    - each step that breaks the stage rules ("Stages" and "A stage's issue");
    - anything a builder from the steps alone would have to guess.
-2. Reproduce each finding, then triage it: fix it by editing `## Steps`; edit it into the later stage that will handle it, with a comment there saying so; or list it as an issue to file.
+2. Reproduce each finding, then triage it: fix it by editing `## Steps`; edit it into the later stage that will handle it, with a comment there saying so; list it as an issue to file; or reject it with the reason.
 3. Comment the findings and outcomes on the stage's issue as `## Review findings` ("Review"), `No findings.` when there are none. A round that fixed anything then comments what changed and posts `Steps ready` again, which voids older approvals and older `at steps` endings ("A stage's issue").
 4. Show the reviewer each finding with its outcome. Look for an `at steps` ending newer than the newest `Steps ready` ("What is said at a gate"): one governs, so suggest nothing. Otherwise close the stop as "Review", "When it is offered" says: a fix is worth a suggested review, named with its size, reason, agent and effort ("Sizing a suggestion" in `GATE.md`), or say in one line that none is. Say what has not been reviewed. Write the record ("Writing the record" in `GATE.md`). Stop.
 
@@ -42,4 +42,4 @@ Suggest no review. A decline, if the same message made one, was posted first, af
 1. Edit `## Steps` in the stage's issue.
 2. Comment what changed and why.
 3. Post `Steps ready` again, which voids older approvals and older `at steps` endings.
-4. Close the stop with a suggested review of the steps, sized as above, or one line saying none is worth running; an `at steps` ending posted after this `Steps ready` governs and suggests nothing. Say what has not been reviewed. Write the record ("Writing the record" in `GATE.md`). Stop, unless the message also gave the word to build: then post it and build (the opening paragraph).
+4. Close the stop with a suggested review of the steps, sized as above, or one line saying none is worth running; an `at steps` ending posted after this `Steps ready` governs and suggests nothing. Say what has not been reviewed. Message also gave the word to build: post it and build (the opening paragraph), the record written by "The word to build" step 2. Else write the record ("Writing the record" in `GATE.md`), stop.

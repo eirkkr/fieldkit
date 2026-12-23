@@ -11,11 +11,11 @@ A *fresh* agent is a subagent given only what is listed here, nothing from this 
 1. Run what the reviewer asked for: the skills they named, else the axes of "Review" they chose, each as a fresh agent, in parallel, at the agent and effort proposed or the reviewer's change ("Sizing a suggestion").
    - **Conventions.** Give it `git diff origin/<default>...HEAD` and the repo's convention docs. It reports each place the diff breaks one, and each thing a person will read that is not in plain words.
    - **Requirements.** Give it the same diff, the stage's steps and the brief's requirements. It reports each requirement the stage claims and misses, each with no test behind it, and each thing built that none asked for.
-2. Reproduce each finding, then triage: fix it here as a commit; edit it into the later stage that will handle it, with a comment there saying so; or list it as an issue to file.
+2. Reproduce each finding, then triage: fix it here as a commit; edit it into the later stage that will handle it, with a comment there saying so; list it as an issue to file; or reject it with the reason.
 3. Comment the findings and outcomes on the PR as `## Review findings` ("Review"), `No findings.` when there are none, so every round leaves its comment; rewrite the Review line from the comments ("The PR body").
 4. `gh pr checks --watch`. Show the reviewer the findings and outcomes, then close the stop as "Review", "When it is offered" says, looking for the newest ending comment on the PR ("What is said at a gate"): a fix made here is what a suggested review would read, named with its size, reason, agent and effort ("Sizing a suggestion"). Write the record ("Writing the record"). Stop.
 
-Done when every finding has one of those three outcomes, the round has its comment and the full check passes.
+Done when every finding has one of those outcomes, the round has its comment and the full check passes.
 
 ## Sent back
 
@@ -42,7 +42,7 @@ Any clear yes is approval, and the word to merge, unless another stage waits for
 
 1. Write down what the gate decided ("What is said at a gate"): on the PR; in the brief with its comment if the plan changed; in an ADR committed to the stage's branch if it outlasts the change. Rewrite the PR body's Review line from the comments ("The PR body"), so a run that died after an ending still merges with it recorded.
 2. File the issues the reviewer said yes to.
-3. Merge through the `merge` skill. Step 1's ADR commit is the only push the approval survives: the approved sha is the head it leaves. A fix the reviewer asked for is not that push.
+3. Merge through the `merge` skill. Step 1's ADR commit is the only push the approval survives: the approved sha is the head it leaves. A fix the reviewer asked for is not that push. `merge` stops without merging: write the record ("Writing the record") first.
 
 Change of one pull request: the merge closes the change. Write the record ("Writing the record"), report the merge, stop.
 
@@ -94,8 +94,9 @@ Form, columns and answers: "The record" in `conventions/specs.md`. At each stop,
 
 Main agent only. A subagent returns its result; the agent that dispatched it writes the row, with the model and effort it passed, `not known` where it passed none. Own work: `model` is the ID the session states, `effort` the harness level, `not known` where the session states none.
 
-1. Read the newest record on the issue the rows belong to: in `gh issue view <n> --json comments`, first line `## Record`, `isMinimized` false, `authorAssociation` `OWNER`, `MEMBER` or `COLLABORATOR`. None: start one.
-2. Carry it forward. Add rows for the work, suggestions and reviews since. Work with no row (a step's commit or a fix in `git log`) goes in as `not recorded`.
-3. Update answers: an ending or a review run answers its `awaiting` row; an approval or a send-back that does not answer one turns it to `not addressed`.
-4. Post it whole (`gh issue comment <n> --body-file -`).
-5. Hide the one before it, with the command in "Approved" step 5. Refused: tell the reviewer; the newest still governs.
+1. Rows for two issues (the last stage's approval: the stage's and the change's): steps 2-6 for each.
+2. Read the newest record on the issue the rows belong to: in `gh issue view <n> --json comments`, first line `## Record`, `isMinimized` false, `authorAssociation` `OWNER`, `MEMBER` or `COLLABORATOR`. None: start one.
+3. Carry it forward. Add rows for the work, suggestions and reviews since. Then reconcile, for what an earlier run left with no row: a step's commit or a fix in `git log` goes in as `not recorded`; a `## Review findings` or `## Final review` comment on the issue or its PR goes under reviews run, `not recorded` where the comment does not say, and answers its `awaiting` row (`ran changed` where the comment shows another agent or effort); an ending comment answers its row.
+4. Update answers: an ending or a review run answers its `awaiting` row; an approval or a send-back that does not answer one turns it to `not addressed`.
+5. Post it whole (`gh issue comment <n> --body-file -`).
+6. Hide the one before it, with the command in "Approved" step 5. Refused: tell the reviewer; the newest still governs.

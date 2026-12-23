@@ -23,6 +23,6 @@ Why the choices above:
 
 - Every stop posts one more comment and hides the one before.
 - A pull request merged through `merge` alone leaves its record as it was. The final review counts an unanswered suggestion on a closed stage as not addressed; a change of one pull request has no final review, so nothing corrects its record.
-- The record is the agent's own account, and nothing checks it. An effort reads `not known` where the session states no harness level.
+- The record is the agent's own account, and nothing checks it. An effort reads `not known` where the session states no effort level.
 - Stages built before this have no record, and a final review says so.
 - Where hiding a comment is refused, older records stay visible. The newest still governs.
