@@ -648,8 +648,8 @@ def credited_authors(pr_author, commit_authors, text):
     A credit counts only in the message's last paragraph, and only when every
     line of it is a trailer, as git reads them. An author with no login gets
     no line, as git.md says. Logins compare without regard to case, as
-    GitHub's do. `pr view` names a bot `app/<name>` as a PR's author and
-    `<name>[bot]` as a commit's: the two are one account.
+    GitHub's do. A PR author `app/<name>` and a commit author `<name>[bot]`,
+    as `pr view` names most bots, are one account.
     """
     last = re.split(r"\n[ \t]*\n", text.strip())[-1]
     trailers = last if all(_TRAILER_LINE.fullmatch(line) for line in last.splitlines()) else ""
