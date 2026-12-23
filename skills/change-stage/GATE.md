@@ -56,7 +56,7 @@ Change built in stages, carry on:
    ```
 
 6. Report the stage has merged. Something under the brief's Not yet specified can now be said in a line: propose it as a stage; on the reviewer's yes, add it to the brief with its comment and create its sub-issue.
-7. That was the last stage: offer the final review ("The final review") with its size, agent and effort ("Sizing a suggestion"), ask whether to close the change.
+7. That was the last stage: offer the final review ("The final review") with its size, agent and effort ("Sizing a suggestion"), ask whether to close the change. The offer is a row in the change's issue record ([FINAL-REVIEW.md](FINAL-REVIEW.md)).
 
 Write the record ("Writing the record"), before stopping or before the next stage.
 

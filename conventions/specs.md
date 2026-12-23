@@ -176,6 +176,7 @@ An `answer` is one of:
 A change built in stages can be read once more as a whole when its last stage has merged, for what no single stage shows. It is offered then, with the question of whether to close the change. A change of one pull request has none: its one PR is the whole change, and closes it.
 
 - Fresh agents read the diffs of the change's stages together, against the repo's conventions and in three directions: requirements unmet, things built that no requirement asked for, and requirements no test holds.
+- It reads the records ("The record") and reports how many reviews were suggested, run as proposed, run changed, declined, said enough and not addressed, and which models and efforts did the work. A stage with no record is reported as `no record`.
 - Every issue the change cites - in code, comments and docs - is re-read: still open, and still about the thing cited.
 - The findings are a comment on the change's issue whose first line is `## Final review`. So is anything the change showed the process got wrong, and where a mechanical check could have caught the mistake, the check is proposed in place of another written rule.
 - A finding that needs fixing is proposed to the reviewer as one more stage, and built like any other when they ask for it.
