@@ -13,7 +13,7 @@ A *fresh* agent is a subagent given only what is listed here, nothing from this 
    - **Requirements.** Give it the same diff, the stage's steps and the brief's requirements. It reports each requirement the stage claims and misses, each with no test behind it, and each thing built that none asked for.
 2. Reproduce each finding, then triage: fix it here as a commit; edit it into the later stage that will handle it, with a comment there saying so; or list it as an issue to file.
 3. Comment the findings and outcomes on the PR as `## Review findings` ("Review"), `No findings.` when there are none, so every round leaves its comment; rewrite the Review line from the comments ("The PR body").
-4. `gh pr checks --watch`. Show the reviewer the findings and outcomes, then close the stop as "Review", "When it is offered" says, looking for the newest ending comment on the PR ("What is said at a gate"): a fix made here is what a suggested review would read, named with its size, reason, agent and effort ("Sizing a suggestion"). Stop.
+4. `gh pr checks --watch`. Show the reviewer the findings and outcomes, then close the stop as "Review", "When it is offered" says, looking for the newest ending comment on the PR ("What is said at a gate"): a fix made here is what a suggested review would read, named with its size, reason, agent and effort ("Sizing a suggestion"). Write the record ("Writing the record"). Stop.
 
 Done when every finding has one of those three outcomes, the round has its comment and the full check passes.
 
@@ -24,7 +24,7 @@ Any answer asking for something to change is this one. An ending that comes with
 1. Fix it on the stage's branch, as plain commits.
 2. Comment on the PR what was asked and what changed ("What is said at a gate"); bring the PR body up to date, its Review line rewritten from the comments ("The PR body").
 3. `gh pr checks --watch`.
-4. Show the reviewer what changed, then close the stop as "Review", "When it is offered" says, looking for the newest ending comment on the PR ("What is said at a gate"). A fix of more than wording is worth a suggested review, which reads the fix's diff and is named with its size, reason, agent and effort ("Sizing a suggestion"); a rewording is not. Stop.
+4. Show the reviewer what changed, then close the stop as "Review", "When it is offered" says, looking for the newest ending comment on the PR ("What is said at a gate"). A fix of more than wording is worth a suggested review, which reads the fix's diff and is named with its size, reason, agent and effort ("Sizing a suggestion"); a rewording is not. Write the record ("Writing the record"). Stop.
 
 ## A review ended
 
@@ -32,7 +32,7 @@ The reviewer declines the suggested reviews, or says no more is needed ("Review"
 
 1. Comment the ending on the PR, in the form and with the choice of text "What is said at a gate" gives.
 2. Rewrite the PR body's Review line from the comments ("The PR body").
-3. Suggest no review. Say what has not been reviewed, and stop.
+3. Suggest no review. Say what has not been reviewed, write the record ("Writing the record"), and stop.
 
 Done when the ending is a comment on the PR and the Review line carries it. A run that dies after step 1 is repaired by the next rewrite of the line, which recounts from the comments.
 
@@ -44,7 +44,7 @@ Any clear yes is approval, and the word to merge, unless another stage waits for
 2. File the issues the reviewer said yes to.
 3. Merge through the `merge` skill. Step 1's ADR commit is the only push the approval survives: the approved sha is the head it leaves. A fix the reviewer asked for is not that push.
 
-Change of one pull request: the merge closes the change. Report it, stop.
+Change of one pull request: the merge closes the change. Write the record ("Writing the record"), report the merge, stop.
 
 Change built in stages, carry on:
 
@@ -57,6 +57,8 @@ Change built in stages, carry on:
 
 6. Report the stage has merged. Something under the brief's Not yet specified can now be said in a line: propose it as a stage; on the reviewer's yes, add it to the brief with its comment and create its sub-issue.
 7. That was the last stage: offer the final review ("The final review") with its size, agent and effort ("Sizing a suggestion"), ask whether to close the change.
+
+Write the record ("Writing the record"), before stopping or before the next stage.
 
 Then stop, unless the approval also asked for the next stage: then start again at SKILL.md, step 1, which takes that stage up to its steps. The build waits for the reviewer's word to build (`STEPS.md`); the approval, and "carry on", are not that word.
 
