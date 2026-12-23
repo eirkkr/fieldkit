@@ -102,7 +102,7 @@ A stage is the smallest part of a larger change that leaves the default branch g
 - **One step, one commit.** Its subject ends with the stage and step it is, as `(2.3)`, so a stage picked up again can be matched against its steps. Its body says why, and anything the step needed that the steps did not foresee.
 - **A small fix outside the stage stays in the stage's files.** Where it is small (cheaper to fix than to file, or close to it) and lies in a file the stage already touches, it is its own commit with no step number, and the PR body's **Changed from the plan** names it. Anywhere else it becomes an issue ([ADR 059](../docs/decisions/059-small-findings-are-fixed-in-place.md)).
 - **Green before the PR opens.** The repo's full check passes, not its tests alone.
-- **Then a full stop: the gate.** The PR waits for the reviewer to approve it, send it back, ask for a review or end the review. Any clear yes is approval, and approval is the word to merge. Where one stage waits at its gate and another for the word to build, a bare yes, or an ending of the reviews that names neither, is answered by asking which. The next stage begins when it is asked for, on a branch cut from the default branch ([ADR 049](../docs/decisions/049-approval-does-not-start-the-next-stage.md)), and it stops after its steps until the reviewer's word to build ([ADR 076](../docs/decisions/076-a-stage-stops-after-its-steps.md)).
+- **Then a full stop: the gate.** The PR waits for the reviewer to approve it, send it back, ask for a review or end the review. Any clear yes is approval, and approval is the word to merge. Where one stage waits at its gate and another for the word to build, the agent asks which is meant by a bare yes, or by a `review` or an ending of the reviews that names neither. The next stage begins when it is asked for, on a branch cut from the default branch ([ADR 049](../docs/decisions/049-approval-does-not-start-the-next-stage.md)), and it stops after its steps until the reviewer's word to build ([ADR 076](../docs/decisions/076-a-stage-stops-after-its-steps.md)).
 - **What is sent back is fixed on the same branch and PR**, as plain commits. The steps stay as they were written.
 
 ### The PR body
@@ -129,8 +129,8 @@ The reviewer's ending of the review loop is written down too, as a comment namin
 | A published plan | the same with `at plan`, on the plan's issue |
 | A stage's steps | the same with `at steps`, on the stage's issue |
 
-- **Which governs.** The newest such comment from an `OWNER`, `MEMBER` or `COLLABORATOR` author, so a second ending replaces the first.
-- **Which text.** The reviewer's own word chooses it: `(declined)` for a no to the suggestions, `(no more needed)` for word that enough has run. Where the word does not say which, as "no more reviews" said before any round has run does not, the count decides: `(declined)` if no round has run, else `(no more needed)`.
+- **Which governs.** The newest such comment for that stop from an `OWNER`, `MEMBER` or `COLLABORATOR` author, so a second ending replaces the first.
+- **Which text.** The reviewer's own word chooses it: `(declined)` for a no to the suggestions, `(no more needed)` for word that enough has run. Where the word does not say which, the count decides: `(declined)` if no round has run, else `(no more needed)`. "No more reviews" is such a word.
 - **What counts as a round there.** At a plan, a `## Review findings` comment on its issue from an `OWNER`, `MEMBER` or `COLLABORATOR` author. At the steps stop, such a comment on the stage's issue posted after the first `Steps ready` (a change of one pull request keeps its plan's rounds on the same issue).
 
 ## Review
@@ -188,7 +188,7 @@ An `answer` is one of:
 A change built in stages can be read once more as a whole when its last stage has merged, for what no single stage shows. It is offered then, with the question of whether to close the change. A change of one pull request has none: its one PR is the whole change, and closes it.
 
 - Fresh agents read the diffs of the change's stages together, against the repo's conventions and in three directions: requirements unmet, things built that no requirement asked for, and requirements no test holds.
-- It first fills in each existing record from the comments it missed, then reads the records ("The record") and reports how many reviews were suggested, run as proposed, run changed, declined, said enough and not addressed, and which models and efforts did the work. An unanswered suggestion on a closed stage, or in planning, counts as not addressed. A stage with no record gets none, and is reported as `no record`.
+- It first adds to each existing record any review or ending that has a comment and no row, then reads the records ("The record") and reports how many reviews were suggested, run as proposed, run changed, declined, said enough and not addressed, and which models and efforts did the work. An unanswered suggestion on a closed stage, or in planning, counts as not addressed. A stage with no record gets none, and is reported as `no record`.
 - Every issue the change cites - in code, comments and docs - is re-read: still open, and still about the thing cited.
 - The findings are a comment on the change's issue whose first line is `## Final review`. So is anything the change showed the process got wrong, and where a mechanical check could have caught the mistake, the check is proposed in place of another written rule.
 - A finding that needs fixing is proposed to the reviewer as one more stage, and built like any other when they ask for it.

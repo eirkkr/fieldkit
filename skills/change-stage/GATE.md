@@ -84,7 +84,7 @@ Where the signals disagree, the larger size wins.
 
 The repo's reviews doc (the `## Reviews` heading in its `CLAUDE.md`, or the doc that heading points to) may say which model the cheaper and the stronger tiers are. Where it does not, the suggestion names the tier and the model you would pick for it. A review run through a skill with no model of its own to choose names the skill and the effort only.
 
-A skill with no effort setting is run by a subagent of the size's tier, and the effort is set when dispatching it, as this section names or the reviewer chose. A review's parallel axes count as one review, each run at the size's agent and effort.
+A review run through a skill names the skill and the effort it is run at. A skill with no effort setting is run by a subagent of the size's tier, and the effort is set when dispatching it, as this section names or the reviewer chose. A review's parallel axes count as one review, each run at the size's agent and effort.
 
 The sizes top out at high. The reviewer names `xhigh`, `max` or `code-review ultra`; none is proposed unasked.
 
@@ -96,10 +96,10 @@ Main agent only. A subagent returns its result; the agent that dispatched it wri
 
 1. Rows for two issues (the last stage's approval: the stage's and the change's): steps 2-6 for each.
 2. Read the newest record on the issue the rows belong to: in `gh issue view <n> --json comments`, first line `## Record`, `isMinimized` false, `authorAssociation` `OWNER`, `MEMBER` or `COLLABORATOR`. None: start one.
-3. Carry it forward. Add rows for the work, suggestions and reviews since. Then reconcile, for what an earlier run left with no row, from comments by `OWNER`, `MEMBER` or `COLLABORATOR` authors:
+3. Carry it forward. Add rows for the work, suggestions and reviews since; a review suggested again while its row is `awaiting` gets no second row. Then reconcile, for what an earlier run left with no row, from comments by `OWNER`, `MEMBER` or `COLLABORATOR` authors:
    - A step's commit or a fix in `git log` or the PR's commits, or a plan or steps fix a comment reports: a work row, `not recorded`.
    - A `## Review findings` or `## Final review` comment on the issue or its PR: a row under reviews run, `not recorded` where the comment does not say. It answers the `awaiting` row at its stop: `ran changed` where it shows another agent, model or effort, else `ran as proposed`.
    - An ending comment answers the `awaiting` rows at its stop.
-4. Update answers: an ending or a review run answers its `awaiting` row; an approval or a send-back that does not answer one turns it to `not addressed`.
+4. Update answers: an ending or a review run answers its `awaiting` row; an approval or a send-back that does not answer one turns it to `not addressed`. A review run and an ending in one message: the run answers the row.
 5. Post it whole (`gh issue comment <n> --body-file -`).
 6. Hide the one before it, with the command in "Approved" step 5. Refused: tell the reviewer; the newest still governs.
