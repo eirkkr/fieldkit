@@ -32,3 +32,5 @@ Starting unasked costs more than tokens:
 > [054](054-a-change-is-an-issue.md) keeps this rule and moves where it is stated: `conventions/specs.md` and the `change-stage` skill, whose gate handling sits in a file of its own so the steps after approval are out of view while a stage is built. The five files listed above hold it only for a change still running under the `review-gated` schema.
 >
 > Amended by [076](076-a-stage-stops-after-its-steps.md): "carry on" in an approval still starts the next stage, but it no longer starts its build. The stage writes and re-reads its steps, stops, and builds only on the reviewer's word to build.
+>
+> Since [075](075-the-reviewer-ends-the-review-loop.md) and [077](077-each-stage-keeps-a-record.md), the gate's file also holds "Sizing a suggestion" and "Writing the record", which are also read at stops before the gate, so its steps after approval can be in view during a build.

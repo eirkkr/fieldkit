@@ -31,3 +31,5 @@ Why the choices above:
 - A stage that was building when a run died is told apart from one waiting: a commit carrying a step number, with no `Steps ready` newer than the newest approval, means a build began, and the agent asks whether to resume it.
 - The rule stands in `conventions/specs.md` ("A stage's issue", "Review") and the `change-stage` skill (`SKILL.md` steps 2 and 4, and `STEPS.md`), and the always-loaded `KIT.md` carries a row for the word to build.
 - The stop applies to a stage the agent builds from written steps. A change that is one pull request has its steps in a comment on its own issue and stops the same way.
+
+> Changed after [the change's final review](https://github.com/eirkkr/fieldkit/issues/173): a new `Steps ready` still voids older approvals, but no longer voids an ending. A decline of the step review lasts through changed steps, as a decline at a gate lasts through its fixes; asking again after a no was what the change set out to stop.

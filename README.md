@@ -22,7 +22,7 @@ You are welcome to fork it, lift individual conventions, or just mine the ADRs f
 - `CLAUDE.md` - the kit's *own* repo-specific rules, not imported by consumers. It imports `KIT.md`, so a session in this repo gets both.
 - `conventions/` - the load-on-demand docs: `git`, `github`, `records`, `decisions`, `specs`, `ai`, `ci`, `bot-account` (with its `bot-account-reference`), and `python/` for Python repos - a slim `README.md` hub indexing `code`, `setup`, and `testing`, each read on demand.
 - `docs/decisions/` - ADRs recording this repo's own non-obvious design choices.
-- `docs/reviews.md` - the reviews to offer on this repo's plans and PRs, reached from `CLAUDE.md`'s Reviews heading.
+- `docs/reviews.md` - the reviews to offer on this repo's plans, stage steps and PRs, reached from `CLAUDE.md`'s Reviews heading.
 - `LICENSE` - MIT.
 - `skills/` - shared Claude Code skills, symlinked into `~/.claude/skills` by `just install` (see Setup).
 - `python-skills/` - skills that only apply in a Python repo (`update-deps`, `update-python`), symlinked into an *opt-in* consumer repo's `.claude/skills` by `.fieldkit/scripts/enable-python.sh` (not by `just install` - see "Enabling the Python skills in a consumer repo").
@@ -80,7 +80,7 @@ Requires [just](https://just.systems) and [uv](https://docs.astral.sh/uv/).
 
 ## Planning a change
 
-Work too big for one pull request is planned and built as a *change* ([ADR 054](docs/decisions/054-a-change-is-an-issue.md)): an issue holding the plan, a sub-issue and a pull request per stage where it needs more than one, and nothing about it in the repo's files. `/change-plan` asks its questions and writes the issue; `/change-stage` builds one stage, opens its PR and stops for approval. Each names the reviews by fresh agents worth running where it stops and runs none unasked; the reviewer can end the suggestions. Both are linked by `just install` and need no per-repo setup beyond `gh`. Each stage keeps a record on its issue of the work done, the reviews suggested and answered, and what they found. `conventions/specs.md` says what each issue must contain, and a repo can name the reviews to offer under a `## Reviews` heading in its own `CLAUDE.md`.
+Work too big for one pull request is planned and built as a *change* ([ADR 054](docs/decisions/054-a-change-is-an-issue.md)): an issue holding the plan, a sub-issue and a pull request per stage where it needs more than one, and nothing about it in the repo's files. `/change-plan` asks its questions and writes the issue; `/change-stage` writes a stage's steps and stops for your word to build, then builds the stage, opens its PR and stops for approval. Each names the reviews by fresh agents worth running where it stops and runs none unasked; the reviewer can end the suggestions. Both are linked by `just install` and need no per-repo setup beyond `gh`. Each stage keeps a record on its issue of the work done, the reviews suggested and answered, and what they found. `conventions/specs.md` says what each issue must contain, and a repo can name the reviews to offer under a `## Reviews` heading in its own `CLAUDE.md`.
 
 ## Enabling the Python skills in a consumer repo
 
