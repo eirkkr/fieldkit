@@ -27,7 +27,7 @@ ci:
     @"{{ justfile_directory() }}/scripts/ci.sh"
 
 # Run the tests of the kit's scripts and hooks; the Test workflow runs it when started.
-test: test-new-worktree test-worktree-edit-hook test-merge-message-hook test-install-guard test-register-hooks
+test: test-new-worktree test-worktree-edit-hook test-merge-message-hook test-install-guard test-register-hooks test-check-pr-title
 
 # Lint markdown and shell scripts, check the always-loaded text fits its budget, and that every registered PreToolUse hook is named in the docs.
 lint: rumdl check-shell check-context-size check-hooks-documented
@@ -53,6 +53,10 @@ test-merge-message-hook:
 # Test that install refuses to run from a linked worktree, against throwaway repos.
 test-install-guard:
     @"{{ justfile_directory() }}/scripts/test-install-guard.sh" "{{ justfile_directory() }}"
+
+# Test the PR title check's lookup of the PR against a fake gh.
+test-check-pr-title:
+    @"{{ justfile_directory() }}/scripts/test-check-pr-title.sh" "{{ justfile_directory() }}"
 
 # Test the settings the hook registration writes, against a scratch settings file.
 test-register-hooks:
