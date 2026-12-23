@@ -130,6 +130,20 @@ class CreditHookTest(unittest.TestCase):
         out = self.run_hook(f"A body.\n\n{LONG_CREDIT}", FAKE_VIEW=view("bot", "christopher-montgomery"))
         self.assertEqual(out, "")
 
+    def test_a_bot_opener_needs_no_line_for_its_own_commits(self) -> None:
+        """`pr view` names a bot `app/<name>` as the PR's author and `<name>[bot]` as a commit's: one account."""
+        out = self.run_hook("A body.", FAKE_VIEW=view("app/dependabot", "dependabot[bot]"))
+        self.assertEqual((out, self.calls()), ("", [f"pr view 7 {VIEW_ARGS}"]))
+
+    def test_another_author_on_a_bots_pr_needs_a_line(self) -> None:
+        """A person, or another bot, committing on a bot's PR is still asked for."""
+        for other in ("human", "github-actions[bot]"):
+            with self.subTest(other=other):
+                view_ = view("app/dependabot", "dependabot[bot]", other)
+                reason = self.reason(self.run_hook("A body.", FAKE_VIEW=view_))
+                self.assertIn(f"+{other}@", reason)
+                self.assertNotIn("+dependabot[bot]@", reason)
+
     def test_several_credit_lines_pass(self) -> None:
         """A last paragraph of two credit lines credits both authors."""
         other = "Co-authored-by: Pair <9+pair@users.noreply.github.com>"
@@ -392,10 +406,11 @@ class CreditHookTest(unittest.TestCase):
         out = self.run_hook("A body.", FAKE_VIEW=view("bot", *["bot"] * 100), FAKE_PAGES=page(("bot", message)))
         self.assertIn("+zed@", self.reason(out))
 
-    def test_the_paged_list_leaves_out_bot_accounts(self) -> None:
-        """A `[bot]` account REST reports isn't asked for a line, as `pr view` gives it no login."""
+    def test_the_paged_list_asks_for_bot_accounts_too(self) -> None:
+        """A `[bot]` account in a later page needs a line, as one in `pr view`'s first page does."""
         pages = page(("dependabot[bot]", "x"))
-        self.assertEqual(self.run_hook("A body.", FAKE_VIEW=view("bot", *["bot"] * 100), FAKE_PAGES=pages), "")
+        out = self.run_hook("A body.", FAKE_VIEW=view("bot", *["bot"] * 100), FAKE_PAGES=pages)
+        self.assertIn("+dependabot[bot]@", self.reason(out))
 
     def test_a_full_page_without_a_url_is_refused(self) -> None:
         """A PR of 100 commits whose URL can't be read can't be paged: refused, with the way out."""

@@ -607,8 +607,7 @@ def paged_commit_authors(cwd, deadline, url):
 
     `gh pr view` has already given the first page, with each commit's
     co-authors; the REST list gives each commit's author, and the co-authors
-    named by a no-reply address in its message. A bot account (`name[bot]`) is
-    left out, as `gh pr view` gives it no login.
+    named by a no-reply address in its message.
     """
     match = re.fullmatch(r"https://([^/]+)/([^/]+)/([^/]+)/pull/(\d+)", url) if isinstance(url, str) else None
     if not match:
@@ -640,7 +639,7 @@ def paged_commit_authors(cwd, deadline, url):
             f"GitHub lists at most {_COMMIT_CAP} commits of a PR, so the authors of any beyond that can't be read",
             True,
         )
-    return [{"login": login} for login in logins if not (isinstance(login, str) and login.endswith("[bot]"))]
+    return [{"login": login} for login in logins]
 
 
 def credited_authors(pr_author, commit_authors, text):
@@ -649,11 +648,15 @@ def credited_authors(pr_author, commit_authors, text):
     A credit counts only in the message's last paragraph, and only when every
     line of it is a trailer, as git reads them. An author with no login gets
     no line, as git.md says. Logins compare without regard to case, as
-    GitHub's do.
+    GitHub's do. `pr view` names a bot `app/<name>` as a PR's author and
+    `<name>[bot]` as a commit's: the two are one account.
     """
     last = re.split(r"\n[ \t]*\n", text.strip())[-1]
     trailers = last if all(_TRAILER_LINE.fullmatch(line) for line in last.splitlines()) else ""
-    seen = {pr_author.lower()}
+    opener = pr_author.lower()
+    if opener.startswith("app/"):
+        opener = f"{opener.removeprefix('app/')}[bot]"
+    seen = {opener}
     missing = []
     for author in commit_authors:
         login = author.get("login")
