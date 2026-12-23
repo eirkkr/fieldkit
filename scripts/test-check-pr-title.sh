@@ -35,8 +35,8 @@ fi
 echo "a warning from gh" >&2
 case "$field" in
     number) echo 7 ;;
-    title) echo "fix: add a thing" ;;
-    body) echo "A body." ;;
+    title) echo "feat!: add a thing" ;;
+    body) echo "BREAKING CHANGE: do a thing." ;;
 esac
 EOF
 chmod +x "$base/bin/gh"
@@ -104,12 +104,20 @@ check "fails when the title lookup fails" expect 1 \
 check "fails when the body lookup fails" expect 1 \
     "check-pr-title: cannot look up the PR: HTTP 502" \
     FAKE_FAILS=body "FAKE_ERROR=HTTP 502"
-check "checks the title of the branch's pull request" expect 0 \
-    "check-pr-title: 'fix: add a thing' (#7) follows the rules"
+# A `!` title passes only with its body's line, so this needs both lookups.
+check "checks the title and body of the branch's pull request" expect 0 \
+    "check-pr-title: 'feat!: add a thing' (#7) follows the rules"
 # shellcheck disable=SC2329 # only called through check, by name
 passes_detached_head() {
     cd "$base/detached"
     expect 0 "check-pr-title: detached HEAD, no branch to check" FAKE_FAILS=number "FAKE_ERROR=not on any branch"
 }
 check "passes a detached HEAD, which has no branch" passes_detached_head
+# shellcheck disable=SC2329 # only called through check, by name
+fails_outside_a_repo() {
+    mkdir "$base/bare-directory"
+    cd "$base/bare-directory"
+    expect 128 "not a git repository" GIT_CEILING_DIRECTORIES="$base"
+}
+check "fails when git cannot name the branch" fails_outside_a_repo
 exit "$failed"
