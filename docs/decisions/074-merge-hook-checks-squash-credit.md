@@ -63,3 +63,5 @@ Alternatives rejected:
 - The hook and `conventions.py` must stay importable on Python 3.9, which macOS's system `python3` is: an import error under `|| true` would let every merge through, so annotations such as `str | None` sit behind `from __future__ import annotations`, and a test pins it.
 - The hook needs `gh` on the PATH and signed in, which the merge skill needs already. Without it the merge is refused, not let through.
 - A merge command that names a PR `gh` can't find is refused by the hook before `gh pr merge` would have refused it. The outcome is the same.
+
+> Corrected on [#246](https://github.com/eirkkr/fieldkit/issues/246): `gh pr view` does give a bot's commits a `name[bot]` login, so the REST list no longer leaves bot accounts out. It names most bots that open a PR `app/name`, and the hook now treats `app/name` and `name[bot]` as one account.
