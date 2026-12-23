@@ -8,7 +8,7 @@ Find the stage's PR first - `gh pr list --head <branch>`, the branch being the o
 
 A *fresh* agent is a subagent given only what is listed here, nothing from this conversation.
 
-1. Run what the reviewer asked for: the skills they named, else the axes of "Review" they chose, each as a fresh agent, in parallel, at the agent and effort proposed or the reviewer's change ("Sizing a suggestion").
+1. Run what the reviewer asked for: the skills they named, else the axes of "Review" they chose, each as a fresh agent, in parallel, at the agent and effort proposed or the reviewer's change ("Sizing a suggestion"). Each rates its findings `BLOCKING` or `MINOR`.
    - **Conventions.** Give it `git diff origin/<default>...HEAD` and the repo's convention docs. It reports each place the diff breaks one, and each thing a person will read that is not in plain words.
    - **Requirements.** Give it the same diff, the stage's steps and the brief's requirements. It reports each requirement the stage claims and misses, each with no test behind it, and each thing built that none asked for.
 2. Reproduce each finding, then triage: fix it here as a commit; edit it into the later stage that will handle it, with a comment there saying so; list it as an issue to file; or reject it with the reason.
@@ -82,9 +82,9 @@ Where the signals disagree, the larger size wins.
 | Medium | the stronger model | medium |
 | Large | the stronger model | high |
 
-The repo's reviews doc (the `## Reviews` heading in its `CLAUDE.md`, or the doc that heading points to) may say which model the cheaper and the stronger tiers are. Where it does not, the suggestion names the tier and the model you would pick for it, so the reviewer can change it before the review runs. A review run through a skill with no model of its own to choose names the skill and the effort only.
+The repo's reviews doc (the `## Reviews` heading in its `CLAUDE.md`, or the doc that heading points to) may say which model the cheaper and the stronger tiers are. Where it does not, the suggestion names the tier and the model you would pick for it. A review run through a skill with no model of its own to choose names the skill and the effort only.
 
-A review run through a skill names the skill and the effort it is run at. A skill with no effort setting is run by a subagent of the size's tier, and the effort is set when dispatching it, as this section names or the reviewer chose. A review's parallel axes count as one review, each run at the size's agent and effort. The reviewer may change the agent or the effort before the review runs.
+A skill with no effort setting is run by a subagent of the size's tier, and the effort is set when dispatching it, as this section names or the reviewer chose. A review's parallel axes count as one review, each run at the size's agent and effort.
 
 The sizes top out at high. The reviewer names `xhigh`, `max` or `code-review ultra`; none is proposed unasked.
 
@@ -99,7 +99,7 @@ Main agent only. A subagent returns its result; the agent that dispatched it wri
 3. Carry it forward. Add rows for the work, suggestions and reviews since. Then reconcile, for what an earlier run left with no row, from comments by `OWNER`, `MEMBER` or `COLLABORATOR` authors:
    - A step's commit or a fix in `git log` or the PR's commits, or a plan or steps fix a comment reports: a work row, `not recorded`.
    - A `## Review findings` or `## Final review` comment on the issue or its PR: a row under reviews run, `not recorded` where the comment does not say. It answers the `awaiting` row at its stop: `ran changed` where it shows another agent, model or effort, else `ran as proposed`.
-   - An ending comment answers the `awaiting` rows at its stop. One at steps older than the newest `Steps ready` answers none.
+   - An ending comment answers the `awaiting` rows at its stop.
 4. Update answers: an ending or a review run answers its `awaiting` row; an approval or a send-back that does not answer one turns it to `not addressed`.
 5. Post it whole (`gh issue comment <n> --body-file -`).
 6. Hide the one before it, with the command in "Approved" step 5. Refused: tell the reviewer; the newest still governs.
