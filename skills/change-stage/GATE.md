@@ -92,11 +92,14 @@ The sizes top out at high. The reviewer names `xhigh`, `max` or `code-review ult
 
 Form, columns and answers: "The record" in `conventions/specs.md`. At each stop, before stopping, and before moving on when an approval asks for the next stage or the build.
 
-Main agent only. A subagent returns its result; the agent that dispatched it writes the row, with the model and effort it passed, `not known` where it passed none. Own work: `model` is the ID the session states, `effort` the harness level, `not known` where the session states none.
+Main agent only. A subagent returns its result; the agent that dispatched it writes the row, with the model and effort it passed, `not known` where it passed none. Own work: `model` is the ID the session states, `effort` the effort level, `not known` where the session states none.
 
 1. Rows for two issues (the last stage's approval: the stage's and the change's): steps 2-6 for each.
 2. Read the newest record on the issue the rows belong to: in `gh issue view <n> --json comments`, first line `## Record`, `isMinimized` false, `authorAssociation` `OWNER`, `MEMBER` or `COLLABORATOR`. None: start one.
-3. Carry it forward. Add rows for the work, suggestions and reviews since. Then reconcile, for what an earlier run left with no row: a step's commit or a fix in `git log` goes in as `not recorded`; a `## Review findings` or `## Final review` comment on the issue or its PR goes under reviews run, `not recorded` where the comment does not say, and answers its `awaiting` row (`ran changed` where the comment shows another agent or effort); an ending comment answers its row.
+3. Carry it forward. Add rows for the work, suggestions and reviews since. Then reconcile, for what an earlier run left with no row, from comments by `OWNER`, `MEMBER` or `COLLABORATOR` authors:
+   - A step's commit or a fix in `git log` or the PR's commits, or a plan or steps fix a comment reports: a work row, `not recorded`.
+   - A `## Review findings` or `## Final review` comment on the issue or its PR: a row under reviews run, `not recorded` where the comment does not say. It answers the `awaiting` row at its stop: `ran changed` where it shows another agent, model or effort, else `ran as proposed`.
+   - An ending comment answers the `awaiting` rows at its stop. One at steps older than the newest `Steps ready` answers none.
 4. Update answers: an ending or a review run answers its `awaiting` row; an approval or a send-back that does not answer one turns it to `not addressed`.
 5. Post it whole (`gh issue comment <n> --body-file -`).
 6. Hide the one before it, with the command in "Approved" step 5. Refused: tell the reviewer; the newest still governs.

@@ -133,7 +133,7 @@ Review is offered, and runs when the reviewer asks for it. A *fresh* agent is on
 - **A plan** is read by a fresh agent for requirements no test could hold, stages that break the stage rules, and what an agent building from it would have to guess.
 - **A stage's steps** are read by a fresh agent for each `Done when` that running or looking at something could not check, each step that breaks the stage rules, and anything an agent building from the steps alone would have to guess. Its findings go on the stage's issue as a `## Review findings` comment.
 - **A PR review**, when run, reads it with fresh agents on two axes, kept apart: the repo's conventions, including whether everything a person will read is in plain words; and the requirements it says it delivers.
-- **Findings.** The building agent reproduces each one, then triages it: fixed here, edited into the later stage that will handle it, listed as an issue to file, or rejected with a reason. They go on the PR, or on the issue for a plan or a stage's steps, as a comment headed `## Review findings`, each with its outcome; every round posts one, reading `No findings.` when it found none. Listed issues are filed when the reviewer says so.
+- **Findings.** The building agent reproduces each one, then triages it: fixed here, edited into the later stage that will handle it, listed as an issue to file, or rejected with a reason. They go on the PR, or on the issue for a plan or a stage's steps, as a comment headed `## Review findings`, saying what ran (the skill or agent, its model and effort), each with its outcome; every round posts one, reading `No findings.` when it found none. Listed issues are filed when the reviewer says so.
 - **Which skills.** A repo names the skills to offer, each with when to offer it, as a table of skill and "When to offer" (for example `code-review` | a diff that makes choices, not a rename; "None - a fresh agent" | a plan published) under a `## Reviews` heading in its own `CLAUDE.md`, or in a doc that heading points to. The same place may say which model the cheaper and the stronger model a suggestion proposes are. The reviewer names one for a single run. The conversation wins over the repo, and the repo over the two axes above.
 
 ## The record
@@ -166,9 +166,9 @@ An `answer` is one of:
 | --- | --- |
 | `ran as proposed` | The review ran as suggested. |
 | `ran changed` | It ran, and the entry says what was changed. |
-| `declined` | The reviewer turned it down: an ending reading `(declined)`, or a no to the final review. |
+| `declined` | The reviewer turned it down: an ending reading `(declined)`, or a final review refused in words. |
 | `said enough` | The reviewer ended the loop, and the ending reads `(no more needed)`. |
-| `not addressed` | The reviewer approved or sent the work back without answering. |
+| `not addressed` | The reviewer approved, sent the work back or closed the change without answering. |
 | `awaiting` | The reviewer has not answered yet. |
 
 ## The final review

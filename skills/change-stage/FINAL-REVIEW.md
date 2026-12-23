@@ -10,10 +10,10 @@ Reviewer has not asked for the final review: offer it, saying what it would read
 
 When they ask for it:
 
-1. Gather the change: for each stage closed by a PR, `gh issue view <stage> --json closedByPullRequestsReferences`, then `gh pr diff <pr>`. A stage closed as not planned was dropped and has none. Read the newest record of every stage and of the change's issue ("The record").
+1. Gather the change: for each stage closed by a PR, `gh issue view <stage> --json closedByPullRequestsReferences`, then `gh pr diff <pr>`. A stage closed as not planned was dropped and has none. Read the newest record of every stage and of the change's issue ("The record"), and reconcile each as "Writing the record" step 3 in `GATE.md` does, posting the ones that change: a closed stage's record is written nowhere else.
 2. Dispatch fresh agents, at the agent and effort proposed or the reviewer's change, over those diffs, with the brief's requirements, one per direction: requirements unmet; things built that no requirement asked for; requirements no test holds. A fourth reads them against the repo's conventions.
 3. Re-read every issue the change cites in code, comments and docs: open, and about the thing cited.
-4. Reproduce each finding, then triage: one more stage to fix it, or an issue to file.
+4. Reproduce each finding, then triage: one more stage to fix it, an issue to file, or rejected with the reason.
 5. Post the findings on the change's issue under `## Final review`, with anything the change showed the process got wrong. Where a mechanical check would have caught a mistake, propose the check. With them, from the records: reviews suggested, run as proposed, run changed, declined, said enough and not addressed; the models and efforts that did the work; `no record` for a stage with none. This final review's own suggestion counts as run. An answer still `awaiting` on a closed stage or in a planning row counts as not addressed: `merge` alone never updates a record.
 6. Tell the reviewer what is left: each stage proposed and each issue to file, or that nothing is. On their yes to a stage, add it to the brief with its comment and create its sub-issue. Nothing left: ask whether to close the change, close it on their yes. Write the record ("Writing the record" in `skills/change-stage/GATE.md`) once reported, and again at the close.
 
