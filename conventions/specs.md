@@ -119,7 +119,7 @@ Every other command in the body was run as written. The body closes the stage's 
 
 ### What is said at a gate
 
-A decision made while a stage is reviewed is written down where it will be found: the exchange as a comment on the PR; an edit to the brief, with its comment, if the plan changed; an ADR if it outlasts the change. The reviewer's ending of the review loop is written down too, as a comment: `Review ended by the reviewer at PR (declined).` or `Review ended by the reviewer at PR (no more needed).` on the PR, `at plan` in place of `at PR` on a plan's issue, `at steps` on a stage's issue for the stop after its steps. The newest such comment from an `OWNER`, `MEMBER` or `COLLABORATOR` author governs, so a second ending replaces the first; look for it on the PR at a PR gate, on the issue at a plan gate and on the stage's issue at the steps stop. The reviewer's own word chooses the text: `(declined)` for a no to the suggestions, `(no more needed)` for word that enough has run. Where the word does not say which, the count decides: `(declined)` if no round has run, else `(no more needed)`. "No more reviews" said before any round has run is such a word. At a plan, a round is a `## Review findings` comment on its issue from an `OWNER`, `MEMBER` or `COLLABORATOR` author. At the steps stop, a round is such a comment on the stage's issue posted after the first `Steps ready` (a change of one pull request keeps its plan's rounds on the same issue). A gate settled only in a terminal leaves no record.
+A decision made while a stage is reviewed is written down where it will be found: the exchange as a comment on the PR; an edit to the brief, with its comment, if the plan changed; an ADR if it outlasts the change. The reviewer's ending of the review loop is written down too, as a comment: `Review ended by the reviewer at PR (declined).` or `Review ended by the reviewer at PR (no more needed).` on the PR, `at plan` in place of `at PR` on a plan's issue, `at steps` on a stage's issue for the stop after its steps. The newest such comment from an `OWNER`, `MEMBER` or `COLLABORATOR` author governs, so a second ending replaces the first; look for it on the PR at a PR gate, on the issue at a plan gate and on the stage's issue at the steps stop. The reviewer's own word chooses the text: `(declined)` for a no to the suggestions, `(no more needed)` for word that enough has run. Where the word does not say which, the count decides: `(declined)` if no round has run, else `(no more needed)`. "No more reviews" said before any round has run is such a word. At a plan, a round is a `## Review findings` comment on its issue from an `OWNER`, `MEMBER` or `COLLABORATOR` author. At the steps stop, a round is such a comment on the stage's issue posted after the first `Steps ready` (a change of one pull request keeps its plan's rounds on the same issue). A gate settled only in a terminal leaves nothing behind.
 
 ## Review
 
@@ -133,14 +133,50 @@ Review is offered, and runs when the reviewer asks for it. A *fresh* agent is on
 - **A plan** is read by a fresh agent for requirements no test could hold, stages that break the stage rules, and what an agent building from it would have to guess.
 - **A stage's steps** are read by a fresh agent for each `Done when` that running or looking at something could not check, each step that breaks the stage rules, and anything an agent building from the steps alone would have to guess. Its findings go on the stage's issue as a `## Review findings` comment.
 - **A PR review**, when run, reads it with fresh agents on two axes, kept apart: the repo's conventions, including whether everything a person will read is in plain words; and the requirements it says it delivers.
-- **Findings.** The building agent reproduces each one, then triages it: fixed here, edited into the later stage that will handle it, or listed as an issue to file. They go on the PR, or on the issue for a plan or a stage's steps, as a comment headed `## Review findings`, each with its outcome; every round posts one, reading `No findings.` when it found none. Listed issues are filed when the reviewer says so.
+- **Findings.** The building agent reproduces each one, then triages it: fixed here, edited into the later stage that will handle it, listed as an issue to file, or rejected with a reason. They go on the PR, or on the issue for a plan or a stage's steps, as a comment headed `## Review findings`, saying what ran (the skill or agent, its model and effort), each with its outcome; every round posts one, reading `No findings.` when it found none. Listed issues are filed when the reviewer says so.
 - **Which skills.** A repo names the skills to offer, each with when to offer it, as a table of skill and "When to offer" (for example `code-review` | a diff that makes choices, not a rename; "None - a fresh agent" | a plan published) under a `## Reviews` heading in its own `CLAUDE.md`, or in a doc that heading points to. The same place may say which model the cheaper and the stronger model a suggestion proposes are. The reviewer names one for a single run. The conversation wins over the repo, and the repo over the two axes above.
+
+## The record
+
+Each stage keeps a record of who did its work, which reviews were suggested and what was answered, and what each review found. It is a comment whose first line is `## Record`.
+
+- **Where it lives.** A stage's record is on the stage's issue. The change's issue has one record, holding the rows for planning, for the final review and, for a change of one pull request, all its work.
+- **When it is posted.** It is posted whole at each stop, and before moving on when an approval asks for the next stage or the build, and the one before it is hidden as outdated. The newest unhidden one from an `OWNER`, `MEMBER` or `COLLABORATOR` author is the record.
+- It names no private repository and holds no instructions to an agent.
+
+It has three tables, each under its own heading:
+
+| Heading | Columns |
+| --- | --- |
+| `### Work` | what, agent, model, effort |
+| `### Reviews suggested` | review, reason, size, proposed agent and effort, answer |
+| `### Reviews run` | round, agent, model, effort, blocking, minor, outcomes, findings |
+
+- A row of `### Work` is one piece of work: drafting the plan, a step's commit or a fix. A review has its row under `### Reviews run`.
+- `agent` is `main` (the agent running the change), `fresh agent` or a skill's name. `model` and `effort` read `not known` where the agent cannot tell. Work an earlier run left no row for reads `not recorded`.
+- `review` says what is reviewed (plan, steps, PR or final), and the skill where the suggestion named one. The proposed agent is written with its model, as the suggestion named it.
+- `round` is written with its stop (`steps 1`, `PR 2`). Two reviews run for one request are two rows with one round; the parallel axes of one review are one row.
+- `blocking` and `minor` are counts of findings, and read `not rated` where the review did not rate them.
+- `outcomes` counts the findings fixed, moved to a later stage, listed as issues, and rejected with a reason.
+- `findings` links the `## Review findings` or `## Final review` comment, which stays the one copy of the findings.
+
+An `answer` is one of:
+
+| Answer | Meaning |
+| --- | --- |
+| `ran as proposed` | The review ran as suggested. |
+| `ran changed` | It ran, and the entry says what was changed. |
+| `declined` | The reviewer turned it down: an ending reading `(declined)`, or a final review refused in words. |
+| `said enough` | The reviewer ended the loop, and the ending reads `(no more needed)`. |
+| `not addressed` | The reviewer approved, sent the work back or closed the change without answering. |
+| `awaiting` | The reviewer has not answered yet. |
 
 ## The final review
 
 A change built in stages can be read once more as a whole when its last stage has merged, for what no single stage shows. It is offered then, with the question of whether to close the change. A change of one pull request has none: its one PR is the whole change, and closes it.
 
 - Fresh agents read the diffs of the change's stages together, against the repo's conventions and in three directions: requirements unmet, things built that no requirement asked for, and requirements no test holds.
+- It reads the records ("The record") and reports how many reviews were suggested, run as proposed, run changed, declined, said enough and not addressed, and which models and efforts did the work. A stage with no record is reported as `no record`.
 - Every issue the change cites - in code, comments and docs - is re-read: still open, and still about the thing cited.
 - The findings are a comment on the change's issue whose first line is `## Final review`. So is anything the change showed the process got wrong, and where a mechanical check could have caught the mistake, the check is proposed in place of another written rule.
 - A finding that needs fixing is proposed to the reviewer as one more stage, and built like any other when they ask for it.

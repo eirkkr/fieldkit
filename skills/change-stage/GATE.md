@@ -11,11 +11,11 @@ A *fresh* agent is a subagent given only what is listed here, nothing from this 
 1. Run what the reviewer asked for: the skills they named, else the axes of "Review" they chose, each as a fresh agent, in parallel, at the agent and effort proposed or the reviewer's change ("Sizing a suggestion").
    - **Conventions.** Give it `git diff origin/<default>...HEAD` and the repo's convention docs. It reports each place the diff breaks one, and each thing a person will read that is not in plain words.
    - **Requirements.** Give it the same diff, the stage's steps and the brief's requirements. It reports each requirement the stage claims and misses, each with no test behind it, and each thing built that none asked for.
-2. Reproduce each finding, then triage: fix it here as a commit; edit it into the later stage that will handle it, with a comment there saying so; or list it as an issue to file.
+2. Reproduce each finding, then triage: fix it here as a commit; edit it into the later stage that will handle it, with a comment there saying so; list it as an issue to file; or reject it with the reason.
 3. Comment the findings and outcomes on the PR as `## Review findings` ("Review"), `No findings.` when there are none, so every round leaves its comment; rewrite the Review line from the comments ("The PR body").
-4. `gh pr checks --watch`. Show the reviewer the findings and outcomes, then close the stop as "Review", "When it is offered" says, looking for the newest ending comment on the PR ("What is said at a gate"): a fix made here is what a suggested review would read, named with its size, reason, agent and effort ("Sizing a suggestion"). Stop.
+4. `gh pr checks --watch`. Show the reviewer the findings and outcomes, then close the stop as "Review", "When it is offered" says, looking for the newest ending comment on the PR ("What is said at a gate"): a fix made here is what a suggested review would read, named with its size, reason, agent and effort ("Sizing a suggestion"). Write the record ("Writing the record"). Stop.
 
-Done when every finding has one of those three outcomes, the round has its comment and the full check passes.
+Done when every finding has one of those outcomes, the round has its comment and the full check passes.
 
 ## Sent back
 
@@ -24,7 +24,7 @@ Any answer asking for something to change is this one. An ending that comes with
 1. Fix it on the stage's branch, as plain commits.
 2. Comment on the PR what was asked and what changed ("What is said at a gate"); bring the PR body up to date, its Review line rewritten from the comments ("The PR body").
 3. `gh pr checks --watch`.
-4. Show the reviewer what changed, then close the stop as "Review", "When it is offered" says, looking for the newest ending comment on the PR ("What is said at a gate"). A fix of more than wording is worth a suggested review, which reads the fix's diff and is named with its size, reason, agent and effort ("Sizing a suggestion"); a rewording is not. Stop.
+4. Show the reviewer what changed, then close the stop as "Review", "When it is offered" says, looking for the newest ending comment on the PR ("What is said at a gate"). A fix of more than wording is worth a suggested review, which reads the fix's diff and is named with its size, reason, agent and effort ("Sizing a suggestion"); a rewording is not. Write the record ("Writing the record"). Stop.
 
 ## A review ended
 
@@ -32,7 +32,7 @@ The reviewer declines the suggested reviews, or says no more is needed ("Review"
 
 1. Comment the ending on the PR, in the form and with the choice of text "What is said at a gate" gives.
 2. Rewrite the PR body's Review line from the comments ("The PR body").
-3. Suggest no review. Say what has not been reviewed, and stop.
+3. Suggest no review. Say what has not been reviewed, write the record ("Writing the record"), and stop.
 
 Done when the ending is a comment on the PR and the Review line carries it. A run that dies after step 1 is repaired by the next rewrite of the line, which recounts from the comments.
 
@@ -42,9 +42,9 @@ Any clear yes is approval, and the word to merge, unless another stage waits for
 
 1. Write down what the gate decided ("What is said at a gate"): on the PR; in the brief with its comment if the plan changed; in an ADR committed to the stage's branch if it outlasts the change. Rewrite the PR body's Review line from the comments ("The PR body"), so a run that died after an ending still merges with it recorded.
 2. File the issues the reviewer said yes to.
-3. Merge through the `merge` skill. Step 1's ADR commit is the only push the approval survives: the approved sha is the head it leaves. A fix the reviewer asked for is not that push.
+3. Merge through the `merge` skill. Step 1's ADR commit is the only push the approval survives: the approved sha is the head it leaves. A fix the reviewer asked for is not that push. `merge` stops without merging: write the record ("Writing the record") first.
 
-Change of one pull request: the merge closes the change. Report it, stop.
+Change of one pull request: the merge closes the change. Write the record ("Writing the record"), report the merge, stop.
 
 Change built in stages, carry on:
 
@@ -56,7 +56,9 @@ Change built in stages, carry on:
    ```
 
 6. Report the stage has merged. Something under the brief's Not yet specified can now be said in a line: propose it as a stage; on the reviewer's yes, add it to the brief with its comment and create its sub-issue.
-7. That was the last stage: offer the final review ("The final review") with its size, agent and effort ("Sizing a suggestion"), ask whether to close the change.
+7. That was the last stage: offer the final review ("The final review") with its size, agent and effort ("Sizing a suggestion"), ask whether to close the change. The offer is a row in the change's issue record ([FINAL-REVIEW.md](FINAL-REVIEW.md)).
+
+Write the record ("Writing the record"), before stopping or before the next stage.
 
 Then stop, unless the approval also asked for the next stage: then start again at SKILL.md, step 1, which takes that stage up to its steps. The build waits for the reviewer's word to build (`STEPS.md`); the approval, and "carry on", are not that word.
 
@@ -85,3 +87,19 @@ The repo's reviews doc (the `## Reviews` heading in its `CLAUDE.md`, or the doc 
 A review run through a skill names the skill and the effort it is run at. A skill with no effort setting is run by a subagent of the size's tier, and the effort is set when dispatching it, as this section names or the reviewer chose. A review's parallel axes count as one review, each run at the size's agent and effort. The reviewer may change the agent or the effort before the review runs.
 
 The sizes top out at high. The reviewer names `xhigh`, `max` or `code-review ultra`; none is proposed unasked.
+
+## Writing the record
+
+Form, columns and answers: "The record" in `conventions/specs.md`. At each stop, before stopping, and before moving on when an approval asks for the next stage or the build.
+
+Main agent only. A subagent returns its result; the agent that dispatched it writes the row, with the model and effort it passed, `not known` where it passed none. Own work: `model` is the ID the session states, `effort` the effort level, `not known` where the session states none.
+
+1. Rows for two issues (the last stage's approval: the stage's and the change's): steps 2-6 for each.
+2. Read the newest record on the issue the rows belong to: in `gh issue view <n> --json comments`, first line `## Record`, `isMinimized` false, `authorAssociation` `OWNER`, `MEMBER` or `COLLABORATOR`. None: start one.
+3. Carry it forward. Add rows for the work, suggestions and reviews since. Then reconcile, for what an earlier run left with no row, from comments by `OWNER`, `MEMBER` or `COLLABORATOR` authors:
+   - A step's commit or a fix in `git log` or the PR's commits, or a plan or steps fix a comment reports: a work row, `not recorded`.
+   - A `## Review findings` or `## Final review` comment on the issue or its PR: a row under reviews run, `not recorded` where the comment does not say. It answers the `awaiting` row at its stop: `ran changed` where it shows another agent, model or effort, else `ran as proposed`.
+   - An ending comment answers the `awaiting` rows at its stop. One at steps older than the newest `Steps ready` answers none.
+4. Update answers: an ending or a review run answers its `awaiting` row; an approval or a send-back that does not answer one turns it to `not addressed`.
+5. Post it whole (`gh issue comment <n> --body-file -`).
+6. Hide the one before it, with the command in "Approved" step 5. Refused: tell the reviewer; the newest still governs.
