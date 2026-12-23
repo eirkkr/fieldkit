@@ -85,3 +85,15 @@ The repo's reviews doc (the `## Reviews` heading in its `CLAUDE.md`, or the doc 
 A review run through a skill names the skill and the effort it is run at. A skill with no effort setting is run by a subagent of the size's tier, and the effort is set when dispatching it, as this section names or the reviewer chose. A review's parallel axes count as one review, each run at the size's agent and effort. The reviewer may change the agent or the effort before the review runs.
 
 The sizes top out at high. The reviewer names `xhigh`, `max` or `code-review ultra`; none is proposed unasked.
+
+## Writing the record
+
+Form, columns and answers: "The record" in `conventions/specs.md`. At each stop, before stopping, and before moving on when an approval asks for the next stage or the build.
+
+Main agent only. A subagent returns its result; the agent that dispatched it writes the row, with the model and effort it passed, `not known` where it passed none. Own work: `model` is the ID the session states, `effort` the harness level, `not known` where the session states none.
+
+1. Read the newest record on the issue the rows belong to: in `gh issue view <n> --json comments`, first line `## Record`, `isMinimized` false, `authorAssociation` `OWNER`, `MEMBER` or `COLLABORATOR`. None: start one.
+2. Carry it forward. Add rows for the work, suggestions and reviews since. Work with no row (a step's commit or a fix in `git log`) goes in as `not recorded`.
+3. Update answers: an ending or a review run answers its `awaiting` row; an approval or a send-back that does not answer one turns it to `not addressed`.
+4. Post it whole (`gh issue comment <n> --body-file -`).
+5. Hide the one before it, with the command in "Approved" step 5. Refused: tell the reviewer; the newest still governs.
