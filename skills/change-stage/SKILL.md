@@ -52,7 +52,7 @@ Done when the stage is assigned to you.
 
 1. Re-read the brief and notes against the repository as it now is ("A stage's issue"). Brief wrong: write the record ("Writing the record" in `skills/change-stage/GATE.md`), stop, tell the reviewer.
 2. Write the stage's steps and its branch name where "A stage's issue" puts them. Stage's issue already has `## Steps`: correct them against the repository instead, and comment on the stage's issue what changed.
-3. Post `Steps ready` as a comment on the stage's issue, close the stop as "Changes to the steps" step 4 in [STEPS.md](STEPS.md) does, write the record ("Writing the record" in `skills/change-stage/GATE.md`), and stop. The branch is cut only on the reviewer's word to build (state 2, [STEPS.md](STEPS.md)), never in this run.
+3. Post `Steps ready` as a comment on the stage's issue, close the stop as "Changes to the steps" step 4 in [STEPS.md](STEPS.md) does, its one "Writing the record" included, and stop. The branch is cut only on the reviewer's word to build (state 2, [STEPS.md](STEPS.md)), never in this run.
 
 Done when every step has a `Done when` that running or looking at something can check, and `Steps ready` is posted.
 
