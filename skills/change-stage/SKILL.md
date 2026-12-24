@@ -77,7 +77,7 @@ One step, one commit, through the `push` skill, with the subject and body "Build
 
 A step naming test locations, `mattpocock-skills:tdd` installed: build it through that skill at those locations. The word to build confirmed them, so ask nothing more.
 
-- Location the reviewer was not shown is not confirmed: one marked `not confirmed` in `## Steps` ([STEPS.md](STEPS.md), "Changes to the steps"), or a further one the build finds the step needs. That whole step takes its `Done when` as its check instead, named under **Changed from the plan**. Tests already written at confirmed locations stay.
+- Location the reviewer neither saw nor named is not confirmed: one marked `not confirmed` in `## Steps` ([STEPS.md](STEPS.md), "Changes to the steps"), or a further one the build finds the step needs. That whole step takes its `Done when` as its check instead, named under **Changed from the plan**. Tests already written at confirmed locations stay.
 - No location, or no plugin: `Done when` is the check. No departure, so not listed.
 
 One commit per step through `push` either way, and every `Done when` is still checked.
