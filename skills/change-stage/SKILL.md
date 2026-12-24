@@ -34,8 +34,10 @@ A stage is *at its gate* when open, assigned, and its branch has an open PR.
 A stop below that asks or waits writes the record first ("Writing the record" in `skills/change-stage/GATE.md`). One that reports a stage waiting also says what has not been reviewed and names the reviews worth running ("Review").
 
 - Run on a change, not a stage; one stage at its gate and another waiting for the word to build (state 3 below); and a message that is a bare yes (`yes`, `ok`, `go ahead`, `carry on`), saying neither to merge nor to build, or an ending of the reviews (`no more reviews`) or a `review` naming neither: it could be meant for either. Ask which and act on neither. Checked first. A message that says to merge goes to the stage at its gate, one that says to build to the stage waiting, and one that names a stage to that stage.
-- Stage at its gate, reviewer's message approves it, sends it back, asks for a review or ends the review: [GATE.md](GATE.md).
+- Stage at its gate with a finding waiting (under **Waiting on you** in its PR body), and a bare yes as above: it is not approval. Ask what it means, naming the findings, and stop.
+- Stage at its gate, reviewer's message approves it, sends it back, asks for a review, ends the review or answers a waiting finding: [GATE.md](GATE.md).
 - Stage at its gate, message does none of those: say it is waiting, stop.
+- Stage with no PR yet, message answers a finding listed as waiting on its issue: [GATE.md](GATE.md), "A finding answered".
 - Stage assigned, no open PR: `git fetch origin`, then read its state, in this order.
   1. A commit on `<branch>` or `origin/<branch>` carries one of its step numbers, and no `Steps ready` comment is newer than the newest `Steps approved to build` (no approval counts as older than any `Steps ready`): ask the reviewer whether to resume it. On yes, put the session on its branch: `ExitWorktree` `keep` if it entered a worktree, then `EnterWorktree` `path` the branch's worktree (`git worktree list` shows it); with none, run the script as in 4.4.2 with `--existing <branch>` in place of the type and description, and enter the path as in 4.4.3. Then go to step 5, matching the step numbers in `git log` subjects against its steps; a step's commit with no row in the record goes in as `not recorded` ("Writing the record" in `skills/change-stage/GATE.md`).
   2. Else a `Steps approved to build` comment is newer than the newest `Steps ready`: put the session on the branch as in 1's "On yes", making the branch as 4.4 does when it does not exist, then go to step 5, marking work with no row as 1 does ("Writing the record" in `skills/change-stage/GATE.md`).
@@ -71,7 +73,7 @@ Done when `git branch --show-current` prints the stage's branch name.
 
 ## 5. Build
 
-One step, one commit, through the `push` skill, with the subject and body "Building a stage" gives. Work noticed outside the stage: fixed in place or kept as an issue for the gate, as "Building a stage" divides them.
+One step, one commit, through the `push` skill, with the subject and body "Building a stage" gives. A finding met on the way is handled as `KIT.md`'s "Findings" says, an unrelated fix being its own commit with no step number ("Building a stage"). One that waits for the reviewer is listed in a comment on the stage's issue until the PR opens, then in its body.
 
 A step that cannot be verified, or shows the plan is wrong: write the record ("Writing the record" in `skills/change-stage/GATE.md`), stop, tell the reviewer.
 
@@ -82,6 +84,6 @@ Done when every step has a commit, its `Done when` checked, and the repo's full 
 1. Open through the `pr` skill, body as "The PR body" gives it, with `Review: Not run.`
 2. `gh pr checks --watch`; fix a red check.
 3. Show the reviewer the PR body and its URL.
-4. Name each review worth running ("Review"), the review, its size, its reason drawn from this diff, and the agent and effort proposed ("Sizing a suggestion" in `skills/change-stage/GATE.md`), or say in one line that none is worth running. Name any issue you would file.
+4. Name each review worth running ("Review"), the review, its size, its reason drawn from this diff, and the agent and effort proposed ("Sizing a suggestion" in `skills/change-stage/GATE.md`), or say in one line that none is worth running. In the same message, report what was fixed outside the steps, and each finding waiting, with what you propose and why.
 
 Write the record ("Writing the record" in `skills/change-stage/GATE.md`). Then stop. The reviewer's answer is the next step; [GATE.md](GATE.md) handles it.
