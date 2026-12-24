@@ -12,6 +12,8 @@ if [ -z "$branch" ]; then
     exit 0
 fi
 
+# default_branch in hooks/pretooluse-worktree-edit.py reads it the same way:
+# change both together.
 default="$(git config fieldkit.defaultBranch || true)"
 if [ -z "$default" ]; then
     default="$(git symbolic-ref --quiet --short refs/remotes/origin/HEAD || true)"

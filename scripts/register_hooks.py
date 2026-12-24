@@ -5,6 +5,7 @@ directly. Takes the kit directory as its one argument.
 """
 
 import json
+import shlex
 import sys
 from typing import NamedTuple
 
@@ -55,8 +56,11 @@ def command_for(kit: str, hook: Hook) -> str:
     predating the hook file, an unreadable clone, a crash. `|| true` keeps it
     inert: a `Stop` hook would otherwise refuse to end every turn, and a
     `PreToolUse` one exiting 2 would refuse every call it matches.
+
+    The path is quoted, since `|| true` would also hide a hook the shell never
+    started because the kit's path holds a space.
     """
-    return f"python3 {kit}/hooks/{hook.file} || true"
+    return f"python3 {shlex.quote(f'{kit}/hooks/{hook.file}')} || true"
 
 
 def with_hook(data: dict, hook: Hook, command: str) -> dict | None:

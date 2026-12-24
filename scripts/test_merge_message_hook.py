@@ -1142,6 +1142,19 @@ class HookModuleTest(unittest.TestCase):
         ):
             self.hook.credit_reasons("A body.", "7", None, str(KIT), "git.md")
 
+    def test_a_slow_git_times_out_and_returns_none(self) -> None:
+        """The hooks run on every matching tool call, so a hung `git` must not hold one."""
+        fake = self.tmp / "git"
+        fake.write_text("#!/bin/sh\nexec sleep 5\n", encoding="utf-8")
+        fake.chmod(fake.stat().st_mode | stat.S_IXUSR)
+        started = time.monotonic()
+        with (
+            mock.patch.dict(os.environ, {"PATH": f"{self.tmp}:{os.environ['PATH']}"}),
+            mock.patch.object(self.hook_conventions, "GIT_TIMEOUT", 1),
+        ):
+            self.assertIsNone(self.hook_conventions.git(self.tmp, "status"))
+        self.assertLess(time.monotonic() - started, 4)
+
     def test_an_escaped_backslash_does_not_join_the_next_line(self) -> None:
         """`\\` before a newline is a literal backslash, so the next line is a command of its own."""
         words = [w for w in self.hook_conventions.segments("echo foo\\\\\ngit checkout -b BadName")]

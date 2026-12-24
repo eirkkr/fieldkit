@@ -10,6 +10,7 @@ import contextlib
 import io
 import json
 import pathlib
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -82,6 +83,27 @@ class RegisterHooksTest(unittest.TestCase):
         commands = [e["command"] for g in self.groups("PreToolUse") for e in g["hooks"]]
         self.assertEqual(len(commands), 3)
         self.assertTrue(all(c.startswith("python3 /moved/hooks/") and c.endswith(" || true") for c in commands))
+
+    def test_a_kit_path_the_shell_would_split_or_run_still_starts_each_hook(self) -> None:
+        """Run as Claude Code runs it, through a shell: `|| true` would hide a hook that never started."""
+        kit = self.settings.parent / "my kit; $(false) 'x'"
+        (kit / "hooks").mkdir(parents=True)
+        for _, _, file in EXPECTED:
+            (kit / "hooks" / file).write_text(f"print({file!r})\n", encoding="utf-8")
+        sys.argv = ["register_hooks.py", str(kit)]
+        self.register()
+        commands = [e["command"] for event in ("Stop", "PreToolUse") for g in self.groups(event) for e in g["hooks"]]
+        ran = [subprocess.run(c, shell=True, capture_output=True, text=True, check=True).stdout for c in commands]
+        self.assertEqual(sorted(ran), sorted(f"{file}\n" for _, _, file in EXPECTED))
+
+    def test_an_unquoted_entry_is_rewritten_quoted_in_place(self) -> None:
+        old = [{"type": "command", "command": f"python3 /my kit/hooks/{file} || true"} for _, _, file in EXPECTED]
+        self.settings.write_text(json.dumps({"hooks": {"Stop": [{"hooks": old[:1]}], "PreToolUse": [{"hooks": old[1:]}]}}))
+        sys.argv = ["register_hooks.py", "/my kit"]
+        with mock.patch("builtins.input", return_value="y"):
+            self.register()
+        commands = [e["command"] for event in ("Stop", "PreToolUse") for g in self.groups(event) for e in g["hooks"]]
+        self.assertEqual(commands, [f"python3 '/my kit/hooks/{file}' || true" for _, _, file in EXPECTED])
 
     def test_non_ascii_text_is_kept_literal_and_out_of_the_diff(self) -> None:
         seed = json.dumps({"note": "a — b"}, indent=2, ensure_ascii=False) + "\n"
