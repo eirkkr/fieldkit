@@ -162,6 +162,7 @@ class CreditHookTest(unittest.TestCase):
         view_ = view("app/copilot-swe-agent", "Copilot")
         reason = self.reason(self.run_hook("A body.", FAKE_VIEW=view_, FAKE_API_FAILS="1"))
         self.assertIn("+Copilot@", reason)
+        self.assertIn("bot's login failed (`gh api` failed: exit status 1)", reason)
 
     def test_several_credit_lines_pass(self) -> None:
         """A last paragraph of two credit lines credits both authors."""
@@ -232,6 +233,8 @@ class CreditHookTest(unittest.TestCase):
         self.assertIn("<id>+human@users.noreply.github.com", reason)
         self.assertIn("`<id>` is a placeholder", reason)
         self.assertIn("exit status 1", reason)
+        self.assertIn("no-reply address", reason)
+        self.assertNotIn("bot's login", reason)
 
     def test_failed_lookup_refuses_the_merge_saying_why(self) -> None:
         """When `gh pr view` fails the merge is refused, with gh's own message."""
