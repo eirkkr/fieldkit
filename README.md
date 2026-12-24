@@ -51,12 +51,15 @@ Requires [just](https://just.systems) and [uv](https://docs.astral.sh/uv/).
 
    This makes `/kit-reconcile` available in every repo. See "Rolling out a rule change to consumers".
 
-2. **Wire a consumer repo.** From the consumer repo root, link the kit and `@`-import through the symlink:
+2. **Wire a consumer repo.** From the consumer repo root, link the kit, ignore the link and Claude Code's own worktrees, and `@`-import through the symlink:
 
    ```bash
    ln -s ~/src/fieldkit .fieldkit
    echo '.fieldkit' >> .gitignore
+   echo '.claude/worktrees/' >> .gitignore
    ```
+
+   Claude Code puts the worktrees it makes itself (for sub-agents and `claude --worktree`) under `.claude/worktrees/`, which would otherwise show as untracked in the main checkout. Ignore that folder only, not all of `.claude/`, since a repo may track other files there.
 
    ```markdown
    @.fieldkit/KIT.md
@@ -64,7 +67,7 @@ Requires [just](https://just.systems) and [uv](https://docs.astral.sh/uv/).
 
    Put the import at the **foot** of the consumer's `CLAUDE.md`, after its own content. Imports expand in place and `KIT.md` carries its own H1, so an import near the top drops a second top-level heading above the repo's own rules, leaving them reading as subsections of the generic guidance. At the foot it reads as an appendix instead. The kit's own `CLAUDE.md` does the same.
 
-   For a Python repo, also add `@.fieldkit/conventions/python/README.md`; it stays slim and indexes `code`, `setup`, and `testing`, which Claude reads on demand; see also "Enabling the Python skills in a consumer repo". `.fieldkit` is gitignored - every collaborator or CI checkout runs this step once to recreate the symlink.
+   For a Python repo, also add `@.fieldkit/conventions/python/README.md`; it stays slim and indexes `code`, `setup`, and `testing`, which Claude reads on demand; see also "Enabling the Python skills in a consumer repo". `.fieldkit` is gitignored - every collaborator or CI checkout runs the `ln` command once to recreate the symlink. The `.gitignore` lines are committed, so they are not added again.
 
 3. **Grant Claude access to the kit.** `just install` patches `~/.claude/settings.json`: adds the kit path to `permissions.additionalDirectories` so all consumer sessions can read it without a prompt, and sets `autoMemoryEnabled: false` so learnings go into docs or CLAUDE.md rather than machine-local memory files. It also sets `attribution: {commit: "", pr: "", sessionUrl: false}` so commits and PRs carry no AI attribution, `worktree.baseRef: "fresh"` so a worktree Claude Code makes itself (a sub-agent's, `claude --worktree`) branches from the remote default branch, and `.fieldkit` in `worktree.symlinkDirectories` so it carries the repo's kit link ([ADR 069](docs/decisions/069-configure-new-worktrees.md); written without asking unless it would replace a `worktree` value you hold), `statusLine` to run the kit's linked `statusline-command.sh`, a `hooks.Stop` entry for the autofix hook (see "Auto-fixing and catching formatter drift"), and `hooks.PreToolUse` entries for the branch-name, merge-message and main-checkout-edit hooks (see "Refusing non-conforming branch names", "Enforcing commit messages" and "Refusing edits in the main checkout") - if the existing file already differs from any of the others, it shows the diff and asks before changing it. Each of these only touches its own key, leaving the rest of the file alone.
 
@@ -210,7 +213,7 @@ After merging a rule change here, a consumer repo may need matching changes - do
 
 It reviews the kit's recent history, then reconciles this repo's agent-facing docs and tooling to the current conventions, working on one branch and PR and showing what changed. It asks only about a large fix or one that needs a decision.
 
-It also checks, whatever the range, that this repo's references into the kit still resolve - the `.fieldkit` symlink, every `@.fieldkit/...` import, the `.fieldkit/...` paths in tracked files, and any link into the kit that now dangles. A stale instruction loads and says the wrong thing; a broken reference doesn't load at all, leaving the session with rules missing rather than wrong. Unresolved references are fixed in the same run - see [ADR 040](docs/decisions/040-reconcile-verifies-references.md). A workflow that checks out the kit unpinned, or at a pin behind the kit's `main`, has its `ref:` pinned or raised to the reconciled commit on the same branch.
+It also checks, whatever the range, that this repo's references into the kit still resolve - the `.fieldkit` symlink, every `@.fieldkit/...` import, the `.fieldkit/...` paths in tracked files, and any link into the kit that now dangles. A stale instruction loads and says the wrong thing; a broken reference doesn't load at all, leaving the session with rules missing rather than wrong. Unresolved references are fixed in the same run - see [ADR 040](docs/decisions/040-reconcile-verifies-references.md). A workflow that checks out the kit unpinned, or at a pin behind the kit's `main`, has its `ref:` pinned or raised to the reconciled commit on the same branch. It also adds `.claude/worktrees/` to the root `.gitignore` where that line is missing.
 
 Each consumer tracks how far it has caught up in a committed `.fieldkit-rev` file - the kit commit it was last reconciled to. With no argument the command reconciles every kit commit since that marker, then advances it; a no-op reconcile still opens a marker-only PR, recording the repo was checked. On a repo with no marker yet it reviews just the latest commit, warns, and creates the file. Override the range with `/kit-reconcile N` (the last N commits) or `/kit-reconcile latest` (the latest only). See
 [ADR 012](docs/decisions/012-reconcile-marker.md).
