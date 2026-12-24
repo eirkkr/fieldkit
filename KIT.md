@@ -28,12 +28,20 @@ Where these rules conflict with the repo's own docs, flag it briefly before proc
 - Commit onto the current branch, even if its work looks unrelated.
 - New work from the default branch: before the first edit to a non-ignored file, run `.fieldkit/scripts/new-worktree.sh <type> <description>` from the main checkout, then `EnterWorktree` the path it prints. Failure or refused entry: tell the reviewer; at exit 3 enter it, otherwise stop. In a worktree or on a non-default branch: stay.
 - A gate on a *follow-up* never holds the action before it: land the push, then ask.
-- A finding is *small* when fixing costs less than filing an issue, or slightly more. Small and unrelated: fix on the branch, act-then-show, own commit, named in the PR description; on a change's stage PR, only in files the stage already touches. Any other finding becomes an issue: say what it would say, file on a yes.
 - Route lessons worth keeping by scope: generic to the shared conventions kit, repo-specific to that repo's docs.
 - Fix the cause before suppressing (`# type: ignore`, `# noqa`, tool exclusion). Suppress only when the tool is wrong about the file's context (generated, vendored).
 - Recommend on correctness; state effort, churn and consistency as costs beside it ("X is more correct; switching costs Y"). When costs are high enough to matter, give both options. Consistency decides only between equally correct options.
 - Delegate to a subagent to isolate context (large throwaway exploration), not to save on a small task: a fresh subagent re-pays context. One that may edit files, a reviewer's mutation probe included, gets `isolation: "worktree"`.
 - Re-derive any count or file-contents claim from the tree as you write it into an ADR, spec, issue or commit message. Partial read is not reading: never claim what a document "never addresses" from one.
+
+### Findings
+
+- *Large* (not a review's size): the reviewer would want its fix as a separate PR. *Related*: the branch's change (on a stage's, the stage's) caused it, or is incomplete or wrong without the fix.
+- Non-default branch, head not approved (on GitHub counts): fix unasked, related or not, a reproduced finding if it isn't large, needs no decision and isn't a later stage's, a stage's untouched files included. Unrelated fix: own commit, named in the PR body.
+- Large or needs a decision: fix on the branch only after a yes. A fix that grows large: back it out, treat as large.
+- Issue: only when unrelated and large, or a decision is left unsettled; say what it would say, file on a yes.
+- Next stop: one report of fixes, plus each waiting finding (proposed issues too) with your proposal and why. The reviewer may change any outcome, undoing a fix included.
+- List waiting findings in the PR body under **Waiting on you** until answered. While one waits, a bare yes (`yes`, `ok`, `go ahead`, `carry on`) means only the one action your question named; failing that, ask.
 
 ### Linting and formatting
 
@@ -45,7 +53,7 @@ Where these rules conflict with the repo's own docs, flag it briefly before proc
 
 - Green CI covers only machine-enforced rules. Audit review-enforced conventions (ordering, spacing, doc accuracy) by hand against the diff.
 - A branch that adds or changes a convention: audit existing code for violations, fix docs still teaching the old pattern.
-- Fix pre-existing convention violations in files you edit; never extend them. A fix that isn't *small* (usually spanning modules) becomes an issue.
+- Fix pre-existing convention violations in files you edit, as unrelated findings; never extend them.
 - Read an artifact edited many times end to end, as a document, before calling it finished: every edit can be right while the whole drifts from its stated goal. Last pass.
 
 ## Load on Demand

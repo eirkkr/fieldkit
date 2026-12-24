@@ -12,11 +12,11 @@ Decide, from context in hand plus `conventions/git.md`'s branch and commit rules
 - commit message
 - exact list of files to stage
 
-If the branch has an open PR (`gh pr view --json number,url,title,body,comments`), check its description against what you're about to push, including `Closes #X` for an issue the push finishes. If stale, draft a revised title/body, keeping the human's wording where it still holds. A **Review** line is rewritten from the PR's comments (`conventions/specs.md`, "The PR body"). `$ARGUMENTS`, if given, is extra context.
+If the branch has an open PR (`gh pr view --json number,url,title,body,comments,reviewDecision`), check its description against what you're about to push, including `Closes #X` for an issue the push finishes. If stale, draft a revised title/body, keeping the human's wording where it still holds. A **Review** line is rewritten from the PR's comments (`conventions/specs.md`, "The PR body"). `reviewDecision` `APPROVED`: push no finding's fix without the reviewer's yes. `$ARGUMENTS`, if given, is extra context.
 
 Then run it, in this turn:
 
-1. `git status`. Unexpected tree (mid-merge, files touched outside the list, unrelated change mixed in): stop and ask.
+1. `git status`. Unexpected tree (mid-merge, or a change you did not make, listed or not): stop and ask. Your own changes meant for another commit stay unstaged.
 2. Branch name needs changing:
    - on the default branch (`gh repo view --json defaultBranchRef -q .defaultBranchRef.name`): recovery only, as `KIT.md` has a session make its worktree before its first edit: the edits are already in this checkout and a worktree would leave them behind. Create and switch to the new branch here, not in a worktree.
    - on a branch that breaks the rules, no remote branch yet (`git ls-remote --exit-code --heads origin <branch>` fails): `git branch -m <new name>`.

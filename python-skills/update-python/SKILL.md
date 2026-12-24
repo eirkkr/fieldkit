@@ -67,11 +67,11 @@ Done when every leftover hit is history: a changelog, an archived design, a meas
 1. `uv lock` and `uv sync --all-groups`.
 2. Clear caches built under the old interpreter (`ruff clean`, `rm -rf .mypy_cache`).
 3. *Minor only:* project enables ruff's `UP` rules: `uv run ruff check --select UP --fix`, report what it rewrote.
-4. `just check`; add any new `DeprecationWarning` to step 4's deprecations. A failure the default branch also has isn't the update's: say what an issue for it would contain, ask whether to file or fix here.
+4. `just check`; add any new `DeprecationWarning` to step 4's deprecations. A failure the default branch also has isn't the update's: it is an unrelated finding (`KIT.md`, "Findings"), so fix it here in its own commit unless it is large or needs a decision.
 5. Rebuild every Dockerfile stage; check `python --version` in the image.
 
-Done when `just check` is green and every image runs the target.
+Done when `just check` is green, a failure left waiting for the user aside, and every image runs the target.
 
 ## 7. Report
 
-The update; whether dependencies went first; every pin changed, by file; the release-note findings and what was adopted; deprecations and new warnings; `docs/version-pins.md` changes.
+The update; whether dependencies went first; every pin changed, by file; the release-note findings and what was adopted; deprecations and new warnings; `docs/version-pins.md` changes; unrelated fixes and waiting findings.

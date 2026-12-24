@@ -48,12 +48,12 @@ Read the kit history for that range with `git -C .fieldkit log main` and `git -C
 
 The steps above reconcile *instructions*, not the *codebase*. For each changed convention in range, judge whether existing code now violates it.
 
-A violation fix that is *small* (KIT.md's definition) goes on the reconcile branch as its own commit, named in the PR description. The CI pin is one.
+Each violation is an unrelated finding (KIT.md, "Findings"). One that is not large and needs no decision goes on the reconcile branch as its own commit, named in the PR description. The CI pin is one.
 
-Anything not small is *bigish*: stop and ask: fold in, file an issue (title and finding in a sentence), or skip. Sweeping the whole codebase stays a separate job.
+For the large ones and any needing a decision, stop and ask once about all of them together: fold in, file an issue (title and finding in a sentence), or skip. Sweeping the whole codebase stays a separate job.
 
 ## Advance the marker and open the PR
 
 Set `.fieldkit-rev` to the kit HEAD reconciled to (`git -C .fieldkit rev-parse main`), creating it if absent; commit the bump with the reconcile edits. Nothing to change: still open a marker-only PR, recording the repo was checked up to this commit.
 
-Follow the kit's git conventions: work on one reconcile branch, open a PR. Act-then-show: make the edits, then show what changed; no approval before editing. Ask first only for a bigish follow-up (above).
+Follow the kit's git conventions: work on one reconcile branch, open a PR. Act-then-show: make the edits, then show what changed; no approval before editing. Ask first only for a large follow-up or one needing a decision (above).
