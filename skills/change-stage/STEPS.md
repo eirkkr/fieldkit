@@ -41,7 +41,7 @@ Suggest no review. A decline, if the same message made one, was posted first.
 
 ## Changes to the steps
 
-1. Edit `## Steps` in the stage's issue.
+1. Edit `## Steps` in the stage's issue. Word to build in the same message: the reviewer has not seen a new or changed test location, so write `not confirmed` beside it (`SKILL.md` step 5).
 2. Comment what changed and why.
 3. Post `Steps ready` again, which voids older approvals.
 4. Name where each step's tests go ("A stage's issue"): the word to build confirms them. Close the stop with a suggested review of the steps, sized as above, or one line saying none is worth running; an `at steps` ending governs and suggests nothing. Say what has not been reviewed. Message also gave the word to build: post it and build (the opening paragraph), the record written by "The word to build" step 2. Else write the record ("Writing the record" in `GATE.md`), stop.

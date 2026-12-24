@@ -75,6 +75,13 @@ Done when `git branch --show-current` prints the stage's branch name.
 
 One step, one commit, through the `push` skill, with the subject and body "Building a stage" gives. A fix the reviewer said yes to before the branch was cut is made first. A finding met on the way is handled as `KIT.md`'s "Findings" says, an unrelated fix being its own commit with no step number ("Building a stage"). One that waits for the reviewer is listed in a comment on the stage's issue until the PR opens, then in its body.
 
+A step naming where its tests go, `mattpocock-skills:tdd` installed: build it through that skill at those locations. The word to build confirmed them, so ask nothing more.
+
+- Location the reviewer was not shown is not confirmed: one marked `not confirmed` in `## Steps` ([STEPS.md](STEPS.md), "Changes to the steps"), or a further one the build finds the step needs. That step takes its `Done when` as its check instead, named under **Changed from the plan**. Tests already written at confirmed locations stay.
+- No location, or no plugin: `Done when` is the check. No departure, so not listed.
+
+One commit per step through `push` either way, and every `Done when` is still checked.
+
 A step that cannot be verified, or shows the plan is wrong: write the record ("Writing the record" in `skills/change-stage/GATE.md`), stop, tell the reviewer.
 
 Done when every step has a commit, its `Done when` checked, and the repo's full check passes.
