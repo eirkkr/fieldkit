@@ -31,7 +31,7 @@ Rejected:
 - Pull requests grow and carry changes nobody planned, which makes their review and CI slower. One commit per unrelated fix keeps each one separable, and the reviewer can have any undone.
 - A stage's diff can hold files its steps never mention, so reviews of its requirements are told which fixes are expected.
 - Filing was where extra scope was weighed ([ADR 042](042-regate-issue-filing.md)). For what is fixed without asking, the report at the next stop and the reviewer's undo are what remain.
-- A gate can now have findings to answer as well as an approval to give, so a bare yes while one waits is asked about.
+- A gate can now have findings to answer as well as an approval to give, so a bare yes while one waits is asked about, unless it answers a question naming one action.
 - "Large" may be read cautiously, leaving agents proposing issues as before. The cases below say what is intended.
 - The rules are loaded in every session, so the context budget ([ADR 060](060-budget-the-always-loaded-context.md)) rises from 7900 to 9100 bytes.
 

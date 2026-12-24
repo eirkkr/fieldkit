@@ -40,8 +40,8 @@ Where these rules conflict with the repo's own docs, flag it briefly before proc
 - On a non-default branch, fix without asking, related or not, any finding you reproduced that needs no decision, isn't large and no later stage will handle. A stage's branch is no different, untouched files included. Each unrelated fix is its own commit, named in the PR body.
 - Large or needing a decision: fix on the branch only after a yes. A fix that grows large: stop, take out the partial edits, treat as large.
 - Propose an issue only when a finding is unrelated and large, or its decision is left unsettled: say what it would say, file on a yes. A proposed issue waits too.
-- At your next stop, report in one message what you fixed, and each finding waiting with what you propose and why. The reviewer can move any to another outcome, undoing a fix included.
-- List each waiting finding in the PR body, under **Waiting on you**, until answered; before a PR, in a comment on the stage's or change's issue, if any. While one waits on a PR, a bare yes (`yes`, `ok`, `go ahead`, `carry on`) is not approval: ask what it means. A message that approves or says to merge still merges; name the unanswered ones again after.
+- At your next stop, report in one message what you fixed, and what waits with your proposal and why. The reviewer can move any finding, undoing a fix included.
+- List each waiting finding in the PR body, under **Waiting on you**, until answered; before a PR, in a comment on the stage's or change's issue, if any. While one waits on a PR, a bare yes (`yes`, `ok`, `go ahead`, `carry on`) means only the one action your question named; failing that, ask. A message that approves or says to merge still merges; name the unanswered ones again after.
 - At an approved head (a GitHub approval counts), push no finding's fix without a yes, `merge`'s and `pr`'s own fixes aside. Hold the merge only when a finding made after the approval shows the approved change is wrong, and ask what to do; else merge, then raise it.
 
 ### Linting and formatting
