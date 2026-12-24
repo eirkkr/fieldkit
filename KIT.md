@@ -28,12 +28,21 @@ Where these rules conflict with the repo's own docs, flag it briefly before proc
 - Commit onto the current branch, even if its work looks unrelated.
 - New work from the default branch: before the first edit to a non-ignored file, run `.fieldkit/scripts/new-worktree.sh <type> <description>` from the main checkout, then `EnterWorktree` the path it prints. Failure or refused entry: tell the reviewer; at exit 3 enter it, otherwise stop. In a worktree or on a non-default branch: stay.
 - A gate on a *follow-up* never holds the action before it: land the push, then ask.
-- A finding is *small* when fixing costs less than filing an issue, or slightly more. Small and unrelated: fix on the branch, act-then-show, own commit, named in the PR description; on a change's stage PR, only in files the stage already touches. Any other finding becomes an issue: say what it would say, file on a yes.
 - Route lessons worth keeping by scope: generic to the shared conventions kit, repo-specific to that repo's docs.
 - Fix the cause before suppressing (`# type: ignore`, `# noqa`, tool exclusion). Suppress only when the tool is wrong about the file's context (generated, vendored).
 - Recommend on correctness; state effort, churn and consistency as costs beside it ("X is more correct; switching costs Y"). When costs are high enough to matter, give both options. Consistency decides only between equally correct options.
 - Delegate to a subagent to isolate context (large throwaway exploration), not to save on a small task: a fresh subagent re-pays context. One that may edit files, a reviewer's mutation probe included, gets `isolation: "worktree"`.
 - Re-derive any count or file-contents claim from the tree as you write it into an ADR, spec, issue or commit message. Partial read is not reading: never claim what a document "never addresses" from one.
+
+### Findings
+
+- *Large*: the reviewer would want its fix as a PR of its own. *Related*: the branch's change (a stage's, on its branch) caused it, or is wrong or incomplete without the fix.
+- On a work branch, fix without asking, related or not, any finding you reproduced that needs no decision, isn't large and no later stage will handle. A stage's branch is no different, untouched files included. Each unrelated fix is its own commit, named in the PR body.
+- Large or needing a decision: fix only after a yes. A fix that grows large: stop, take out the partial edits, treat as large.
+- Propose an issue only when a finding is unrelated and large, or its decision is left unsettled: say what it would say, file on a yes.
+- At your next stop, report in one message what you fixed, and each finding waiting with what you propose and why. The reviewer can move any to another outcome, undoing a fix included.
+- List each waiting finding in the PR body until answered; before there is a PR, in a comment on the stage's or change's issue. While one waits on a PR, ask what a bare yes (`yes`, `ok`, `go ahead`, `carry on`) means; don't read it as approval. A message that approves or says to merge still merges; name the unanswered ones again after.
+- At an approved head (a GitHub approval counts), push no finding's fix without a yes, `merge`'s and `pr`'s own fixes aside. Hold the merge only for a finding made after the approval that makes the approved change wrong, and ask what to do; else merge, then raise it.
 
 ### Linting and formatting
 
@@ -45,7 +54,7 @@ Where these rules conflict with the repo's own docs, flag it briefly before proc
 
 - Green CI covers only machine-enforced rules. Audit review-enforced conventions (ordering, spacing, doc accuracy) by hand against the diff.
 - A branch that adds or changes a convention: audit existing code for violations, fix docs still teaching the old pattern.
-- Fix pre-existing convention violations in files you edit; never extend them. A fix that isn't *small* (usually spanning modules) becomes an issue.
+- Fix pre-existing convention violations in files you edit, as unrelated findings; never extend them.
 - Read an artifact edited many times end to end, as a document, before calling it finished: every edit can be right while the whole drifts from its stated goal. Last pass.
 
 ## Load on Demand
