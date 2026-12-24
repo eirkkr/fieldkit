@@ -10,7 +10,7 @@ Reviewer has not asked for the final review: offer it, saying what it would read
 
 When they ask for it:
 
-1. Gather the change: for each stage closed by a PR, `gh issue view <stage> --json closedByPullRequestsReferences`, then `gh pr diff <pr>`. A stage closed as not planned was dropped and has none. Read the newest record of every stage and of the change's issue ("The record"), and reconcile each that exists as "Writing the record" step 3 in `GATE.md` does, posting the ones that change: a closed stage's record is written nowhere else. A stage with none gets none.
+1. Gather the change: for each stage closed by a PR, `gh issue view <stage> --json closedByPullRequestsReferences`, then `gh pr diff <pr>`. A stage closed as not planned was dropped and has none. Read the newest record of every stage and of the change's issue ("The record"), and reconcile each that exists as "Writing the record" step 3 in `GATE.md` does, editing the ones that change: a closed stage's record is written nowhere else. A stage with none gets none.
 2. Dispatch fresh agents, at the agent and effort proposed or the reviewer's change, over those diffs, with the brief's requirements, one per direction: requirements unmet; things built that no requirement asked for; requirements no test holds. A fourth reads them against the repo's conventions. Each rates its findings `BLOCKING` or `MINOR`.
 3. Re-read every issue the change cites in code, comments and docs: open, and about the thing cited.
 4. Reproduce each finding, then triage: one more stage to fix it, an issue to file, or rejected with the reason.
