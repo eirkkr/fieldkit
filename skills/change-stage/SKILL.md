@@ -73,7 +73,7 @@ Done when `git branch --show-current` prints the stage's branch name.
 
 ## 5. Build
 
-One step, one commit, through the `push` skill, with the subject and body "Building a stage" gives. A finding met on the way is handled as `KIT.md`'s "Findings" says, an unrelated fix being its own commit with no step number ("Building a stage"). One that waits for the reviewer is listed in a comment on the stage's issue until the PR opens, then in its body.
+One step, one commit, through the `push` skill, with the subject and body "Building a stage" gives. A fix the reviewer said yes to before the branch was cut is made first. A finding met on the way is handled as `KIT.md`'s "Findings" says, an unrelated fix being its own commit with no step number ("Building a stage"). One that waits for the reviewer is listed in a comment on the stage's issue until the PR opens, then in its body.
 
 A step that cannot be verified, or shows the plan is wrong: write the record ("Writing the record" in `skills/change-stage/GATE.md`), stop, tell the reviewer.
 

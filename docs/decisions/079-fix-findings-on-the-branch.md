@@ -8,7 +8,7 @@ A finding is fixed on the branch it turns up on unless there is a reason not to.
 - A finding that the agent has reproduced, that no later stage will handle, that needs no decision and is not large, is fixed without asking, related or not. A stage's branch is no different, including files the stage does not otherwise touch.
 - A finding that is large or needs a decision waits for the reviewer's yes. Waiting findings are listed in the pull request body, or on the issue before there is one.
 - An issue is proposed only for a finding that is unrelated and large, or whose decision the reviewer leaves unsettled. Filing still needs a yes.
-- At an approved head no finding's fix is pushed without a yes, apart from the fixes the `merge` and `pr` skills make themselves. The merge waits only for a finding made after the approval that makes the approved change wrong.
+- At an approved head no finding's fix is pushed without a yes, apart from the fixes the `merge` and `pr` skills make themselves. The merge waits only when a finding made after the approval shows the approved change is wrong.
 
 The rules are in `KIT.md` ("Findings"), `conventions/specs.md` and the skills that triage findings.
 

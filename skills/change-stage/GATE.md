@@ -11,7 +11,7 @@ A *fresh* agent is a subagent given only what is listed here, nothing from this 
 1. Run what the reviewer asked for: the skills they named, else the axes of "Review" they chose, each as a fresh agent, in parallel, at the agent and effort proposed or the reviewer's change ("Sizing a suggestion"). Each rates its findings `BLOCKING` or `MINOR`.
    - **Conventions.** Give it `git diff origin/<default>...HEAD` and the repo's convention docs. It reports each place the diff breaks one, and each thing a person will read that is not in plain words.
    - **Requirements.** Give it the same diff, the stage's steps, the brief's requirements and the PR body's **Changed from the plan**, saying the unrelated fixes named there are expected. It reports each requirement the stage claims and misses, each with no test behind it, and each thing built that none asked for.
-2. Reproduce each finding, then triage as "Review", "Findings" says: fix it here as a commit; edit it into the later stage that will handle it, with a comment there saying so; leave it waiting, listed under **Waiting on you** in the PR body; list it as an issue to file; or reject it with the reason. On a PR approved on GitHub, no fix is pushed without the reviewer's yes, so each one waits.
+2. Reproduce each finding, then triage as "Review", "Findings" says: fix it here as a commit; edit it into the later stage that will handle it, with a comment there saying so; leave it waiting, listed under **Waiting on you** in the PR body; list it as an issue to file, under **Waiting on you** too until answered; or reject it with the reason. On a PR approved on GitHub, no fix is pushed without the reviewer's yes, so each one waits.
 3. Comment the findings and outcomes on the PR as `## Review findings` ("Review"), `No findings.` when there are none, so every round leaves its comment; rewrite the Review line from the comments ("The PR body").
 4. `gh pr checks --watch`. Show the reviewer, in one message, the findings and outcomes and what waits for them with what you propose and why, then close the stop as "Review", "When it is offered" says, looking for the newest ending comment on the PR ("What is said at a gate"): a fix made here is what a suggested review would read, named with its size, reason, agent and effort ("Sizing a suggestion"). Write the record ("Writing the record"). Stop.
 
@@ -28,7 +28,7 @@ Any answer asking for something to change is this one, an answer about a finding
 
 ## A finding answered
 
-The reviewer answers a waiting finding, or moves any finding to another outcome, undoing a fix included. Before the PR is open there is none to find: do step 1, take the finding off the comment on the stage's issue that lists it, and go on where `SKILL.md` step 2 puts the stage. Otherwise:
+The reviewer answers a waiting finding, or moves any finding to another outcome, undoing a fix included. Before the PR is open there is none to find: do step 1, take the finding off the comment on the stage's issue that lists it, and go on where `SKILL.md` step 2 puts the stage. A fix then is made on the stage's branch, entered as step 2, state 1's "On yes" does; with no branch cut yet, note the answer on that comment and fix it once the word to build has cut one. With a PR open:
 
 1. Do what they said: fix it on the stage's branch through `push`; edit it into a later stage, with a comment there; file the issue; reject it; or revert the fix they want undone. Where they leave its decision unsettled, propose an issue and file it on their yes.
 2. Where a review found it, edit that round's `## Review findings` comment to give the new outcome (the command in "One comment, edited in place" step 3).
@@ -53,7 +53,7 @@ Any clear yes is approval, and the word to merge, unless another stage waits for
 
 1. Write down what the gate decided ("What is said at a gate"): in the PR's gate comment ("One comment, edited in place"); in the brief with its comment if the plan changed; in an ADR committed to the stage's branch if it outlasts the change. Rewrite the PR body's Review line from the comments ("The PR body"), so a run that died after an ending still merges with it recorded.
 2. File the issues the reviewer said yes to.
-3. Merge through the `merge` skill. Step 1's ADR commit is the only push the approval survives: the approved sha is the head it leaves. A fix the reviewer asked for is not that push. No finding's fix is pushed from here without their yes, `merge`'s and `pr`'s own fixes aside, and a finding made now holds the merge only where it makes the approved change wrong (`KIT.md`, "Findings"). `merge` stops without merging: write the record ("Writing the record") first.
+3. Merge through the `merge` skill. Step 1's ADR commit is the only push the approval survives: the approved sha is the head it leaves. A fix the reviewer asked for is not that push. A finding met now is handled as `KIT.md`'s "Findings" says for an approved head. `merge` stops without merging: write the record ("Writing the record") first.
 
 Change of one pull request: the merge closes the change. Write the record ("Writing the record"), report the merge, stop.
 
