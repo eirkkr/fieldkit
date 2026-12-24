@@ -95,9 +95,9 @@ Form, columns and answers: "The record" in `conventions/specs.md`. At each stop,
 Main agent only. A subagent returns its result; the agent that dispatched it writes the row, with the model and effort it passed, `not known` where it passed none. Own work: `model` is the ID the session states, `effort` the effort level, `not known` where the session states none.
 
 1. Rows for two issues (the last stage's approval: the stage's and the change's): steps 2-5 for each.
-2. Read the record on the issue the rows belong to ("One comment, edited in place", step 1; first line `## Record`). None: start one.
-3. Carry it forward. Add rows for the work, suggestions and reviews since; a review suggested again while its row is `awaiting` gets no second row, and work an existing work row covers ("The record") adds only its model and effort there. Then reconcile, for what an earlier run left with no row, from comments by `OWNER`, `MEMBER` or `COLLABORATOR` authors:
-   - A step's commit or a fix in `git log` or the PR's commits, or a plan or steps fix a comment reports, that no work row covers: a work row for its step, round or stop, `not recorded`.
+2. Read the record on the issue the rows belong to ("One comment, edited in place", step 1). None: start one.
+3. Carry it forward. Add rows for the work, suggestions and reviews since; a review suggested again while its row is `awaiting` gets no second row, and work an existing work row covers ("The record") adds only its agent, model and effort there, where new. Then reconcile, for what an earlier run left with no row, from comments by `OWNER`, `MEMBER` or `COLLABORATOR` authors:
+   - A step's commit or a fix in `git log` or the PR's commits, or a plan or steps fix a comment reports, that no work row covers: a work row for its step, review round or send-backs, `not recorded`.
    - A `## Review findings` or `## Final review` comment on the issue or its PR: a row under reviews run, `not recorded` where the comment does not say. It answers the `awaiting` row at its stop: `ran changed` where it shows another agent, model or effort, else `ran as proposed`.
    - An ending comment answers the `awaiting` rows at its stop.
 4. Update answers: an ending or a review run answers its `awaiting` row; an approval or a send-back that does not answer one turns it to `not addressed`. A review run and an ending in one message: the run answers the row.
@@ -105,7 +105,7 @@ Main agent only. A subagent returns its result; the agent that dispatched it wri
 
 ## One comment, edited in place
 
-For the record (on an issue) and the gate comment (on a PR, first line `## Gate`).
+For the record (on an issue, first line `## Record`) and the gate comment (on a PR, first line `## Gate`).
 
 1. Find it: in `gh issue view <n> --json comments`, or `gh pr view <pr> --json comments`, the newest with that first line, `isMinimized` false, `authorAssociation` `OWNER`, `MEMBER` or `COLLABORATOR`.
 2. None: post it (`gh issue comment <n> --body-file -`, or `gh pr comment <pr> --body-file -`).
@@ -116,3 +116,5 @@ For the record (on an issue) and the gate comment (on a PR, first line `## Gate`
    ```
 
    Refused: post that body as a new comment and tell the reviewer; the newest governs.
+
+A gate comment, posted or edited, also takes any send-back fix among the PR's commits that it lacks: a run can die between the fix and the comment.

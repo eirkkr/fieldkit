@@ -27,4 +27,4 @@ Why the choices above:
 - Stages built before this have no record, and a final review says so.
 - Where hiding a comment is refused, older records stay visible. The newest still governs.
 
-> Amended by [078](078-one-record-comment-and-one-gate-comment.md): the record is one comment, edited in place rather than posted whole, and a work row covers a step, a review round or one stop's send-backs.
+> Amended by [078](078-one-record-comment-and-one-gate-comment.md): the record is one comment, edited in place rather than posted whole, and a work row can cover several commits or requests.
