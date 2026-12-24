@@ -22,7 +22,7 @@ Done when every finding has one of those outcomes, the round has its comment and
 Any answer asking for something to change is this one. An ending that comes with it ("fix X, no more reviews") is recorded first, by "A review ended" steps 1 and 2, and the fix follows. A review asked for in the same message runs after the fix, as "A review asked for".
 
 1. Fix it on the stage's branch, as plain commits.
-2. Comment on the PR what was asked and what changed ("What is said at a gate"); bring the PR body up to date, its Review line rewritten from the comments ("The PR body").
+2. Write what was asked and what changed into the PR's gate comment ("What is said at a gate"; "One comment, edited in place"); bring the PR body up to date, its Review line rewritten from the comments ("The PR body").
 3. `gh pr checks --watch`.
 4. Show the reviewer what changed, then close the stop as "Review", "When it is offered" says, looking for the newest ending comment on the PR ("What is said at a gate"). A fix of more than wording is worth a suggested review, which reads the fix's diff and is named with its size, reason, agent and effort ("Sizing a suggestion"); a rewording is not. Write the record ("Writing the record"). Stop.
 
@@ -40,7 +40,7 @@ Done when the ending is a comment on the PR and the Review line carries it. A ru
 
 Any clear yes is approval, and the word to merge, unless another stage waits for the word to build and the yes says neither: `SKILL.md` step 2 asks which first. An ending that comes with it ("looks good, no review needed") is recorded first, by "A review ended" steps 1 and 2, and the approval then runs as below.
 
-1. Write down what the gate decided ("What is said at a gate"): on the PR; in the brief with its comment if the plan changed; in an ADR committed to the stage's branch if it outlasts the change. Rewrite the PR body's Review line from the comments ("The PR body"), so a run that died after an ending still merges with it recorded.
+1. Write down what the gate decided ("What is said at a gate"): in the PR's gate comment ("One comment, edited in place"); in the brief with its comment if the plan changed; in an ADR committed to the stage's branch if it outlasts the change. Rewrite the PR body's Review line from the comments ("The PR body"), so a run that died after an ending still merges with it recorded.
 2. File the issues the reviewer said yes to.
 3. Merge through the `merge` skill. Step 1's ADR commit is the only push the approval survives: the approved sha is the head it leaves. A fix the reviewer asked for is not that push. `merge` stops without merging: write the record ("Writing the record") first.
 
@@ -94,12 +94,27 @@ Form, columns and answers: "The record" in `conventions/specs.md`. At each stop,
 
 Main agent only. A subagent returns its result; the agent that dispatched it writes the row, with the model and effort it passed, `not known` where it passed none. Own work: `model` is the ID the session states, `effort` the effort level, `not known` where the session states none.
 
-1. Rows for two issues (the last stage's approval: the stage's and the change's): steps 2-6 for each.
-2. Read the newest record on the issue the rows belong to: in `gh issue view <n> --json comments`, first line `## Record`, `isMinimized` false, `authorAssociation` `OWNER`, `MEMBER` or `COLLABORATOR`. None: start one.
-3. Carry it forward. Add rows for the work, suggestions and reviews since; a review suggested again while its row is `awaiting` gets no second row. Then reconcile, for what an earlier run left with no row, from comments by `OWNER`, `MEMBER` or `COLLABORATOR` authors:
-   - A step's commit or a fix in `git log` or the PR's commits, or a plan or steps fix a comment reports: a work row, `not recorded`.
+1. Rows for two issues (the last stage's approval: the stage's and the change's): steps 2-5 for each.
+2. Read the record on the issue the rows belong to ("One comment, edited in place", step 1). None: start one.
+3. Carry it forward. Add rows for the work, suggestions and reviews since; a review suggested again while its row is `awaiting` gets no second row, and work an existing work row covers ("The record") adds only its agent, model and effort there, where new. Then reconcile, for what an earlier run left with no row, from comments by `OWNER`, `MEMBER` or `COLLABORATOR` authors:
+   - A step's commit or a fix in `git log` or the PR's commits, or a plan or steps fix a comment reports, that no work row covers: a work row for its step, review round or send-backs, `not recorded`.
    - A `## Review findings` or `## Final review` comment on the issue or its PR: a row under reviews run, `not recorded` where the comment does not say. It answers the `awaiting` row at its stop: `ran changed` where it shows another agent, model or effort, else `ran as proposed`.
    - An ending comment answers the `awaiting` rows at its stop.
 4. Update answers: an ending or a review run answers its `awaiting` row; an approval or a send-back that does not answer one turns it to `not addressed`. A review run and an ending in one message: the run answers the row.
-5. Post it whole (`gh issue comment <n> --body-file -`).
-6. Hide the one before it, with the command in "Approved" step 5. Refused: tell the reviewer; the newest still governs.
+5. Write it back ("One comment, edited in place", steps 2-3).
+
+## One comment, edited in place
+
+For the record (on an issue, first line `## Record`) and the gate comment (on a PR, first line `## Gate`).
+
+1. Find it: in `gh issue view <n> --json comments`, or `gh pr view <pr> --json comments`, the newest with that first line, `isMinimized` false, `authorAssociation` `OWNER`, `MEMBER` or `COLLABORATOR`.
+2. None: post it (`gh issue comment <n> --body-file -`, or `gh pr comment <pr> --body-file -`).
+3. Else edit that one. Write its whole new body, carried forward from the body just read and never from memory, to a temporary file outside the tree:
+
+   ```sh
+   gh api graphql -f id=<comment id> -F body=@<file> -f query='mutation($id:ID!,$body:String!){updateIssueComment(input:{id:$id,body:$body}){issueComment{url}}}'
+   ```
+
+   Refused: post that body as a new comment and tell the reviewer; the newest governs.
+
+A gate comment, posted or edited, also takes any send-back fix among the PR's commits that it lacks: a run can die between the fix and the comment.

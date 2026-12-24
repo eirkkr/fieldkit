@@ -119,9 +119,11 @@ Every other command in the body was run as written. The body closes the stage's 
 
 ### What is said at a gate
 
-A decision made while a stage is reviewed is written down where it will be found: the exchange as a comment on the PR; an edit to the brief, with its comment, if the plan changed; an ADR if it outlasts the change. A gate settled only in a terminal leaves nothing behind.
+A decision made while a stage is reviewed is written down where it will be found: the exchange in the PR's gate comment; an edit to the brief, with its comment, if the plan changed; an ADR if it outlasts the change. A gate settled only in a terminal leaves nothing behind.
 
-The reviewer's ending of the review loop is written down too, as a comment naming the stop:
+A PR has one gate comment, whose first line is `## Gate`. It is posted at the first send-back, or at approval where nothing was sent back but something was decided, and edited in place after ([ADR 078](../docs/decisions/078-one-record-comment-and-one-gate-comment.md)). It sums up what was sent back and what changed, rather than logging each message: a request that revises an earlier one rewrites its line. At approval it also takes what the gate decided. A gate with nothing sent back and nothing decided has none. The newest unhidden one from an `OWNER`, `MEMBER` or `COLLABORATOR` author is the gate comment.
+
+The reviewer's ending of the review loop is written down too, as a comment of its own naming the stop:
 
 | Stop | Comment, where it goes |
 | --- | --- |
@@ -153,7 +155,7 @@ Review is offered, and runs when the reviewer asks for it. A *fresh* agent is on
 Each stage keeps a record of who did its work, which reviews were suggested and what was answered, and what each review found. It is a comment whose first line is `## Record`.
 
 - **Where it lives.** A stage's record is on the stage's issue. The change's issue has one record, holding the rows for planning, for the final review and, for a change of one pull request, all its work.
-- **When it is posted.** It is posted whole at each stop, and before moving on when an approval asks for the next stage or the build, and the one before it is hidden as outdated. The newest unhidden one from an `OWNER`, `MEMBER` or `COLLABORATOR` author is the record.
+- **When it is written.** It is written at each stop, and before moving on when an approval asks for the next stage or the build. The first write posts it and each later one edits that comment in place, so an issue has one record ([ADR 078](../docs/decisions/078-one-record-comment-and-one-gate-comment.md)). The newest unhidden one from an `OWNER`, `MEMBER` or `COLLABORATOR` author is the record.
 - It names no private repository and holds no instructions to an agent.
 
 It has three tables, each under its own heading:
@@ -164,8 +166,8 @@ It has three tables, each under its own heading:
 | `### Reviews suggested` | review, reason, size, proposed agent and effort, answer |
 | `### Reviews run` | round, agent, model, effort, blocking, minor, outcomes, findings |
 
-- A row of `### Work` is one piece of work: drafting the plan, a step's commit or a fix. A review has its row under `### Reviews run`.
-- `agent` is `main` (the agent running the change), `fresh agent` or a skill's name. `model` and `effort` read `not known` where the agent cannot tell. Work an earlier run left no row for reads `not recorded`.
+- A row of `### Work` is one of: drafting the plan; one step; the fixes from one review round; or everything the reviewer sent back about one published plan, one stage's steps or one PR, however many requests or commits that took. A fix to a failed check, or a small fix outside the stage, goes in the row of the work it followed. A review itself has its row under `### Reviews run`.
+- `agent` is `main` (the agent running the change), `fresh agent` or a skill's name. A row that more than one did lists each `agent`, `model` and `effort`, in matching order. `model` and `effort` read `not known` where the agent cannot tell. Work an earlier run left no row for reads `not recorded`.
 - `review` says what is reviewed (plan, steps, PR or final), and the skill where the suggestion named one. The proposed agent is written with its model, as the suggestion named it.
 - `round` is written with its stop (`steps 1`, `PR 2`). Two reviews run for one request are two rows with one round; the parallel axes of one review are one row.
 - `blocking` and `minor` are counts of findings, and read `not rated` where the review did not rate them.
