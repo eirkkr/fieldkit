@@ -85,6 +85,8 @@ Requires [just](https://just.systems) and [uv](https://docs.astral.sh/uv/).
 
 Work too big for one pull request is planned and built as a *change* ([ADR 054](docs/decisions/054-a-change-is-an-issue.md)): an issue holding the plan, a sub-issue and a pull request per stage where it needs more than one, and nothing about it in the repo's files. `/change-plan` asks its questions and writes the issue; `/change-stage` writes a stage's steps and stops for your word to build, then builds the stage, opens its PR and stops for approval. Each names the reviews by fresh agents worth running where it stops and runs none unasked; the reviewer can end the suggestions. Both are linked by `just install` and need no per-repo setup beyond `gh`. Each stage keeps a record on its issue of the work done, the reviews suggested and answered, and what they found. `conventions/specs.md` says what each issue must contain, and a repo can name the reviews to offer under a `## Reviews` heading in its own `CLAUDE.md`.
 
+The [mattpocock-skills](https://github.com/mattpocock/skills) plugin is optional ([ADR 080](docs/decisions/080-the-mattpocock-plugin-is-optional.md)), and the change skills work without it. Where it is installed, its `grilling` asks the planning questions, its `tdd` builds the steps that the repo's tests can hold, and its `code-review` is the default review of a change's pull request.
+
 ## Enabling the Python skills in a consumer repo
 
 Python-only skills live in `python-skills/` and are opt-in per repo ([ADR 043](docs/decisions/043-python-skills-opt-in-per-repo.md)), keeping them out of other sessions. From the consumer repo root:
