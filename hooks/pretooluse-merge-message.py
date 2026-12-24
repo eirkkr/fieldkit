@@ -571,7 +571,8 @@ def missing_credit_lines(text, selector, repo, cwd):
     """The (`Co-authored-by` lines `text` lacks, why an id lookup failed or ""). Raises LookupFailed.
 
     A line's id comes from `gh api users/<login>`, one call per missing
-    author; where that fails the line carries `<id>` and the cause is returned.
+    author; where that fails it comes from the author's no-reply address on a
+    commit, or else the line carries `<id>` and the cause is returned.
     """
     deadline = time.monotonic() + _GH_TOTAL
     view = ["pr", "view", *([selector] if selector else []), *(["-R", repo] if repo else [])]
@@ -602,9 +603,19 @@ def missing_credit_lines(text, selector, repo, cwd):
         except LookupFailed as error:
             found = ""
             id_failure = id_failure or str(error)
-        user_id = found if found.isdigit() else "<id>"
+        user_id = found if found.isdigit() else noreply_id(login, commit_authors)
         lines.append(f"Co-authored-by: {login} <{user_id}+{login}@users.noreply.github.com>")
     return lines, id_failure
+
+
+def noreply_id(login, commit_authors):
+    """The id in the no-reply address a commit gives `login`, or `<id>`: `users/Copilot` is a 404."""
+    address = rf"(\d+)\+{re.escape(login)}@users\.noreply\.github\.com"
+    for author in commit_authors:
+        match = re.fullmatch(address, str(author.get("email")), re.IGNORECASE)
+        if match:
+            return match[1]
+    return "<id>"
 
 
 def bot_login(cwd, deadline, app):

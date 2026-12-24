@@ -405,6 +405,20 @@ class CreditHookTest(unittest.TestCase):
         payload = {"tool_name": "Bash", "cwd": 5, "tool_input": {"command": command}}
         self.assertIn("4242+human@", self.reason(self.run_payload(payload, FAKE_VIEW=view("bot", "human"))))
 
+    def test_a_failed_id_lookup_takes_the_id_from_the_authors_noreply_address(self) -> None:
+        """`users/Copilot` is a 404, but Copilot's commits carry its id in their address."""
+        authors = [{"login": "Copilot", "email": "198982749+Copilot@users.noreply.github.com"}]
+        data = json.dumps({"author": {"login": "bot"}, "commits": [{"authors": authors}]})
+        reason = self.reason(self.run_hook("A body.", FAKE_VIEW=data, FAKE_API_FAILS="1"))
+        self.assertIn("198982749+Copilot@", reason)
+        self.assertNotIn("<id>", reason)
+
+    def test_an_address_naming_another_login_gives_no_id(self) -> None:
+        authors = [{"login": "human", "email": "7+other@users.noreply.github.com"}]
+        data = json.dumps({"author": {"login": "bot"}, "commits": [{"authors": authors}]})
+        reason = self.reason(self.run_hook("A body.", FAKE_VIEW=data, FAKE_API_FAILS="1"))
+        self.assertIn("<id>+human@", reason)
+
     def test_a_pr_of_a_full_page_of_commits_is_read_from_the_rest_list(self) -> None:
         """At 100 commits `pr view` may have cut the list, so the authors are read again, page by page."""
         pages = "\n".join([page(("bot", "x")), page(("human", "y"))])
