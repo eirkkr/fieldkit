@@ -2,7 +2,7 @@
 
 ## Decision
 
-The change skills call three skills of the [mattpocock-skills](https://github.com/mattpocock/skills) plugin where it is installed: `mattpocock-skills:grilling` to ask the reviewer's planning questions, `mattpocock-skills:tdd` to build a step test-first, and `mattpocock-skills:code-review` to review a change's pull request when neither the reviewer nor the repo names a review. The plugin is optional: without it, the change skills plan, build and review by the kit's own text. Where a plugin skill's pace or form differs from the kit's, the kit's wins.
+The change skills call three skills of the [mattpocock-skills](https://github.com/mattpocock/skills) plugin where it is installed: `mattpocock-skills:grilling` to ask the reviewer's planning questions, `mattpocock-skills:tdd` to build a step test-first, and `mattpocock-skills:code-review` to review a change's pull request when neither the reviewer nor the repo names a review. The plugin is optional: without it, the change skills plan, build and review by the kit's own text. Where a plugin skill works differently from the kit's rules, the kit's rules win.
 
 The plugin's `wayfinder`, `to-spec`, `to-tickets` and `implement-spec` are not adopted.
 
@@ -28,7 +28,7 @@ Other suites were looked at on 2026-11-09, and none was adopted whole, adding to
 - Superpowers has no issue record and no gate per stage.
 - Spec Kit keeps its artifacts in repository files and has no formal gates.
 - agent-skills approves the plan once and then runs autonomously.
-- review-gates is a small plugin with no licence stated. One of its ideas is borrowed, that a blocking finding names a concrete failure, and none of its code.
+- review-gates is a small plugin with no licence stated. Its idea that a blocking finding names a concrete failure is worth borrowing. Its code is not used.
 
 No suite found combined approval gates, an issue as the record and a stage as the unit of merge.
 
