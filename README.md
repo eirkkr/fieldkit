@@ -51,12 +51,15 @@ Requires [just](https://just.systems) and [uv](https://docs.astral.sh/uv/).
 
    This makes `/kit-reconcile` available in every repo. See "Rolling out a rule change to consumers".
 
-2. **Wire a consumer repo.** From the consumer repo root, link the kit and `@`-import through the symlink:
+2. **Wire a consumer repo.** From the consumer repo root, link the kit, ignore the link and Claude Code's own worktrees, and `@`-import through the symlink:
 
    ```bash
    ln -s ~/src/fieldkit .fieldkit
    echo '.fieldkit' >> .gitignore
+   echo '.claude/worktrees/' >> .gitignore
    ```
+
+   Claude Code puts the worktrees it makes itself (for sub-agents and `claude --worktree`) under `.claude/worktrees/`, which would otherwise show as untracked in the main checkout. Ignore that folder only, not all of `.claude/`, since a repo may track other files there.
 
    ```markdown
    @.fieldkit/KIT.md
