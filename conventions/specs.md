@@ -159,7 +159,7 @@ Review is offered, and runs when the reviewer asks for it. A *fresh* agent is on
   2. Otherwise, the review the repo's table gives. Where no row matches, none is proposed.
   3. With no table, or where the reviewer asks for a review without naming one and no row matches, `mattpocock-skills:code-review` where installed ("Plugin skills"), else two fresh agents on the two axes.
 
-  A skill that is not installed is passed over, whether the reviewer or the table named it, and the agent says so; where that leaves nothing to run, choice 3 applies, whatever its conditions. A bare `code-review`, from the reviewer or in a table, means `mattpocock-skills:code-review` where that is installed; `/code-review` and `ultra` are Claude Code's own review. Reviews of a plan, of a stage's steps and of a whole change, and of an ordinary PR, do not default to `mattpocock-skills:code-review`.
+  A skill that is not installed is passed over, whether the reviewer or the table named it, and the agent says so; where that leaves nothing to run, choice 3 applies, whatever its conditions. A bare `code-review`, from the reviewer or in a table, means `mattpocock-skills:code-review` where that is installed, and Claude Code's own review where it is not. `/code-review` and `ultra` always mean Claude Code's own. Reviews of a plan, of a stage's steps and of a whole change, and of an ordinary PR, do not default to `mattpocock-skills:code-review`.
 
 ## The record
 
