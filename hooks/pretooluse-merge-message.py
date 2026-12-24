@@ -22,10 +22,11 @@ commits or more, pages through the REST commit list. A bot-opened PR with a
 line missing costs one call to learn the bot's login.
 
 GitHub attributes a no-reply address by its id, not its login, so it also
-refuses a credit line whose id isn't the login's. The id comes from the login's
-own no-reply address on a commit, else from `gh api users/<login>`; a line
-that can't be checked is refused. A missing line's id is looked up the other
-way round, the call first, to spell the line out.
+refuses a credit line whose id isn't the login's, anywhere in the last
+paragraph. The id is the one GitHub gives the login's commits - in the paged
+list, or in its own no-reply address on one - else from `gh api users/<login>`;
+a line that can't be checked is refused. A missing line's id is looked up the
+other way round, the call first, to spell the line out.
 
 In a repo that reaches the kit, a `gh pr merge` the hook can't check is
 refused, not let through: a squash commit can't be amended, so an unchecked
@@ -84,10 +85,14 @@ _SHELLS = frozenset({"bash", "sh", "zsh", "dash", "eval"})
 # also takes a mixed paragraph holding a known trailer such as `Signed-off-by`,
 # and looser, in letting a subject line count as one.
 _TRAILER_LINE = re.compile(r"[A-Za-z][A-Za-z0-9-]*:[ \t]+\S.*|[ \t]+\S.*")
-# The (id, login) of a co-author by GitHub's no-reply address, in a commit message or the squash message.
+# A login as it may safely go into a `gh api` path: `_` for an Enterprise Managed User's, `[bot]` for a bot's.
+_LOGIN = r"[A-Za-z0-9_-]+(?:\[bot\])?"
+# A co-author in a commit message, by GitHub's no-reply address, which names the login.
 _NOREPLY_TRAILER = re.compile(
-    r"^Co-authored-by:.*<(\d+)\+([A-Za-z0-9-]+(?:\[bot\])?)@users\.noreply\.github\.com>", re.IGNORECASE | re.MULTILINE
+    rf"^Co-authored-by:.*<\d+\+({_LOGIN})@users\.noreply\.github\.com>", re.IGNORECASE | re.MULTILINE
 )
+# The (id, login) of a no-reply address, wherever it sits in a squash message's co-author line.
+_NOREPLY_ADDRESS = re.compile(rf"<(\d+)\+({_LOGIN})@users\.noreply\.github\.com>", re.IGNORECASE)
 
 # Seconds one `gh` lookup may take, and all the lookups for one `gh pr merge`
 # together: past either the lookup counts as failed and the merge is refused.
@@ -613,8 +618,8 @@ def missing_credit_lines(text, author, commit_authors, cwd, deadline):
     """The `Co-authored-by` lines `text` lacks, then why an id lookup and the bot's login lookup failed, or "".
 
     A line's id comes from `gh api users/<login>`, one call per missing
-    author; where that fails it comes from the author's no-reply address on a
-    commit, or else the line carries `<id>` and the cause is returned.
+    author; where that fails it comes from the author's commits (`commit_id`),
+    or else the line carries `<id>` and the cause is returned.
     """
     missing = credited_authors(author, commit_authors, text)
     opener_failure = ""
@@ -633,7 +638,7 @@ def missing_credit_lines(text, author, commit_authors, cwd, deadline):
         try:
             user_id = looked_up_id(login, cwd, deadline)
         except LookupFailed as error:
-            user_id = noreply_id(login, commit_authors)
+            user_id = commit_id(login, commit_authors)
             if not user_id:
                 user_id = "<id>"
                 id_failure = id_failure or str(error)
@@ -642,25 +647,42 @@ def missing_credit_lines(text, author, commit_authors, cwd, deadline):
 
 
 def miscredited_lines(text, commit_authors, cwd, deadline):
-    """The credit lines in `text` whose id isn't the login's, then those no id could be found for.
+    """The credit addresses in `text` whose id isn't the login's, then those no id could be found for.
 
     The first is (address, right address) pairs, the second (address, why).
-    Every no-reply `Co-authored-by` line in the trailers is checked, whether or
-    not its login authored a commit: GitHub credits whoever the id names.
+    Every no-reply address on a `Co-authored-by` line of the last paragraph is
+    checked, whether or not its login authored a commit: GitHub credits whoever
+    the id names.
     """
     wrong, unchecked, ids = [], [], {}
-    for line_id, login in _NOREPLY_TRAILER.findall(trailers(text)):
+    for line_id, login in credit_addresses(text):
         address = f"{line_id}+{login}@users.noreply.github.com"
         key = login.lower()
         try:
             if key not in ids:
-                ids[key] = noreply_id(login, commit_authors) or looked_up_id(login, cwd, deadline)
+                ids[key] = commit_id(login, commit_authors) or looked_up_id(login, cwd, deadline)
         except LookupFailed as error:
             unchecked.append((address, str(error)))
             continue
         if line_id != ids[key]:
             wrong.append((address, f"{ids[key]}+{login}@users.noreply.github.com"))
     return wrong, unchecked
+
+
+def credit_addresses(text):
+    """The (id, login) of each no-reply address on a `Co-authored-by` line of `text`'s last paragraph.
+
+    Looser than `trailers`, which says what counts as credit: GitHub also reads
+    a line in a paragraph that isn't all trailers, with no space after the
+    colon, or folded onto the next.
+    """
+    lines = re.sub(r"\n[ \t]+", " ", last_paragraph(text)).splitlines()
+    return [
+        address
+        for line in lines
+        if line.lower().startswith("co-authored-by:")
+        for address in _NOREPLY_ADDRESS.findall(line)
+    ]
 
 
 def looked_up_id(login, cwd, deadline):
@@ -671,16 +693,20 @@ def looked_up_id(login, cwd, deadline):
     return found
 
 
-def noreply_id(login, commit_authors):
-    """The id in `login`'s own no-reply address on a commit, or None: `users/Copilot` is a 404.
+def commit_id(login, commit_authors):
+    """The id GitHub gives `login`'s commits, or None: `users/Copilot` is a 404.
 
-    Only an address GitHub maps to `login` counts, so a mistyped one, which
-    maps to another account, vouches for nothing.
+    The paged list carries it; `pr view`'s authors don't, so there it is read
+    from the login's own no-reply address. Only an address GitHub maps to
+    `login` counts, so a mistyped one, which maps to another account, vouches
+    for nothing.
     """
     address = rf"(\d+)\+{re.escape(login)}@users\.noreply\.github\.com"
     for author in commit_authors:
         if str(author.get("login")).lower() != login.lower():
             continue
+        if author.get("databaseId"):
+            return str(author["databaseId"])
         match = re.fullmatch(address, str(author.get("email")), re.IGNORECASE)
         if match:
             return match[1]
@@ -691,8 +717,8 @@ def paged_commit_authors(cwd, deadline, url):
     """The commit authors of a PR with a full page of commits, from the REST list.
 
     `gh pr view` has already given the first page, with each commit's
-    co-authors; the REST list gives each commit's author, and the co-authors
-    named by a no-reply address in its message.
+    co-authors; the REST list gives each commit's author and their id, and the
+    co-authors named by a no-reply address in its message.
     """
     match = re.fullmatch(r"https://([^/]+)/([^/]+)/([^/]+)/pull/(\d+)", url) if isinstance(url, str) else None
     if not match:
@@ -707,16 +733,17 @@ def paged_commit_authors(cwd, deadline, url):
         "--paginate",
         f"repos/{owner}/{name}/pulls/{number}/commits",
         "--jq",
-        "[.[] | {login: .author.login, message: .commit.message}] | tojson",
+        "[.[] | {login: .author.login, databaseId: .author.id, message: .commit.message}] | tojson",
     )
     rows = []
     try:
         for line in raw.split("\n"):
             if line.strip():
                 rows.extend(json.loads(line))
-        logins = []
+        authors = []
         for row in rows:
-            logins += [row["login"], *(login for _, login in _NOREPLY_TRAILER.findall(row["message"] or ""))]
+            authors.append({"login": row["login"], "databaseId": row.get("databaseId")})
+            authors += [{"login": login} for login in _NOREPLY_TRAILER.findall(row["message"] or "")]
     except (ValueError, TypeError, KeyError):
         raise LookupFailed("the commit list wasn't the JSON the check expects", permanent=True) from None
     if len(rows) >= _COMMIT_CAP:
@@ -724,12 +751,17 @@ def paged_commit_authors(cwd, deadline, url):
             f"GitHub lists at most {_COMMIT_CAP} commits of a PR, so the authors of any beyond that can't be read",
             True,
         )
-    return [{"login": login} for login in logins]
+    return authors
+
+
+def last_paragraph(text):
+    """What follows the last blank line or run of them in `text`."""
+    return re.split(r"\n(?:[ \t]*\n)+", text.strip())[-1]
 
 
 def trailers(text):
     """`text`'s last paragraph where every line of it is a trailer, as git reads them, else ""."""
-    last = re.split(r"\n[ \t]*\n", text.strip())[-1]
+    last = last_paragraph(text)
     return last if all(_TRAILER_LINE.fullmatch(line) for line in last.splitlines()) else ""
 
 
@@ -770,7 +802,8 @@ def credit_reason(lines, doc, id_failure="", opener_failure=""):
     if "<id>" in listed:
         reason += (
             f" `<id>` is a placeholder: the id lookup failed ({id_failure}), so replace it with the author's "
-            "numeric GitHub id, from `gh api users/<login> -q .id` or the no-reply address on their commit. "
+            "numeric GitHub id, from `gh api users/<login> -q .id` or the no-reply address on a commit GitHub "
+            "shows as theirs. "
             "A line left as `<id>` is refused again."
         )
     if opener_failure and lines:

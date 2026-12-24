@@ -1052,6 +1052,41 @@ class CreditHookTest(unittest.TestCase):
         reason = self.reason(self.run_hook(f"A body.\n\n{wrong}", FAKE_VIEW=data))
         self.assertIn("999+human@users.noreply.github.com -> 4242+human@", reason)
 
+    def test_a_login_with_an_underscore_has_its_id_checked(self) -> None:
+        """An Enterprise Managed User's login is `name_shortcode`."""
+        wrong = "Co-authored-by: X <999+jane_corp@users.noreply.github.com>"
+        reason = self.reason(self.run_hook(f"A body.\n\n{wrong}", FAKE_VIEW=view("bot", "jane_corp")))
+        self.assertIn("999+jane_corp@users.noreply.github.com -> 4242+jane_corp@", reason)
+
+    def test_a_wrong_id_is_refused_in_every_line_form_of_the_last_paragraph(self) -> None:
+        """GitHub credits lines git's trailer rules don't, so the id check reads the whole last paragraph."""
+        address = "<999+pair@users.noreply.github.com>"
+        forms = {
+            "under Closes": f"A body.\n\nCloses #5\nCo-authored-by: X {address}",
+            "after two blank lines": f"A body.\n\n\nCo-authored-by: X {address}",
+            "no space after the colon": f"A body.\n\nCo-authored-by:X {address}",
+            "folded": f"A body.\n\nCo-authored-by: X\n {address}",
+            "before a second address": f"A body.\n\nCo-authored-by: X {address} <4242+pair@users.noreply.github.com>",
+        }
+        for form, body in forms.items():
+            with self.subTest(form=form):
+                reason = self.reason(self.run_hook(body, FAKE_VIEW=view("bot", "bot")))
+                self.assertIn("999+pair@users.noreply.github.com -> 4242+pair@", reason)
+
+    def test_two_blank_lines_before_the_credit_lines_still_credit(self) -> None:
+        """GitHub reads a trailer after any number of blank lines, so a right message isn't refused."""
+        out = self.run_hook(f"A body.\n\n\n{CREDIT}", FAKE_VIEW=view("bot", "human"))
+        self.assertEqual(out, "")
+
+    def test_an_author_past_the_first_page_vouches_with_githubs_id(self) -> None:
+        """`users/Copilot` is a 404 and the paged list has no addresses, but it has GitHub's id for each author."""
+        pages = json.dumps([{"login": "Copilot", "databaseId": 198982749, "message": "x"}])
+        line = "Co-authored-by: Copilot <198982749+Copilot@users.noreply.github.com>"
+        view_ = view("bot", *["bot"] * 100)
+        out = self.run_hook(f"A body.\n\n{line}", FAKE_VIEW=view_, FAKE_PAGES=pages, FAKE_API_FAILS="1")
+        self.assertEqual(out, "")
+        self.assertIn("databaseId: .author.id", self.calls()[1])
+
     def test_an_indented_continuation_keeps_the_trailers_a_paragraph(self) -> None:
         """A folded trailer value above the credit line leaves the last paragraph a trailer block."""
         out = self.run_hook(f"A body.\n\nReviewed-by: A\n  more\n{CREDIT}", FAKE_VIEW=view("bot", "human"))
