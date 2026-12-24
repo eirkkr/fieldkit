@@ -55,7 +55,7 @@ Done when the stage is assigned to you.
 ## 4. Plan it
 
 1. Re-read the brief and notes against the repository as it now is ("A stage's issue"). Brief wrong: write the record ("Writing the record" in `skills/change-stage/GATE.md`), stop, tell the reviewer.
-2. Write the stage's steps and its branch name where "A stage's issue" puts them. Stage's issue already has `## Steps`: correct them against the repository instead, and comment on the stage's issue what changed.
+2. Write the stage's steps and its branch name where "A stage's issue" puts them, each step naming where its tests go as that section says. Stage's issue already has `## Steps`: correct them against the repository instead, adding test locations they lack, and comment on the stage's issue what changed.
 3. Post `Steps ready` as a comment on the stage's issue, close the stop as "Changes to the steps" step 4 in [STEPS.md](STEPS.md) does, its one "Writing the record" included, and stop. A word to build in this run's message is not taken, and the reviewer is told so: they have not seen the steps. An ending in it is posted first ("A decline" in [STEPS.md](STEPS.md)). The branch is cut only on the reviewer's word to build (state 2, [STEPS.md](STEPS.md)), never in this run.
 
 Done when every step has a `Done when` that running or looking at something can check, and `Steps ready` is posted.
@@ -74,6 +74,13 @@ Done when `git branch --show-current` prints the stage's branch name.
 ## 5. Build
 
 One step, one commit, through the `push` skill, with the subject and body "Building a stage" gives. A fix the reviewer said yes to before the branch was cut is made first. A finding met on the way is handled as `KIT.md`'s "Findings" says, an unrelated fix being its own commit with no step number ("Building a stage"). One that waits for the reviewer is listed in a comment on the stage's issue until the PR opens, then in its body.
+
+A step naming test locations, `mattpocock-skills:tdd` installed: build it through that skill at those locations. The word to build confirmed them, so ask nothing more.
+
+- Location the reviewer neither saw nor named is not confirmed: one marked `not confirmed` in `## Steps` ([STEPS.md](STEPS.md), "Changes to the steps"), or a further one the build finds the step needs. That whole step takes its `Done when` as its check instead, named under **Changed from the plan**. Tests already written at confirmed locations stay.
+- No location, or no plugin: `Done when` is the check. No departure, so not listed.
+
+One commit per step through `push` either way, and every `Done when` is still checked.
 
 A step that cannot be verified, or shows the plan is wrong: write the record ("Writing the record" in `skills/change-stage/GATE.md`), stop, tell the reviewer.
 
