@@ -23,7 +23,7 @@ A *fresh* agent is a subagent given only what is listed here, nothing from this 
 An ending that comes with the change ("change X, no more reviews") is posted first, by "A review ended" step 1, then step 1 here.
 
 1. Edit the brief; comment on the issue what changed and why.
-2. Contracts or assumptions moved: post the notes again, whole, and hide the one before.
+2. Contracts or assumptions moved: post the notes again, whole, and hide the one before, with the command in "Approved" step 5 of `skills/change-stage/GATE.md`.
 3. Show the reviewer the brief again, then close the stop as "Review", "When it is offered" says, looking for the newest ending comment on the issue ("What is said at a gate"). A changed requirement or stage is worth a suggested review of the edited brief and the comment saying what changed, named with its size, reason, agent and effort ("Sizing a suggestion" in `skills/change-stage/GATE.md`); anything less is not. Write the record ("Writing the record" in `skills/change-stage/GATE.md`). Stop.
 
 ## A review ended
