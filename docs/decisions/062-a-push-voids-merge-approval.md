@@ -34,3 +34,5 @@ Rejected:
 > Amended by [074](074-merge-hook-checks-squash-credit.md): the merge hook now reads the value of `--match-head-commit`, `-A` and `-R` as a flag's value, so the flag no longer has to be written with `=`.
 >
 > Amended by [054](054-a-change-is-an-issue.md): the **Reviewed at** line and its tick no longer exist: 054 removes that bookkeeping, which copied into files what a pull request already knows about itself. The decision record's commit is the one push a gate's approval now survives; `skills/change-stage/GATE.md` and `skills/merge/SKILL.md` say so.
+>
+> Amended by [079](079-fix-findings-on-the-branch.md): at an approved head a finding's fix is no longer pushed and then asked about. It waits for a yes, apart from the fixes the `merge` and `pr` skills make themselves, which still push and ask again.

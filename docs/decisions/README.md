@@ -82,3 +82,4 @@ Lightweight architecture decision records (ADRs) for non-obvious design choices.
 | 076 | [A stage stops after its steps](076-a-stage-stops-after-its-steps.md) | Accepted |
 | 077 | [Each stage keeps a record](077-each-stage-keeps-a-record.md) | Accepted |
 | 078 | [One record comment and one gate comment](078-one-record-comment-and-one-gate-comment.md) | Accepted |
+| 079 | [Fix findings on the branch they turn up on](079-fix-findings-on-the-branch.md) | Accepted |

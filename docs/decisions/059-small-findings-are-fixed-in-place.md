@@ -20,3 +20,5 @@ Rejected:
 
 - PRs carry the occasional unrelated commit. The PR description is what tells a reviewer which commits those are.
 - "Costs less than filing an issue, or only slightly more" is a judgement, not a measure. A fix that grows while it is being made stops being small, and it becomes an issue.
+
+> Amended by [079](079-fix-findings-on-the-branch.md): a finding is now fixed on the branch unless it is large or needs a decision, a stage's branch is no longer limited to files the stage touches, and an issue is proposed only for one that is unrelated and large or left unsettled. The separate commit named in the PR description stands.
