@@ -5,7 +5,8 @@ does - a JSON payload on stdin - with a fake `gh` first on PATH, so no network
 is touched. The fake appends each call's arguments to $FAKE_LOG, answers
 `gh pr view` from $FAKE_VIEW (failing with a message when $FAKE_VIEW_FAILS is
 set, or with $FAKE_VIEW_EXIT after printing it), `gh api users/<login>` with a
-fixed id (failing when $FAKE_API_FAILS is set) and a paged commit list from
+fixed id, or for `-q .login` the login $FAKE_BOT_LOGIN, else the one asked
+about (failing when $FAKE_API_FAILS is set), and a paged commit list from
 $FAKE_PAGES. It prefixes colour codes to `pr view` when `gh` would colour, as
 it does when $CLICOLOR_FORCE or $GH_FORCE_TTY is set. A few cases load the hook
 as a module, to reach what a payload can't: a crash, a timeout.
@@ -39,7 +40,7 @@ case "$1 $2" in
     exit "${FAKE_VIEW_EXIT:-0}" ;;
   "api users/"*)
     [ -n "${FAKE_API_FAILS:-}" ] && exit 1
-    echo 4242 ;;
+    if [ "${4:-}" = .login ]; then echo "${FAKE_BOT_LOGIN:-${2#users/}}"; else echo 4242; fi ;;
   "api --hostname")
     printf '%s' "$FAKE_PAGES" ;;
   *) exit 1 ;;
@@ -143,6 +144,24 @@ class CreditHookTest(unittest.TestCase):
                 reason = self.reason(self.run_hook("A body.", FAKE_VIEW=view_))
                 self.assertIn(f"+{other}@", reason)
                 self.assertNotIn("+dependabot[bot]@", reason)
+
+    def test_a_bot_whose_login_differs_from_its_app_needs_no_line(self) -> None:
+        """Copilot opens as `app/copilot-swe-agent` and commits as `Copilot`: GitHub says they are one account."""
+        view_ = view("app/copilot-swe-agent", "Copilot")
+        out = self.run_hook("A body.", FAKE_VIEW=view_, FAKE_BOT_LOGIN="Copilot")
+        lookup = "api users/copilot-swe-agent[bot] -q .login"
+        self.assertEqual((out, self.calls()), ("", [f"pr view 7 {VIEW_ARGS}", lookup]))
+
+    def test_another_author_on_such_a_bots_pr_needs_a_line(self) -> None:
+        view_ = view("app/copilot-swe-agent", "Copilot", "human")
+        reason = self.reason(self.run_hook("A body.", FAKE_VIEW=view_, FAKE_BOT_LOGIN="Copilot"))
+        self.assertIn("4242+human@", reason)
+        self.assertNotIn("+Copilot@", reason)
+
+    def test_a_failed_bot_login_lookup_still_refuses(self) -> None:
+        view_ = view("app/copilot-swe-agent", "Copilot")
+        reason = self.reason(self.run_hook("A body.", FAKE_VIEW=view_, FAKE_API_FAILS="1"))
+        self.assertIn("+Copilot@", reason)
 
     def test_several_credit_lines_pass(self) -> None:
         """A last paragraph of two credit lines credits both authors."""

@@ -18,7 +18,8 @@ It also refuses a message lacking the `Co-authored-by` line for each commit
 author who isn't the PR's author (git.md's Squash credit rule), whenever the
 command gives a subject or a body. That needs the PR's authors, so it asks
 `gh pr view` - the one call every checked merge pays - and, for a PR of 100
-commits or more, pages through the REST commit list. A refusal makes one more
+commits or more, pages through the REST commit list. A bot-opened PR with a
+line missing costs one call to learn the bot's login. A refusal makes one more
 call, `gh api users/<login>`, per missing author, to spell out the line.
 
 In a repo that reaches the kit, a `gh pr merge` the hook can't check is
@@ -589,9 +590,13 @@ def missing_credit_lines(text, selector, repo, cwd):
         raise LookupFailed("the PR's author has no login (a deleted account?)", permanent=True)
     if not all(isinstance(a, dict) and isinstance(a.get("login") or "", str) for a in commit_authors):
         raise LookupFailed("a commit author wasn't the shape the check expects", permanent=True)
+    missing = credited_authors(author, commit_authors, text)
+    if missing and author.startswith("app/"):
+        opener = bot_login(cwd, deadline, author.removeprefix("app/")).lower()
+        missing = [login for login in missing if login.lower() != opener]
     lines = []
     id_failure = ""
-    for login in credited_authors(author, commit_authors, text):
+    for login in missing:
         try:
             found = gh(cwd, deadline, "api", f"users/{login}", "-q", ".id").strip()
         except LookupFailed as error:
@@ -600,6 +605,17 @@ def missing_credit_lines(text, selector, repo, cwd):
         user_id = found if found.isdigit() else "<id>"
         lines.append(f"Co-authored-by: {login} <{user_id}+{login}@users.noreply.github.com>")
     return lines, id_failure
+
+
+def bot_login(cwd, deadline, app):
+    """The login of `app`'s bot account, or "" where the lookup fails, which keeps the refusal.
+
+    It need not come from the app's name: Copilot's `copilot-swe-agent` is `Copilot`.
+    """
+    try:
+        return gh(cwd, deadline, "api", f"users/{app}[bot]", "-q", ".login").strip()
+    except LookupFailed:
+        return ""
 
 
 def paged_commit_authors(cwd, deadline, url):
