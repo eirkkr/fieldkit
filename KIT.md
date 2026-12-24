@@ -37,7 +37,7 @@ Where these rules conflict with the repo's own docs, flag it briefly before proc
 ### Findings
 
 - *Large* (not a review's size): the reviewer would want its fix as a separate PR. *Related*: the branch's change (on a stage's, the stage's) caused it, or is incomplete or wrong without the fix.
-- Non-default branch: fix unasked, related or not, a reproduced finding no later stage will handle that isn't large and needs no decision, a stage's untouched files included. Unrelated fix: own commit, named in the PR body.
+- Non-default branch, head not approved (on GitHub counts): fix unasked, related or not, a reproduced finding if it isn't large, needs no decision and isn't a later stage's, a stage's untouched files included. Unrelated fix: own commit, named in the PR body.
 - Large or needs a decision: fix on the branch only after a yes. A fix that grows large: back it out, treat as large.
 - Issue: only when unrelated and large, or a decision is left unsettled; say what it would say, file on a yes.
 - Next stop: one report of fixes, plus each waiting finding (proposed issues too) with your proposal and why. The reviewer may change any outcome, undoing a fix included.
