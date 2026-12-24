@@ -31,7 +31,7 @@ Where these rules conflict with the repo's own docs, flag it briefly before proc
 - Route lessons worth keeping by scope: generic to the shared conventions kit, repo-specific to that repo's docs.
 - Fix the cause before suppressing (`# type: ignore`, `# noqa`, tool exclusion). Suppress only when the tool is wrong about the file's context (generated, vendored).
 - Recommend on correctness; state effort, churn and consistency as costs beside it ("X is more correct; switching costs Y"). When costs are high enough to matter, give both options. Consistency decides only between equally correct options.
-- Delegate to a subagent to isolate context (large throwaway exploration), not to save on a small task: a fresh subagent re-pays context. One that may edit files, a reviewer's mutation probe included, gets `isolation: "worktree"`.
+- Delegate to a subagent to isolate context (large throwaway exploration), not to save on a small task: a fresh one re-pays context. One that may edit files, a reviewer's mutation probe included, gets `isolation: "worktree"`; remove its worktree once done (git.md).
 - Re-derive any count or file-contents claim from the tree as you write it into an ADR, spec, issue or commit message. Partial read is not reading: never claim what a document "never addresses" from one.
 
 ### Findings
