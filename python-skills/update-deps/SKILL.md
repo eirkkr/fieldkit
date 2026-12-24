@@ -102,4 +102,4 @@ When bumping a linter (ruff, mypy, djlint, rumdl, etc):
 
 - Some bumps need a step outside uv and a suite `just check` skips: new `playwright` needs `playwright install`, then the browser suite.
 - Library adds inline types ("inline types", "py.typed" or "replaces typeshed" in the changelog): check for a `types-<package>` stub in dev deps, propose removing it; the typeshed stubs PyPI page usually states the action.
-- `just check` fails after a bump: check the base branch for the same failure before blaming the bump (`git stash && <linter> && git stash pop`). Pre-existing: it is an unrelated finding (`KIT.md`, "Findings"), so fix it here in its own commit unless it is large or needs a decision, and continue.
+- `just check` fails after a bump: check the base branch for the same failure before blaming the bump (`git stash && { <linter>; git stash pop; }`). Pre-existing: it is an unrelated finding (`KIT.md`, "Findings"), so fix it here in its own commit unless it is large or needs a decision, and continue.
