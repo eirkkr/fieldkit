@@ -2,6 +2,10 @@
 
 A change is planned, built and reviewed on GitHub: an issue holds the plan, and each stage is a sub-issue closed by one pull request. It leaves nothing about itself in the repository's files ([ADR 054](../docs/decisions/054-a-change-is-an-issue.md)). This file says what each of those must contain, in the order a change meets them.
 
+## Plugin skills
+
+The change skills call some skills of the `mattpocock-skills` plugin where it is installed ([ADR 080](../docs/decisions/080-the-mattpocock-plugin-is-optional.md)). *Installed* means the skill appears in the session's skill list under its plugin-qualified name, `mattpocock-skills:<name>`, and it is always called by that name: a skill with the same name from elsewhere is not it. The plugin is optional, and these rules hold without it. Where a plugin skill's pace or form differs from them, they win.
+
 ## When work is a change
 
 Work is a change when any one of these is true:
