@@ -5,7 +5,8 @@ does - a JSON payload on stdin - with a fake `gh` first on PATH, so no network
 is touched. The fake appends each call's arguments to $FAKE_LOG, answers
 `gh pr view` from $FAKE_VIEW (failing with a message when $FAKE_VIEW_FAILS is
 set, or with $FAKE_VIEW_EXIT after printing it), `gh api users/<login>` with a
-fixed id (failing when $FAKE_API_FAILS is set) and a paged commit list from
+fixed id, or for `-q .login` the login $FAKE_BOT_LOGIN, else the one asked
+about (failing when $FAKE_API_FAILS is set), and a paged commit list from
 $FAKE_PAGES. It prefixes colour codes to `pr view` when `gh` would colour, as
 it does when $CLICOLOR_FORCE or $GH_FORCE_TTY is set. A few cases load the hook
 as a module, to reach what a payload can't: a crash, a timeout.
@@ -39,7 +40,7 @@ case "$1 $2" in
     exit "${FAKE_VIEW_EXIT:-0}" ;;
   "api users/"*)
     [ -n "${FAKE_API_FAILS:-}" ] && exit 1
-    echo 4242 ;;
+    if [ "${4:-}" = .login ]; then echo "${FAKE_BOT_LOGIN:-${2#users/}}"; else echo 4242; fi ;;
   "api --hostname")
     printf '%s' "$FAKE_PAGES" ;;
   *) exit 1 ;;
@@ -144,6 +145,25 @@ class CreditHookTest(unittest.TestCase):
                 self.assertIn(f"+{other}@", reason)
                 self.assertNotIn("+dependabot[bot]@", reason)
 
+    def test_a_bot_whose_login_differs_from_its_app_needs_no_line(self) -> None:
+        """Copilot opens as `app/copilot-swe-agent` and commits as `Copilot`: GitHub says they are one account."""
+        view_ = view("app/copilot-swe-agent", "Copilot")
+        out = self.run_hook("A body.", FAKE_VIEW=view_, FAKE_BOT_LOGIN="Copilot")
+        lookup = "api users/copilot-swe-agent[bot] -q .login"
+        self.assertEqual((out, self.calls()), ("", [f"pr view 7 {VIEW_ARGS}", lookup]))
+
+    def test_another_author_on_such_a_bots_pr_needs_a_line(self) -> None:
+        view_ = view("app/copilot-swe-agent", "Copilot", "human")
+        reason = self.reason(self.run_hook("A body.", FAKE_VIEW=view_, FAKE_BOT_LOGIN="Copilot"))
+        self.assertIn("4242+human@", reason)
+        self.assertNotIn("+Copilot@", reason)
+
+    def test_a_failed_bot_login_lookup_still_refuses(self) -> None:
+        view_ = view("app/copilot-swe-agent", "Copilot")
+        reason = self.reason(self.run_hook("A body.", FAKE_VIEW=view_, FAKE_API_FAILS="1"))
+        self.assertIn("+Copilot@", reason)
+        self.assertIn("bot's login failed (`gh api` failed: exit status 1)", reason)
+
     def test_several_credit_lines_pass(self) -> None:
         """A last paragraph of two credit lines credits both authors."""
         other = "Co-authored-by: Pair <9+pair@users.noreply.github.com>"
@@ -213,6 +233,8 @@ class CreditHookTest(unittest.TestCase):
         self.assertIn("<id>+human@users.noreply.github.com", reason)
         self.assertIn("`<id>` is a placeholder", reason)
         self.assertIn("exit status 1", reason)
+        self.assertIn("no-reply address", reason)
+        self.assertNotIn("bot's login", reason)
 
     def test_failed_lookup_refuses_the_merge_saying_why(self) -> None:
         """When `gh pr view` fails the merge is refused, with gh's own message."""
@@ -385,6 +407,20 @@ class CreditHookTest(unittest.TestCase):
         command = f"gh pr merge 7 --squash --subject '{SUBJECT}' --body-file - <<'EOF'\nA body.\nEOF"
         payload = {"tool_name": "Bash", "cwd": 5, "tool_input": {"command": command}}
         self.assertIn("4242+human@", self.reason(self.run_payload(payload, FAKE_VIEW=view("bot", "human"))))
+
+    def test_a_failed_id_lookup_takes_the_id_from_the_authors_noreply_address(self) -> None:
+        """`users/Copilot` is a 404, but Copilot's commits carry its id in their address."""
+        authors = [{"login": "Copilot", "email": "198982749+Copilot@users.noreply.github.com"}]
+        data = json.dumps({"author": {"login": "bot"}, "commits": [{"authors": authors}]})
+        reason = self.reason(self.run_hook("A body.", FAKE_VIEW=data, FAKE_API_FAILS="1"))
+        self.assertIn("198982749+Copilot@", reason)
+        self.assertNotIn("<id>", reason)
+
+    def test_an_address_naming_another_login_gives_no_id(self) -> None:
+        authors = [{"login": "human", "email": "7+other@users.noreply.github.com"}]
+        data = json.dumps({"author": {"login": "bot"}, "commits": [{"authors": authors}]})
+        reason = self.reason(self.run_hook("A body.", FAKE_VIEW=data, FAKE_API_FAILS="1"))
+        self.assertIn("<id>+human@", reason)
 
     def test_a_pr_of_a_full_page_of_commits_is_read_from_the_rest_list(self) -> None:
         """At 100 commits `pr view` may have cut the list, so the authors are read again, page by page."""

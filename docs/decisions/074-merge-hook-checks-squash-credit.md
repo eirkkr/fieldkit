@@ -65,3 +65,5 @@ Alternatives rejected:
 - A merge command that names a PR `gh` can't find is refused by the hook before `gh pr merge` would have refused it. The outcome is the same.
 
 > Corrected on [#246](https://github.com/eirkkr/fieldkit/issues/246): `gh pr view` does give a bot's commits a `name[bot]` login, so the REST list no longer leaves bot accounts out. It names most bots that open a PR `app/name`, and the hook now treats `app/name` and `name[bot]` as one account.
+>
+> Corrected on [#252](https://github.com/eirkkr/fieldkit/issues/252): an app's bot can have a login that does not come from the app's name (`app/copilot-swe-agent` is `Copilot`). Where a line would be missing on a bot's PR, the hook now asks `gh api 'users/<name>[bot]'` for the login and treats it as the opener too. A failed lookup keeps the refusal, which says so. Where an author's id lookup fails, as it does for `Copilot`, the hook also takes the id from their no-reply address on a commit, and `<id>` remains only where there is none.

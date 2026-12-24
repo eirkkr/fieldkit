@@ -18,7 +18,8 @@ It also refuses a message lacking the `Co-authored-by` line for each commit
 author who isn't the PR's author (git.md's Squash credit rule), whenever the
 command gives a subject or a body. That needs the PR's authors, so it asks
 `gh pr view` - the one call every checked merge pays - and, for a PR of 100
-commits or more, pages through the REST commit list. A refusal makes one more
+commits or more, pages through the REST commit list. A bot-opened PR with a
+line missing costs one call to learn the bot's login. A refusal makes one more
 call, `gh api users/<login>`, per missing author, to spell out the line.
 
 In a repo that reaches the kit, a `gh pr merge` the hook can't check is
@@ -410,12 +411,12 @@ def check_merge(args, repo, own_heredocs, cwd):
         if problems:
             reasons.append(message_reason(problems, doc))
     try:
-        missing, id_failure = missing_credit_lines(message.text, message.selector, message.repo, cwd)
+        missing, id_failure, opener_failure = missing_credit_lines(message.text, message.selector, message.repo, cwd)
     except LookupFailed as error:
         reasons.append(lookup_reason(error, doc))
     else:
         if missing:
-            reasons.append(credit_reason(missing, doc, id_failure))
+            reasons.append(credit_reason(missing, doc, id_failure, opener_failure))
     return "\n\n".join(reasons) or None
 
 
@@ -567,10 +568,13 @@ def heredoc_text(own_heredocs, what):
 
 
 def missing_credit_lines(text, selector, repo, cwd):
-    """The (`Co-authored-by` lines `text` lacks, why an id lookup failed or ""). Raises LookupFailed.
+    """The `Co-authored-by` lines `text` lacks, then why an id lookup and the bot's login lookup failed, or "".
+
+    Raises LookupFailed.
 
     A line's id comes from `gh api users/<login>`, one call per missing
-    author; where that fails the line carries `<id>` and the cause is returned.
+    author; where that fails it comes from the author's no-reply address on a
+    commit, or else the line carries `<id>` and the cause is returned.
     """
     deadline = time.monotonic() + _GH_TOTAL
     view = ["pr", "view", *([selector] if selector else []), *(["-R", repo] if repo else [])]
@@ -589,17 +593,38 @@ def missing_credit_lines(text, selector, repo, cwd):
         raise LookupFailed("the PR's author has no login (a deleted account?)", permanent=True)
     if not all(isinstance(a, dict) and isinstance(a.get("login") or "", str) for a in commit_authors):
         raise LookupFailed("a commit author wasn't the shape the check expects", permanent=True)
+    missing = credited_authors(author, commit_authors, text)
+    opener_failure = ""
+    if missing and author.startswith("app/"):
+        # An app's bot need not be named for the app: `copilot-swe-agent` is `Copilot`.
+        # A failed lookup keeps every line, so the merge is still refused.
+        try:
+            opener = gh(cwd, deadline, "api", f"users/{author.removeprefix('app/')}[bot]", "-q", ".login")
+        except LookupFailed as error:
+            opener_failure = str(error)
+        else:
+            missing = [login for login in missing if login.lower() != opener.strip().lower()]
     lines = []
     id_failure = ""
-    for login in credited_authors(author, commit_authors, text):
+    for login in missing:
         try:
             found = gh(cwd, deadline, "api", f"users/{login}", "-q", ".id").strip()
         except LookupFailed as error:
             found = ""
             id_failure = id_failure or str(error)
-        user_id = found if found.isdigit() else "<id>"
+        user_id = found if found.isdigit() else noreply_id(login, commit_authors)
         lines.append(f"Co-authored-by: {login} <{user_id}+{login}@users.noreply.github.com>")
-    return lines, id_failure
+    return lines, id_failure, opener_failure
+
+
+def noreply_id(login, commit_authors):
+    """The id in the no-reply address a commit gives `login`, or `<id>`: `users/Copilot` is a 404."""
+    address = rf"(\d+)\+{re.escape(login)}@users\.noreply\.github\.com"
+    for author in commit_authors:
+        match = re.fullmatch(address, str(author.get("email")), re.IGNORECASE)
+        if match:
+            return match[1]
+    return "<id>"
 
 
 def paged_commit_authors(cwd, deadline, url):
@@ -669,7 +694,7 @@ def credited_authors(pr_author, commit_authors, text):
     return missing
 
 
-def credit_reason(lines, doc, id_failure=""):
+def credit_reason(lines, doc, id_failure="", opener_failure=""):
     """A refusal naming each credit line the squash message needs."""
     listed = "\n".join(f"- {line}" for line in lines)
     reason = (
@@ -680,7 +705,13 @@ def credit_reason(lines, doc, id_failure=""):
     if "<id>" in listed:
         reason += (
             f" `<id>` is a placeholder: the id lookup failed ({id_failure}), so replace it with the author's "
-            "numeric GitHub id, from `gh api users/<login> -q .id`. A line left as `<id>` is refused again."
+            "numeric GitHub id, from `gh api users/<login> -q .id` or the no-reply address on their commit. "
+            "A line left as `<id>` is refused again."
+        )
+    if opener_failure and lines:
+        reason += (
+            f" One of these may be the PR's own opener, who needs no line: the lookup of its bot's login failed "
+            f"({opener_failure}). Retry the same merge before adding lines."
         )
     return reason
 
