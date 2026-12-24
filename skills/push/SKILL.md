@@ -16,7 +16,7 @@ If the branch has an open PR (`gh pr view --json number,url,title,body,comments`
 
 Then run it, in this turn:
 
-1. `git status`. Unexpected tree (mid-merge, files touched outside the list, unrelated change mixed in): stop and ask.
+1. `git status`. Unexpected tree (mid-merge, files touched outside the list, a change you did not make mixed in): stop and ask.
 2. Branch name needs changing:
    - on the default branch (`gh repo view --json defaultBranchRef -q .defaultBranchRef.name`): recovery only, as `KIT.md` has a session make its worktree before its first edit: the edits are already in this checkout and a worktree would leave them behind. Create and switch to the new branch here, not in a worktree.
    - on a branch that breaks the rules, no remote branch yet (`git ls-remote --exit-code --heads origin <branch>` fails): `git branch -m <new name>`.
