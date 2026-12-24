@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 The shared conventions kit (imported via `@.fieldkit`) has changed; this command catches this repo up, in the order below.
 
-## Verify the references into the kit resolve
+## Check the kit wiring
 
 Do this first, whatever the range resolves to. A dangling reference loads nothing: the session runs with rules silently missing. References also break from a kit commit the marker already passed, or a local edit; neither shows in the range.
 
@@ -25,7 +25,7 @@ Fix each unresolved reference here, usually a one-line path change. `git -C .fie
 
 Then re-run every `enable-*.sh` this repo has already run (its links or files are present), even where nothing dangles: each is idempotent, and a kit change can add to what one installs (`enable-hooks.sh` gaining `commit-msg` reaches no clone until re-run). Enabling one the repo never ran is the human's call.
 
-Then check git ignores Claude Code's own worktrees: `git check-ignore -v .claude/worktrees/x` names a `.gitignore` in this repo. No match, or one from `.git/info/exclude` or a global excludes file (neither reaches another clone): add `.claude/worktrees/` to the root `.gitignore`, that folder only, since a repo may track other files under `.claude/`.
+Then check the root `.gitignore` lists `.claude/worktrees/`, where Claude Code makes its own worktrees. Missing: add it, even where another pattern seems to cover it (one in an exclude file reaches no other clone; negations and allowlists can leave `git status` dirty). That folder only: a repo may track other files under `.claude/`.
 
 Then check the workflows running the kit's scripts. For each `actions/checkout` step in `.github/workflows/` whose `repository:` matches this repo's kit (`owner/name` from `git -C .fieldkit remote get-url origin`): a `ref:` of 40 hex characters is a pin; a branch, a tag or no `ref:` is an unpinned checkout, which `conventions/ci.md` ("Pin everything a workflow runs on") rules out. For a pin, count how far behind the kit's `main` it is with `git -C .fieldkit rev-list --count <pin>..main`; unmeasured if the pin is not in the local clone. Then pin or raise each to the kit commit being reconciled to (`git -C .fieldkit rev-parse main`, the SHA the marker gets): kit wiring, same as the marker. Edit only that `ref:`; other CI pins are not this skill's. Report each by file: before, after, distance.
 
@@ -44,7 +44,7 @@ Read the kit history for that range with `git -C .fieldkit log main` and `git -C
 
 1. Audit agent-facing docs and instructions for anything now contradicting the kit; bring them into line.
 2. Make any repo-side change the new rules imply: commands, recipes, config.
-3. Leave other human-facing tooling (CI, pre-commit, linters) alone. Exceptions, all kit wiring kept current in the references step: what the kit's `enable-*.sh` scripts wrote (links, hooks, CI caller workflows), the `.claude/worktrees/` ignore line, and the kit checkout's `ref:` pin.
+3. Leave other human-facing tooling (CI, pre-commit, linters) alone. Exceptions, all kit wiring kept current in the wiring step: what the kit's `enable-*.sh` scripts wrote (links, hooks, CI caller workflows), the `.claude/worktrees/` ignore line, and the kit checkout's `ref:` pin.
 
 ## Codebase follow-ups
 
