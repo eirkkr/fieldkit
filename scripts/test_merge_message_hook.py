@@ -5,7 +5,7 @@ does - a JSON payload on stdin - with a fake `gh` first on PATH, so no network
 is touched. The fake appends each call's arguments to $FAKE_LOG, answers
 `gh pr view` from $FAKE_VIEW (failing with a message when $FAKE_VIEW_FAILS is
 set, or with $FAKE_VIEW_EXIT after printing it), `gh api users/<login>` with a
-fixed id, or for `-q .login` the login $FAKE_BOT_LOGIN, else the one asked
+fixed id (4242), or for `-q .login` the login $FAKE_BOT_LOGIN, else the one asked
 about (failing when $FAKE_API_FAILS is set), and a paged commit list from
 $FAKE_PAGES. It prefixes colour codes to `pr view` when `gh` would colour, as
 it does when $CLICOLOR_FORCE or $GH_FORCE_TTY is set. A few cases load the hook
@@ -51,7 +51,7 @@ SUBJECT = "docs: add a thing (#7)"
 CREDIT = "Co-authored-by: Eric <4242+human@users.noreply.github.com>"
 VIEW_ARGS = "--json author,commits,url"
 PR_URL = "https://github.com/owner/repo/pull/7"
-LONG_CREDIT = "Co-authored-by: Christopher Montgomery <123456789+christopher-montgomery@users.noreply.github.com>"
+LONG_CREDIT = "Co-authored-by: Christopher Montgomery <4242+christopher-montgomery@users.noreply.github.com>"
 
 
 def view(pr_author, *commit_logins, url=PR_URL):
@@ -123,7 +123,7 @@ class CreditHookTest(unittest.TestCase):
     def test_credit_line_present_passes(self) -> None:
         """A message carrying the credit line, whatever the name in it, is let through."""
         out = self.run_hook(f"A body.\n\n{CREDIT}", FAKE_VIEW=view("bot", "human"))
-        self.assertEqual((out, self.calls()), ("", [f"pr view 7 {VIEW_ARGS}"]))
+        self.assertEqual((out, self.calls()), ("", [f"pr view 7 {VIEW_ARGS}", "api users/human -q .id"]))
 
     def test_credit_line_over_the_wrap_passes(self) -> None:
         """The credit line the hook demands may run past 72 characters without being refused for it."""
@@ -166,7 +166,7 @@ class CreditHookTest(unittest.TestCase):
 
     def test_several_credit_lines_pass(self) -> None:
         """A last paragraph of two credit lines credits both authors."""
-        other = "Co-authored-by: Pair <9+pair@users.noreply.github.com>"
+        other = "Co-authored-by: Pair <4242+pair@users.noreply.github.com>"
         out = self.run_hook(f"A body.\n\n{CREDIT}\n{other}", FAKE_VIEW=view("bot", "human", "pair"))
         self.assertEqual(out, "")
 
@@ -178,7 +178,7 @@ class CreditHookTest(unittest.TestCase):
 
     def test_credit_line_with_trailing_spaces_passes(self) -> None:
         """Spaces after the closing bracket don't stop a credit line counting, even before another line."""
-        other = "Co-authored-by: Pair <9+pair@users.noreply.github.com>"
+        other = "Co-authored-by: Pair <4242+pair@users.noreply.github.com>"
         out = self.run_hook(f"A body.\n\n{CREDIT}   \n{other}", FAKE_VIEW=view("bot", "human", "pair"))
         self.assertEqual(out, "")
 
@@ -205,7 +205,7 @@ class CreditHookTest(unittest.TestCase):
 
     def test_credit_for_another_login_is_still_missing(self) -> None:
         """A credit line for someone else doesn't satisfy a different author."""
-        other = "Co-authored-by: Z <9+other@users.noreply.github.com>"
+        other = "Co-authored-by: Z <4242+other@users.noreply.github.com>"
         out = self.run_hook(f"A body.\n\n{other}", FAKE_VIEW=view("bot", "human"))
         self.assertIn("4242+human@", self.reason(out))
 
@@ -299,7 +299,7 @@ class CreditHookTest(unittest.TestCase):
         """A value joined to its short flag is read: a credit line inside `-b'text'` counts, and a missing one is refused."""
         command = f"gh pr merge 7 --squash -t'{SUBJECT}' -b'A body.\n\n{CREDIT}'"
         passed = (self.run_command(command, FAKE_VIEW=view("bot", "human")), self.calls())
-        self.assertEqual(passed, ("", [f"pr view 7 {VIEW_ARGS}"]))
+        self.assertEqual(passed, ("", [f"pr view 7 {VIEW_ARGS}", "api users/human -q .id"]))
         out = self.run_command(command.replace(CREDIT, "More."), FAKE_VIEW=view("bot", "human"))
         self.assertIn("4242+human@", self.reason(out))
 
@@ -960,7 +960,7 @@ class CreditHookTest(unittest.TestCase):
         """A `# ... <<EOF` comment that no line closes is no heredoc, so the merge after it is checked as written."""
         merge = f"gh pr merge 7 --squash --subject '{SUBJECT}' --body-file - <<'DONE'\nA body.\n\n{CREDIT}\nDONE"
         out = self.run_command("# use <<EOF here\n" + merge, FAKE_VIEW=view("bot", "human"))
-        self.assertEqual((out, self.calls()), ("", [f"pr view 7 {VIEW_ARGS}"]))
+        self.assertEqual((out, self.calls()), ("", [f"pr view 7 {VIEW_ARGS}", "api users/human -q .id"]))
 
     def test_an_unclosed_marker_does_not_turn_a_later_body_into_commands(self) -> None:
         """A `<<EOF` in a string that no line closes leaves the later heredoc a heredoc, so a merge in its text isn't run."""
@@ -1003,6 +1003,54 @@ class CreditHookTest(unittest.TestCase):
         """`--subject` as the last word gives `gh` nothing to use and `gh` refuses it, so the hook makes no call."""
         out = self.run_command("gh pr merge 7 --squash --subject", FAKE_VIEW=view("bot", "human"))
         self.assertEqual((out, self.calls()), ("", []))
+
+    def test_a_credit_line_with_the_wrong_id_is_refused_naming_the_right_one(self) -> None:
+        """GitHub attributes a no-reply address by its id, so a made-up one credits another account."""
+        wrong = "Co-authored-by: Eric <999+human@users.noreply.github.com>"
+        reason = self.reason(self.run_hook(f"A body.\n\n{wrong}", FAKE_VIEW=view("bot", "human")))
+        self.assertIn("999+human@users.noreply.github.com -> 4242+human@users.noreply.github.com", reason)
+
+    def test_a_wrong_line_beside_a_right_one_is_still_refused(self) -> None:
+        """Every credit line counts on GitHub, so a right line doesn't excuse a second, wrong one."""
+        wrong = "Co-authored-by: Eric <999+human@users.noreply.github.com>"
+        reason = self.reason(self.run_hook(f"A body.\n\n{CREDIT}\n{wrong}", FAKE_VIEW=view("bot", "human")))
+        self.assertIn("999+human@users.noreply.github.com -> 4242+human@", reason)
+
+    def test_a_line_for_someone_who_authored_no_commit_is_checked_too(self) -> None:
+        """An extra credit line with a wrong id credits another account just the same."""
+        wrong = "Co-authored-by: Pair <9+pair@users.noreply.github.com>"
+        reason = self.reason(self.run_hook(f"A body.\n\n{wrong}", FAKE_VIEW=view("bot", "bot")))
+        self.assertIn("9+pair@users.noreply.github.com -> 4242+pair@", reason)
+
+    def test_a_line_outside_the_trailers_is_not_checked(self) -> None:
+        """Text that only quotes a credit line, as a body describing one does, credits nobody."""
+        quoted = "Co-authored-by: A <999+human@users.noreply.github.com>"
+        out = self.run_hook(f"{quoted}\n\nMore text.", FAKE_VIEW=view("bot", "bot"))
+        self.assertEqual((out, self.calls()), ("", [f"pr view 7 {VIEW_ARGS}"]))
+
+    def test_an_id_that_cannot_be_looked_up_refuses_the_merge(self) -> None:
+        """A squash commit can't be amended, so a line that can't be checked doesn't pass."""
+        out = self.run_hook(f"A body.\n\n{CREDIT}", FAKE_VIEW=view("bot", "human"), FAKE_API_FAILS="1")
+        reason = self.reason(out)
+        self.assertIn("Couldn't check the id in 4242+human@users.noreply.github.com", reason)
+        self.assertIn("exit status 1", reason)
+        self.assertIn("retry the same merge", reason)
+
+    def test_the_authors_noreply_address_vouches_for_the_id_without_a_lookup(self) -> None:
+        """`users/Copilot` is a 404, and its commits carry its id in their address."""
+        authors = [{"login": "Copilot", "email": "198982749+Copilot@users.noreply.github.com"}]
+        data = json.dumps({"author": {"login": "bot"}, "commits": [{"authors": authors}]})
+        line = "Co-authored-by: Copilot <198982749+Copilot@users.noreply.github.com>"
+        out = self.run_hook(f"A body.\n\n{line}", FAKE_VIEW=data, FAKE_API_FAILS="1")
+        self.assertEqual((out, self.calls()), ("", [f"pr view 7 {VIEW_ARGS}"]))
+
+    def test_an_address_on_another_accounts_commit_vouches_for_nothing(self) -> None:
+        """A mistyped commit address maps to another login, so it can't confirm its own wrong id."""
+        authors = [{"login": "stranger", "email": "999+human@users.noreply.github.com"}]
+        data = json.dumps({"author": {"login": "stranger"}, "commits": [{"authors": authors}]})
+        wrong = "Co-authored-by: Eric <999+human@users.noreply.github.com>"
+        reason = self.reason(self.run_hook(f"A body.\n\n{wrong}", FAKE_VIEW=data))
+        self.assertIn("999+human@users.noreply.github.com -> 4242+human@", reason)
 
     def test_an_indented_continuation_keeps_the_trailers_a_paragraph(self) -> None:
         """A folded trailer value above the credit line leaves the last paragraph a trailer block."""
@@ -1057,7 +1105,7 @@ class HookModuleTest(unittest.TestCase):
             mock.patch.object(self.hook, "_GH_TOTAL", 1.5),
             self.assertRaisesRegex(self.hook.LookupFailed, "timed out"),
         ):
-            self.hook.missing_credit_lines("A body.", "7", None, str(KIT))
+            self.hook.credit_reasons("A body.", "7", None, str(KIT), "git.md")
 
     def test_an_escaped_backslash_does_not_join_the_next_line(self) -> None:
         """`\\` before a newline is a literal backslash, so the next line is a command of its own."""
@@ -1084,7 +1132,7 @@ class HookModuleTest(unittest.TestCase):
         payload = {"tool_name": "Bash", "cwd": str(KIT), "tool_input": {"command": f"gh pr merge 7 -t '{SUBJECT}' -b x"}}
         out = io.StringIO()
         with (
-            mock.patch.object(self.hook, "missing_credit_lines", side_effect=RuntimeError("boom")),
+            mock.patch.object(self.hook, "credit_reasons", side_effect=RuntimeError("boom")),
             mock.patch.object(sys, "stdin", io.StringIO(json.dumps(payload))),
             contextlib.redirect_stdout(out),
         ):
