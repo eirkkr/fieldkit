@@ -53,7 +53,7 @@ Any clear yes is approval, and the word to merge, unless another stage waits for
 
 1. Write down what the gate decided ("What is said at a gate"): in the PR's gate comment ("One comment, edited in place"); in the brief with its comment if the plan changed; in an ADR committed to the stage's branch if it outlasts the change. Rewrite the PR body's Review line from the comments ("The PR body"), so a run that died after an ending still merges with it recorded.
 2. File the issues the reviewer said yes to.
-3. Merge through the `merge` skill. Step 1's ADR commit is the only push the approval survives: the approved sha is the head it leaves. A fix the reviewer asked for is not that push. A finding met now is handled as `KIT.md`'s "Findings" says for an approved head. `merge` stops without merging: write the record ("Writing the record") first.
+3. Merge through the `merge` skill. Step 1's ADR commit is the only push the approval survives: the approved sha is the head it leaves. A fix the reviewer asked for is not that push. A finding met now is handled as the `merge` skill says. `merge` stops without merging: write the record ("Writing the record") first.
 
 Change of one pull request: the merge closes the change. Write the record ("Writing the record"), report the merge, stop.
 

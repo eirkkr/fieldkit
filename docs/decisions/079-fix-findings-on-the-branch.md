@@ -10,7 +10,7 @@ A finding is fixed on the branch it turns up on unless there is a reason not to.
 - An issue is proposed only for a finding that is unrelated and large, or whose decision the reviewer leaves unsettled. Filing still needs a yes.
 - At an approved head no finding's fix is pushed without a yes, apart from the fixes the `merge` and `pr` skills make themselves. The merge waits only when a finding made after the approval shows the approved change is wrong.
 
-The rules are in `KIT.md` ("Findings"), `conventions/specs.md` and the skills that triage findings.
+The rules are in `KIT.md` ("Findings"), `conventions/specs.md` and the skills that triage findings. What applies only once a pull request is approved is in the `merge` and `push` skills, which load when they are used.
 
 This amends [059](059-small-findings-are-fixed-in-place.md), [062](062-a-push-voids-merge-approval.md) and [067](067-reconcile-lands-on-one-branch.md).
 
@@ -33,7 +33,7 @@ Rejected:
 - Filing was where extra scope was weighed ([ADR 042](042-regate-issue-filing.md)). For what is fixed without asking, the report at the next stop and the reviewer's undo are what remain.
 - A gate can now have findings to answer as well as an approval to give, so a bare yes while one waits is asked about, unless it answers a question naming one action.
 - "Large" may be read cautiously, leaving agents proposing issues as before. The cases below say what is intended.
-- The rules are loaded in every session, so the context budget ([ADR 060](060-budget-the-always-loaded-context.md)) rises from 7900 to 9100 bytes.
+- The rules are loaded in every session, so the context budget ([ADR 060](060-budget-the-always-loaded-context.md)) rises from 7900 to 8600 bytes.
 
 ## Cases
 

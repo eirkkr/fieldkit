@@ -36,13 +36,12 @@ Where these rules conflict with the repo's own docs, flag it briefly before proc
 
 ### Findings
 
-- *Large* (not a review's size): the reviewer would want its fix as a PR of its own. *Related*: the branch's change (a stage's, on its branch) caused it, or is wrong or incomplete without the fix.
-- On a non-default branch, fix without asking, related or not, any finding you reproduced that needs no decision, isn't large and no later stage will handle. A stage's branch is no different, untouched files included. Each unrelated fix is its own commit, named in the PR body.
-- Large or needing a decision: fix on the branch only after a yes. A fix that grows large: stop, take out the partial edits, treat as large.
-- Propose an issue only when a finding is unrelated and large, or its decision is left unsettled: say what it would say, file on a yes. A proposed issue waits too.
-- At your next stop, report in one message what you fixed, and what waits with your proposal and why. The reviewer can move any finding, undoing a fix included.
-- List each waiting finding in the PR body, under **Waiting on you**, until answered; before a PR, in a comment on the stage's or change's issue, if any. While one waits on a PR, a bare yes (`yes`, `ok`, `go ahead`, `carry on`) means only the one action your question named; failing that, ask. A message that approves or says to merge still merges; name the unanswered ones again after.
-- At an approved head (a GitHub approval counts), push no finding's fix without a yes, `merge`'s and `pr`'s own fixes aside. Hold the merge only when a finding made after the approval shows the approved change is wrong, and ask what to do; else merge, then raise it.
+- *Large* (not a review's size): the reviewer would want its fix as a separate PR. *Related*: the branch's change (on a stage's, the stage's) caused it, or is incomplete or wrong without the fix.
+- Non-default branch: fix unasked, related or not, a reproduced finding no later stage will handle that isn't large and needs no decision, a stage's untouched files included. Unrelated fix: own commit, named in the PR body.
+- Large or needs a decision: fix on the branch only after a yes. A fix that grows large: back it out, treat as large.
+- Issue: only when unrelated and large, or a decision is left unsettled; say what it would say, file on a yes.
+- Next stop: one report of fixes, plus each waiting finding (proposed issues too) with your proposal and why. The reviewer may change any outcome, undoing a fix included.
+- List waiting findings in the PR body under **Waiting on you** until answered. While one waits, a bare yes (`yes`, `ok`, `go ahead`, `carry on`) means only the one action your question named; failing that, ask.
 
 ### Linting and formatting
 
