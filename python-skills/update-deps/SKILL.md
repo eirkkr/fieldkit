@@ -76,7 +76,7 @@ Every new feature and config option surfaced above gets a verdict: "n/a - we don
 
    Check an image tag naming an OS release (`mongo:7.0-noble`) for a newer one; re-resolve the digest of any image whose tag you raise (`docker buildx imagetools inspect`). Python's own pins belong to `update-python`: report a newer Python, recommend running it after this update lands.
 
-5. New config options or rules worth enabling: propose, wait for approval before editing config. Adoption is part of the update: make the change, and any small cleanup it surfaces (newly flagged lint violations), on the update branch, not a follow-up issue. Benchmark a performance option (parallelism flag) across a range of values; more is not always better.
+5. New config options or rules worth enabling: propose, wait for approval before editing config. Adoption is part of the update: make the change, and any cleanup it surfaces (newly flagged lint violations), on the update branch, not a follow-up issue; ask first where that cleanup is large or needs a decision (`KIT.md`, "Findings"). Benchmark a performance option (parallelism flag) across a range of values; more is not always better.
 
 ---
 
@@ -102,4 +102,4 @@ When bumping a linter (ruff, mypy, djlint, rumdl, etc):
 
 - Some bumps need a step outside uv and a suite `just check` skips: new `playwright` needs `playwright install`, then the browser suite.
 - Library adds inline types ("inline types", "py.typed" or "replaces typeshed" in the changelog): check for a `types-<package>` stub in dev deps, propose removing it; the typeshed stubs PyPI page usually states the action.
-- `just check` fails after a bump: check the base branch for the same failure before blaming the bump (`git stash && <linter> && git stash pop`). Pre-existing: say what an issue for it would contain, ask whether to file or fix here, continue.
+- `just check` fails after a bump: check the base branch for the same failure before blaming the bump (`git stash && <linter> && git stash pop`). Pre-existing: it is an unrelated finding (`KIT.md`, "Findings"), so fix it here in its own commit unless it is large or needs a decision, and continue.
