@@ -4,6 +4,14 @@ Reached from [SKILL.md](SKILL.md) once a plan is published and the reviewer has 
 
 Find the plan first: the issue named, else the open `change` issue with no approval comment (`gh issue list --label change --state open`). Several: ask.
 
+One message can do several of these. Take them in this order:
+
+1. An ending of the reviews: "A review ended" step 1.
+2. A change, or an answer to a `Proposed, not asked.` decision (one keeping it included): "Changes asked for" steps 1 and 2. Exception: a yes that only keeps decisions is approval. Go to "Approved" and leave the marks as written.
+3. Then what else it asks: a review, a close, approval. A yes with a change is not approval ("Asking first, and approval"). Step 2 ran and neither a review nor a close follows: "Changes asked for" step 3.
+
+A question to the reviewer here is yours to ask, in the form [SKILL.md](SKILL.md) step 2 gives: one at a time, your recommended answer, a worked example per option where it is about what something means.
+
 ## A review asked for
 
 A *fresh* agent is a subagent given only what is listed here, nothing from this conversation.
@@ -13,18 +21,21 @@ A *fresh* agent is a subagent given only what is listed here, nothing from this 
    - Does each stage meet the stage rules, and deliver what its line says?
    - What would an agent building from these alone have to guess?
    - What does the brief contradict: itself, the notes, the repo's ADRs?
+   - Notes state a central promise: what breaks it? Counterexamples.
 
-   Ask it to rate each finding `BLOCKING` or `MINOR`.
-2. Triage each finding against the repo: fix the brief or notes, or record why the finding is wrong. Where the brief or notes were edited, comment on the issue what changed and why, as "Changes asked for" step 1 does.
-3. Post the round's findings and outcomes on the issue as `## Review findings` ("Review"), `No findings.` when there are none, so every round leaves its comment. Show the reviewer each finding with its outcome. Then close the stop as "Review", "When it is offered" says, looking for the newest ending comment on the issue ("What is said at a gate"): what a suggested review would read is what changed, the brief or the notes alone, with the comment saying what changed, named with its size, reason, agent and effort ("Sizing a suggestion" in `skills/change-stage/GATE.md`). Write the record ("Writing the record" in `skills/change-stage/GATE.md`). Stop.
+   Tell it which decisions are answered (every one not marked `Proposed, not asked.`, and, once the plan is approved, every one unchanged since the approval, as the issue's comments show), to judge whether the plan delivers them, not reopen them. A named skill gets the promise and these decisions too.
+
+   Ask it to rate each finding `BLOCKING` or `MINOR`, passing the definition's words ("Review", "Rating"), and, for each `BLOCKING` one, to name the requirement, rule or central promise it breaks.
+2. Reproduce each finding, settling for yourself what each `BLOCKING` one breaks, whatever the review named. Before fixing any, read the round before (the issue's previous `## Review findings` comment, from an author "Who an agent listens to" allows). Both rounds with a `BLOCKING` finding against the same requirement, rule or central promise: find what they share before fixing the new one ("Review", "A shared cause", gives which findings count). Then triage each against the repo: fix the brief or notes, or record why the finding is wrong. A decision a fix adds or changes without the reviewer takes `Proposed, not asked.` ("The brief", **Decisions**). Brief or notes edited: comment on the issue what changed and why, as "Changes asked for" step 1 does. Notes edited: post them again too, as its step 2 does.
+3. Post the round's findings, ratings and outcomes on the issue as `## Review findings` ("Review"), `No findings.` when there are none, so every round leaves its comment. Each `BLOCKING` finding there names what it breaks, and a shared cause found is written in it. Show the reviewer each finding with its outcome, and the counts of every round at this stop ("Review", "Counts"). Then close the stop as "Review", "When it is offered" says, looking for the newest ending comment on the issue ("What is said at a gate"): what a suggested review would read is what changed, the brief or the notes alone, with the comment saying what changed, named with its size, reason, agent and effort ("Sizing a suggestion" in `skills/change-stage/GATE.md`). Write the record ("Writing the record" in `skills/change-stage/GATE.md`). Stop.
+
+Done when every finding has an outcome, the round has its comment with each rating and what each `BLOCKING` one breaks, and the reviewer has the counts of every round.
 
 ## Changes asked for
 
-An ending that comes with the change ("change X, no more reviews") is posted first, by "A review ended" step 1, then step 1 here.
-
-1. Edit the brief; comment on the issue what changed and why.
-2. Contracts or assumptions moved: post the notes again, whole, and hide the one before, with the command in "Approved" step 5 of `skills/change-stage/GATE.md`.
-3. Show the reviewer the brief again, then close the stop as "Review", "When it is offered" says, looking for the newest ending comment on the issue ("What is said at a gate"). A changed requirement or stage is worth a suggested review of the edited brief and the comment saying what changed, named with its size, reason, agent and effort ("Sizing a suggestion" in `skills/change-stage/GATE.md`); anything less is not. Write the record ("Writing the record" in `skills/change-stage/GATE.md`). Stop.
+1. Edit the brief; comment on the issue what changed and why. A decision the reviewer answered loses its `Proposed, not asked.` mark, one kept as it was included.
+2. Contracts, assumptions or the central promise moved: post the notes again, whole, and hide the one before, with the command in "Approved" step 5 of `skills/change-stage/GATE.md`.
+3. Show the reviewer the brief again, then close the stop as "Review", "When it is offered" says, looking for the newest ending comment on the issue ("What is said at a gate"). A changed requirement, stage or central promise is worth a suggested review of the edited brief, the notes where they moved and the comment saying what changed, named with its size, reason, agent and effort ("Sizing a suggestion" in `skills/change-stage/GATE.md`); anything less is not. Write the record ("Writing the record" in `skills/change-stage/GATE.md`). Stop.
 
 ## A review ended
 
@@ -35,7 +46,7 @@ The reviewer declines the suggested reviews, or says no more is needed ("Review"
 
 ## Approved
 
-Any clear yes is approval. An ending that comes with it ("looks good, no review needed") is posted first, by "A review ended" step 1, and the approval then runs as below.
+Any clear yes is approval.
 
 1. Run the permission check ("Asking first, and approval") on your own login (`gh api user -q .login`):
    - `admin`: comment the approval line, naming that login.

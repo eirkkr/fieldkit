@@ -5,7 +5,7 @@ Reviews to offer on this repo's plans, stage steps and PRs; `conventions/specs.m
 | Skill or agent | When to offer |
 | --- | --- |
 | `mattpocock-skills:grilling` | Before a plan is written: the questions only the reviewer can answer |
-| A fresh agent (no skill) | A plan published: requirements, stage rules, guesses, per specs.md's "Review" |
+| A fresh agent (no skill) | A plan published: reading what the plan review in `skills/change-plan/ANSWER.md` lists |
 | A fresh agent (no skill) | A stage's steps written, before its branch is cut: reading what the step review in `skills/change-stage/STEPS.md` lists |
 | `mattpocock-skills:code-review` | A diff that makes choices (new content, a convention applied, a stage's requirements to meet), not a mechanical rename. Standards: diff against convention docs and ADRs. Spec: against the issue; for a stage, against its steps and the brief's requirements, the unrelated fixes named under the PR body's **Changed from the plan** being expected |
 | `mattpocock-skills:writing-for-agents` | `KIT.md`, `CLAUDE.md`, a skill, a convention doc, or a doc one of them points to: what an agent reads, checked for restatement, no-ops, rules worth disclosing |
