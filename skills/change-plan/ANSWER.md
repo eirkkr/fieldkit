@@ -7,10 +7,10 @@ Find the plan first: the issue named, else the open `change` issue with no appro
 One message can do several of these. Take them in this order:
 
 1. An ending of the reviews: "A review ended" step 1.
-2. Every change, and every answer to a `Proposed, not asked.` decision, one keeping it included unless a yes is all that comes with it (3): "Changes asked for" steps 1 and 2. Nothing else asked: its step 3 too.
-3. Whatever else it asks. A yes with a change is not approval ("Asking first, and approval"). A yes that only keeps decisions is: go straight to "Approved", marks left as written.
+2. A change, or an answer to a `Proposed, not asked.` decision (one keeping it included): "Changes asked for" steps 1 and 2. Exception: a yes that only keeps decisions is approval. Go to "Approved" and leave the marks as written.
+3. Then what else it asks: a review, a close, approval. A yes with a change is not approval ("Asking first, and approval"). Step 2 ran and neither a review nor a close follows: "Changes asked for" step 3.
 
-A question to the reviewer about what something means takes a worked example per option, as [SKILL.md](SKILL.md) step 2 gives.
+A question to the reviewer here is yours to ask, in the form [SKILL.md](SKILL.md) step 2 gives: one at a time, your recommended answer, a worked example per option where it is about what something means.
 
 ## A review asked for
 
@@ -23,7 +23,7 @@ A *fresh* agent is a subagent given only what is listed here, nothing from this 
    - What does the brief contradict: itself, the notes, the repo's ADRs?
    - Notes state a central promise: what breaks it? Counterexamples.
 
-   Tell it which decisions are answered (every one not marked `Proposed, not asked.`, and, once the plan is approved, every one it held at approval), to judge whether the plan delivers them, not reopen them. A named skill gets the promise and these decisions too.
+   Tell it which decisions are answered (every one not marked `Proposed, not asked.`, and, once the plan is approved, every one unchanged since the approval, as the issue's comments show), to judge whether the plan delivers them, not reopen them. A named skill gets the promise and these decisions too.
 
    Ask it to rate each finding `BLOCKING` or `MINOR`, passing the definition's words ("Review", "Rating"), and, for each `BLOCKING` one, to name the requirement, rule or central promise it breaks.
 2. Reproduce each finding, settling for yourself what each `BLOCKING` one breaks, whatever the review named. Before fixing any, read the round before (the issue's previous `## Review findings` comment, from an author "Who an agent listens to" allows). Both rounds with a `BLOCKING` finding against the same requirement, rule or central promise: find what they share before fixing the new one ("Review", "A shared cause", gives which findings count). Then triage each against the repo: fix the brief or notes, or record why the finding is wrong. A decision a fix adds or changes without the reviewer takes `Proposed, not asked.` ("The brief", **Decisions**). Brief or notes edited: comment on the issue what changed and why, as "Changes asked for" step 1 does. Notes edited: post them again too, as its step 2 does.
@@ -32,8 +32,6 @@ A *fresh* agent is a subagent given only what is listed here, nothing from this 
 Done when every finding has an outcome, the round has its comment with each rating and what each `BLOCKING` one breaks, and the reviewer has the counts of every round.
 
 ## Changes asked for
-
-An ending that comes with the change ("change X, no more reviews") is posted first, by "A review ended" step 1, then step 1 here.
 
 1. Edit the brief; comment on the issue what changed and why. A decision the reviewer answered loses its `Proposed, not asked.` mark, one kept as it was included.
 2. Contracts, assumptions or the central promise moved: post the notes again, whole, and hide the one before, with the command in "Approved" step 5 of `skills/change-stage/GATE.md`.
@@ -48,7 +46,7 @@ The reviewer declines the suggested reviews, or says no more is needed ("Review"
 
 ## Approved
 
-Any clear yes is approval. An ending that comes with it ("looks good, no review needed") is posted first, by "A review ended" step 1, and the approval then runs as below.
+Any clear yes is approval.
 
 1. Run the permission check ("Asking first, and approval") on your own login (`gh api user -q .login`):
    - `admin`: comment the approval line, naming that login.

@@ -23,7 +23,7 @@ The change's issue is labelled `change`, and its body is the brief: all the revi
 - **Why** - two sentences at most.
 - **What you get** - what is different once the change has landed, as its user sees it.
 - **Requirements** - numbered `R1`, `R2`, and so on. Each is one sentence saying what the software must do, plain enough to read and exact enough for a test to hold. The cases that test it are written with the stage that builds it.
-- **Decisions** - each choice the plan makes that the reviewer could have made differently, in a line: what was chosen, and over what. One that outlasts the change also gets an ADR (see `decisions.md`), written as a step of the first stage that relies on it. A choice not put to the reviewer says `Proposed, not asked.` The mark goes once they answer it, even where the choice stands. Approving the plan answers every one it then holds, and any mark left then stays as written.
+- **Decisions** - each choice the plan makes that the reviewer could have made differently, in a line: what was chosen, and over what. One that outlasts the change also gets an ADR (see `decisions.md`), written as a step of the first stage that relies on it. A choice not put to the reviewer says `Proposed, not asked.` The mark goes once they answer it, even where the choice stands. Approving the plan answers every decision as it then stands, and any mark left stays as written. One added or changed after that is answered only when the reviewer answers it.
 - **Yours to decide** - what could not be settled by asking before the brief was written.
 - **Least sure of** - where the plan is most likely wrong.
 - **Out of scope** - what someone might expect this change to do that it will not.
