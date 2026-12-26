@@ -7,7 +7,7 @@ Find the plan first: the issue named, else the open `change` issue with no appro
 One message can do several of these. Take them in this order:
 
 1. An ending of the reviews: "A review ended" step 1.
-2. Every change, and every answer to a `Proposed, not asked.` decision, one keeping it included: "Changes asked for" steps 1 and 2. Nothing else asked: its step 3 too.
+2. Every change, and every answer to a `Proposed, not asked.` decision, one keeping it included unless a yes is all that comes with it (3): "Changes asked for" steps 1 and 2. Nothing else asked: its step 3 too.
 3. Whatever else it asks. A yes with a change is not approval ("Asking first, and approval"). A yes that only keeps decisions is: go straight to "Approved", marks left as written.
 
 A question to the reviewer about what something means takes a worked example per option, as [SKILL.md](SKILL.md) step 2 gives.
