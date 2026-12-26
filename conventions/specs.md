@@ -78,7 +78,7 @@ The build notes are a comment on the change's issue whose first line is `## Buil
   - An assumption that needs built code waits, with the stage that will test it.
   - One the agent cannot settle itself, such as for want of access to the data, goes under the brief's **Least sure of** with what would settle it, and the notes list it with the same in place of a stage.
   - Whatever settles an assumption leaves nothing in the repository's files or branches, including any file or branch a plugin skill would make.
-  - Anyone who can see the repository can read what is posted about a plan, so nothing posted on GitHub holds a record from the data: totals and conclusions only.
+  - Anyone who can see the repository can read what is posted about a plan, so nothing posted about one, issue or comment, holds a record from the data: totals and conclusions only.
 - The notes name a requirement by its number. The brief holds the only copy of its words.
 - Each is posted whole. The agent posting reads the newest, carries it forward, then hides the one before it as outdated. The newest comment that opens with the marker is the only one read; the earlier ones are the history.
 - About 150 lines is the cap. Notes that outgrow it mean the change should have been two.

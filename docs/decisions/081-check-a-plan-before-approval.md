@@ -2,7 +2,7 @@
 
 ## Decision
 
-A claim a plan makes about existing code is checked against that code as it is written, and again by the plan's reviewer, who is given the repository. An assumption that a script over real data, a few lines of code, a research read or a throwaway prototype can settle is settled before the plan is approved, and only one that needs built code waits for a stage. Walking a change through each state a plan adds to a skill is one question of the offered plan review.
+A claim a plan makes about existing code is checked against that code as it is written, and again by a plan review, when one runs, which is given the repository. An assumption that a script over real data, a few lines of code, a research read or a throwaway prototype can settle is settled before the plan is approved, and only one that needs built code waits for a stage. Walking a change through each state a plan adds to a skill is one question of the offered plan review.
 
 The rules themselves are in [specs.md](../../conventions/specs.md).
 
@@ -10,7 +10,7 @@ The rules themselves are in [specs.md](../../conventions/specs.md).
 
 A plan review read the plan and checked nothing against the code. On one consumer's change, checking the design's claims against the code found four confident claims that were false, and one script over the full data settled a question that had been left for a person to decide later. Review of wording and a pre-mortem found little.
 
-The state walk comes from planning a change to the kit's own skills: reviews that read the requirements against the existing skills kept finding one place at a time where a new rule met old routing, and walking one change through every state found the cause.
+The state walk comes from planning a change to the kit's own skills: reviews that read the requirements against the existing skills kept finding places where a new rule met old routing, and walking one change through every state found the cause, though it still missed one interrupted run.
 
 Rejected:
 
