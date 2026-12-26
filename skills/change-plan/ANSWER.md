@@ -16,7 +16,7 @@ A question to the reviewer here is yours to ask, in the form [SKILL.md](SKILL.md
 
 A *fresh* agent is a subagent given only what is listed here, nothing from this conversation.
 
-1. Dispatch a fresh agent, or run the skill the reviewer named, at the agent and effort proposed or the reviewer's change ("Sizing a suggestion" in `skills/change-stage/GATE.md`). Either gets the brief, the notes, `conventions/specs.md`, the repository, in which it edits nothing, the brief of each other open `change` issue (`gh issue list --label change --state open`) and the repo's roadmap doc where it has one (one its `CLAUDE.md` or README points to, or a file named for it). Ask it:
+1. Dispatch a fresh agent, or run the skill the reviewer named, at the agent and effort proposed or the reviewer's change ("Sizing a suggestion" in `skills/change-stage/GATE.md`). Either gets the brief, the notes, `conventions/specs.md`, the repository, in which it edits nothing, the brief of each other open `change` issue (`gh issue list --label change --state open`) and the repo's roadmap doc where it has one (one its `CLAUDE.md` or README points to, or a file named for it). Ask whichever runs:
    - Can a test hold each requirement as written?
    - Does each stage meet the stage rules, and deliver what its line says?
    - What would an agent building from these alone have to guess?
@@ -25,6 +25,7 @@ A *fresh* agent is a subagent given only what is listed here, nothing from this 
    - Is each claim the brief or the notes make about existing code true, checked against that code? Those the notes give a line for, and those made without one. Cite `file:line`, or for a claim of absence the search.
    - Can the interfaces the change pins do what the other open changes, the roadmap and this brief's **Not yet specified** will need?
    - Between one stage and the next, what can a user or a stored document meet? Can a write lose what another path wrote?
+   - Plan adds a state, a marker comment or a routing branch to a skill: walk one change through every state it adds, including a run resumed in each and a run that dies between any two writes. In which states does the plan leave a hole, or do two requirements give different answers?
 
    Tell it which decisions are answered (every one not marked `Proposed, not asked.`, and, once the plan is approved, every one unchanged since the approval, as the issue's comments show), to judge whether the plan delivers them, not reopen them. A named skill gets the promise and these decisions too.
 
