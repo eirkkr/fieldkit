@@ -23,7 +23,7 @@ The change's issue is labelled `change`, and its body is the brief: all the revi
 - **Why** - two sentences at most.
 - **What you get** - what is different once the change has landed, as its user sees it.
 - **Requirements** - numbered `R1`, `R2`, and so on. Each is one sentence saying what the software must do, plain enough to read and exact enough for a test to hold. The cases that test it are written with the stage that builds it.
-- **Decisions** - each choice the plan makes that the reviewer could have made differently, in a line: what was chosen, and over what. One that outlasts the change also gets an ADR (see `decisions.md`), written as a step of the first stage that relies on it.
+- **Decisions** - each choice the plan makes that the reviewer could have made differently, in a line: what was chosen, and over what. One that outlasts the change also gets an ADR (see `decisions.md`), written as a step of the first stage that relies on it. A choice not put to the reviewer says `Proposed, not asked.` The mark goes once they answer it, even where the choice stands. Approving the plan answers every one, marked or not.
 - **Yours to decide** - what could not be settled by asking before the brief was written.
 - **Least sure of** - where the plan is most likely wrong.
 - **Out of scope** - what someone might expect this change to do that it will not.
@@ -69,7 +69,7 @@ A plan prices every part of a change, where a proposal argues only from what it 
 
 The build notes are a comment on the change's issue whose first line is `## Build notes` and whose second says how far they run: `Through the plan.`, then `Through stage <k>.` They are written for the next agent, in whatever form serves it; no person is asked to read them.
 
-- The first is posted with the plan. It holds what only the build needs: the contracts between the change's parts - fields, types, what may be absent, with file-in, file-out boundaries preferred so each part is tested alone - and the assumptions the plan rests on but has not proved, each with the stage that will test it.
+- The first is posted with the plan. It holds what only the build needs: the contracts between the change's parts - fields, types, what may be absent, with file-in, file-out boundaries preferred so each part is tested alone - and the assumptions the plan rests on but has not proved, each with the stage that will test it. It also states the plan's central promise, where it has one: the claim the rest of the plan exists to keep, such as "never reports an error that is untrue".
 - Each later one is posted when a stage has been approved and merged, and adds the state: the interfaces as built, which test holds each requirement, stopgaps still to remove. A change of one pull request has only the first.
 - The notes name a requirement by its number. The brief holds the only copy of its words.
 - Each is posted whole. The agent posting reads the newest, carries it forward, then hides the one before it as outdated. The newest comment that opens with the marker is the only one read; the earlier ones are the history.
