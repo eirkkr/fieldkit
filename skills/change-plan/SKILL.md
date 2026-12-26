@@ -34,14 +34,14 @@ Done when every question has the reviewer's answer, or their word that it stays 
 
 ## 3. Draft
 
-Write the brief ("The brief") for the reviewer, in plain words, and the first build notes ("The build notes") for the next agent. Run the plan past "What a plan tends to miss".
+Write the brief ("The brief") for the reviewer, in plain words, and the first build notes ("The build notes") for the next agent. Check each claim either makes about existing code against that code as you write it ("The build notes"). Run the plan past "What a plan tends to miss".
 
 - A change fitting one pull request says so under Stages, no stage lines.
 - A plan priced to decide ("Planning to decide") also has every stage's steps, as "A stage's issue" gives them, ready for its sub-issues.
 - An existing issue asking for the change stays as is; the brief names it.
 - Both published as written, every line readable by someone who never saw this conversation.
 
-Done when every section of the brief is filled or says it is empty, every requirement is delivered by a stage or named as not yet specified, everything but the requirements fits one screen, every decision not put to the reviewer is marked `Proposed, not asked.`, the notes state the central promise or that there is none, and, for a plan priced to decide, every stage has its steps, each with a `Done when`.
+Done when every section of the brief is filled or says it is empty, every requirement is delivered by a stage or named as not yet specified, everything but the requirements fits one screen, every decision not put to the reviewer is marked `Proposed, not asked.`, the notes state the central promise or that there is none, each claim about existing code has its `file:line` or search in the notes, and, for a plan priced to decide, every stage has its steps, each with a `Done when`.
 
 ## 4. Publish, and stop
 

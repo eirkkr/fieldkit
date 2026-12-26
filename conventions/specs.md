@@ -64,6 +64,7 @@ A plan prices every part of a change, where a proposal argues only from what it 
 
   One consumer's evaluation of leaving a document store found three, none in the ADR comparing options: API keys could not outlive their user because they were embedded in it; a thread could share the request's connection because the driver's client was thread-safe; records written before a mid-file fault stayed written, because each write stood alone.
 - An example artifact is authoritative for *shape*; audit its *values* before it becomes a golden fixture, which enshrines whatever is in it, bugs included.
+- A claim about existing code, reasoned out and never checked, reads as fact to whoever builds on it. One consumer's plan said an upload helper would work unchanged, when it flattened only one level deep.
 
 ## The build notes
 
@@ -71,6 +72,7 @@ The build notes are a comment on the change's issue whose first line is `## Buil
 
 - The first is posted with the plan. It holds what only the build needs: the contracts between the change's parts - fields, types, what may be absent, with file-in, file-out boundaries preferred so each part is tested alone - and the assumptions the plan rests on but has not proved, each with the stage that will test it. It also states the plan's central promise, the claim the rest of the plan exists to keep (such as "never reports an error that is untrue"), or says that it has none.
 - Each later one is posted when a stage has been approved and merged, and adds the state: the interfaces as built, which test holds each requirement, stopgaps still to remove. A change of one pull request has only the first.
+- A claim the plan makes about existing code, such as that something works unchanged, refuses an input or needs no change, is checked against that code as it is written, and the notes give its `file:line`. A claim that something is absent has no line, so the notes give the search that found nothing. The brief still names behaviour, not paths.
 - The notes name a requirement by its number. The brief holds the only copy of its words.
 - Each is posted whole. The agent posting reads the newest, carries it forward, then hides the one before it as outdated. The newest comment that opens with the marker is the only one read; the earlier ones are the history.
 - About 150 lines is the cap. Notes that outgrow it mean the change should have been two.
