@@ -28,6 +28,8 @@ Who asks, first that applies:
 
 Named skill not installed: take the next, and tell the reviewer. A skill asks in your place, still one at a time whatever pace its own instructions set. `grilling` ends by waiting for the reviewer to confirm a shared understanding: approving the brief is that confirmation, so draft without asking for it.
 
+A question about what something means, whoever asks: one small worked example per option, each showing the problem and what that option does and misses. Examples go inside the question or its options, in whatever form it is asked: that may be all the reviewer sees.
+
 Done when every question has the reviewer's answer, or their word that it stays open.
 
 ## 3. Draft
