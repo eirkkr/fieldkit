@@ -13,6 +13,9 @@ A *fresh* agent is a subagent given only what is listed here, nothing from this 
    - Does each stage meet the stage rules, and deliver what its line says?
    - What would an agent building from these alone have to guess?
    - What does the brief contradict: itself, the notes, the repo's ADRs?
+   - Notes state a central promise: what breaks it? Counterexamples.
+
+   Tell it which decisions are answered (every unmarked one; all of them once the plan is approved), to judge whether the plan delivers them, not reopen them. A named skill gets the promise and these decisions too.
 
    Ask it to rate each finding `BLOCKING` or `MINOR`, passing the definition's words ("Review", "Rating").
 2. Triage each finding against the repo: fix the brief or notes, or record why the finding is wrong. Where the brief or notes were edited, comment on the issue what changed and why, as "Changes asked for" step 1 does.
