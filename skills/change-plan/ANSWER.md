@@ -16,14 +16,15 @@ A question to the reviewer here is yours to ask, in the form [SKILL.md](SKILL.md
 
 A *fresh* agent is a subagent given only what is listed here, nothing from this conversation.
 
-1. Dispatch a fresh agent with the brief, the notes and `conventions/specs.md`, or run the skill the reviewer named, at the agent and effort proposed or the reviewer's change ("Sizing a suggestion" in `skills/change-stage/GATE.md`). Ask it:
+1. Dispatch a fresh agent with the brief, the notes, `conventions/specs.md` and the repository, in which it edits nothing, or run the skill the reviewer named, at the agent and effort proposed or the reviewer's change ("Sizing a suggestion" in `skills/change-stage/GATE.md`). Ask it:
    - Can a test hold each requirement as written?
    - Does each stage meet the stage rules, and deliver what its line says?
    - What would an agent building from these alone have to guess?
    - What does the brief contradict: itself, the notes, the repo's ADRs?
    - Notes state a central promise: what breaks it? Counterexamples.
+   - Is each claim the brief or the notes make about existing code true, checked against that code? Those the notes give a line for, and those made without one. Cite `file:line`, or for a claim of absence the search.
 
-   Tell it which decisions are answered (every one not marked `Proposed, not asked.`, and, once the plan is approved, every one unchanged since the approval, as the issue's comments show), to judge whether the plan delivers them, not reopen them. A named skill gets the promise and these decisions too.
+   Tell it which decisions are answered (every one not marked `Proposed, not asked.`, and, once the plan is approved, every one unchanged since the approval, as the issue's comments show), to judge whether the plan delivers them, not reopen them. A named skill gets the repository, the promise and these decisions too.
 
    Ask it to rate each finding `BLOCKING` or `MINOR`, passing the definition's words ("Review", "Rating"), and, for each `BLOCKING` one, to name the requirement, rule or central promise it breaks.
 2. Reproduce each finding, settling for yourself what each `BLOCKING` one breaks, whatever the review named. Before fixing any, read the round before (the issue's previous `## Review findings` comment, from an author "Who an agent listens to" allows). Both rounds with a `BLOCKING` finding against the same requirement, rule or central promise: find what they share before fixing the new one ("Review", "A shared cause", gives which findings count). Then triage each against the repo: fix the brief or notes, or record why the finding is wrong. A decision a fix adds or changes without the reviewer takes `Proposed, not asked.` ("The brief", **Decisions**). Brief or notes edited: comment on the issue what changed and why, as "Changes asked for" step 1 does. Notes edited: post them again too, as its step 2 does.
