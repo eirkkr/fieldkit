@@ -84,3 +84,4 @@ Lightweight architecture decision records (ADRs) for non-obvious design choices.
 | 078 | [One record comment and one gate comment](078-one-record-comment-and-one-gate-comment.md) | Accepted |
 | 079 | [Fix findings on the branch they turn up on](079-fix-findings-on-the-branch.md) | Accepted |
 | 080 | [The mattpocock plugin is optional](080-the-mattpocock-plugin-is-optional.md) | Accepted |
+| 081 | [Check a plan against code and data before approval](081-check-a-plan-before-approval.md) | Accepted |
