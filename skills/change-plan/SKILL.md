@@ -28,7 +28,7 @@ Who asks, first that applies:
 
 Named skill not installed: take the next, and tell the reviewer. A skill asks in your place, still one at a time whatever pace its own instructions set. `grilling` ends by waiting for the reviewer to confirm a shared understanding: approving the brief is that confirmation, so draft without asking for it.
 
-A question about what something means, whoever asks: one small worked example per option, each showing the problem and what that option does and misses. Examples go inside the question or its options, in whatever form it is asked: that may be all the reviewer sees.
+A question to the reviewer about what something means, asked by you or a skill: one small worked example per option, each showing the problem and what that option does and misses. Examples go inside the question or its options, in whatever form it is asked: that may be all the reviewer sees.
 
 Done when every question has the reviewer's answer, or their word that it stays open.
 
@@ -41,7 +41,7 @@ Write the brief ("The brief") for the reviewer, in plain words, and the first bu
 - An existing issue asking for the change stays as is; the brief names it.
 - Both published as written, every line readable by someone who never saw this conversation.
 
-Done when every section of the brief is filled or says it is empty, every requirement is delivered by a stage or named as not yet specified, everything but the requirements fits one screen, and, for a plan priced to decide, every stage has its steps, each with a `Done when`.
+Done when every section of the brief is filled or says it is empty, every requirement is delivered by a stage or named as not yet specified, everything but the requirements fits one screen, every decision not put to the reviewer is marked `Proposed, not asked.`, the notes state the central promise or that there is none, and, for a plan priced to decide, every stage has its steps, each with a `Done when`.
 
 ## 4. Publish, and stop
 

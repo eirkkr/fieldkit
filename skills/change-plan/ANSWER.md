@@ -4,6 +4,10 @@ Reached from [SKILL.md](SKILL.md) once a plan is published and the reviewer has 
 
 Find the plan first: the issue named, else the open `change` issue with no approval comment (`gh issue list --label change --state open`). Several: ask.
 
+Message answers a `Proposed, not asked.` decision, keeping it included: before whatever else it asks, remove that mark and comment what changed and why. Nothing else asked: go on as "Changes asked for". Keeping it with an approval: "Approved", marks left as written.
+
+A question to the reviewer here is asked as [SKILL.md](SKILL.md) step 2 asks one.
+
 ## A review asked for
 
 A *fresh* agent is a subagent given only what is listed here, nothing from this conversation.
@@ -25,9 +29,9 @@ A *fresh* agent is a subagent given only what is listed here, nothing from this 
 
 An ending that comes with the change ("change X, no more reviews") is posted first, by "A review ended" step 1, then step 1 here.
 
-1. Edit the brief; comment on the issue what changed and why. An answer to a `Proposed, not asked.` decision is a change, one keeping it included: remove the mark.
+1. Edit the brief; comment on the issue what changed and why.
 2. Contracts, assumptions or the central promise moved: post the notes again, whole, and hide the one before, with the command in "Approved" step 5 of `skills/change-stage/GATE.md`.
-3. Show the reviewer the brief again, then close the stop as "Review", "When it is offered" says, looking for the newest ending comment on the issue ("What is said at a gate"). A changed requirement, stage or central promise is worth a suggested review of the edited brief and the comment saying what changed, named with its size, reason, agent and effort ("Sizing a suggestion" in `skills/change-stage/GATE.md`); anything less is not. Write the record ("Writing the record" in `skills/change-stage/GATE.md`). Stop.
+3. Show the reviewer the brief again, then close the stop as "Review", "When it is offered" says, looking for the newest ending comment on the issue ("What is said at a gate"). A changed requirement, stage or central promise is worth a suggested review of the edited brief, the notes where they moved and the comment saying what changed, named with its size, reason, agent and effort ("Sizing a suggestion" in `skills/change-stage/GATE.md`); anything less is not. Write the record ("Writing the record" in `skills/change-stage/GATE.md`). Stop.
 
 ## A review ended
 
