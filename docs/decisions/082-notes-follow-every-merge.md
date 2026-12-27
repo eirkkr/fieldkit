@@ -2,7 +2,7 @@
 
 ## Decision
 
-A change's build notes are posted after every merge of a stage. The `merge` skill posts them, the steps after a gate approval run the same posting, and a later `change-stage` run posts any still owed. Each posting says whether the plan still holds, edits each later stage that has to change, and then begins no stage in that run.
+A change's build notes are posted after every merge of a stage. The `merge` skill posts them, the steps after a gate approval run the same posting, and a later `change-stage` run posts any still owed. Each posting says whether the plan still holds and edits each later stage that has to change. Where one has to, the run begins no stage.
 
 The rules are in [specs.md](../../conventions/specs.md), and the procedure is "Posting the build notes" in the `change-stage` skill's gate file.
 
@@ -22,5 +22,5 @@ Rejected:
 - Amends [049](049-approval-does-not-start-the-next-stage.md): an approval that asks for the next stage does not get it when the merge changes a later stage.
 - Amends [054](054-a-change-is-an-issue.md): `change-stage` is no longer the only skill that posts the notes.
 - A claimed stage can be edited by a session that does not hold it, which is why a session building one checks for the change before opening its pull request.
-- The record is still not written when `/merge` is the only thing that runs.
+- The merged stage's own record is still not written when `/merge` is the only thing that runs.
 - No automated test checks that an agent follows these rules.
