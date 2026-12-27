@@ -27,7 +27,7 @@ Done when each of these holds, or the reviewer has been told which does not and 
 - a sub-issue exists for each stage the brief lists;
 - the notes' second line names the last stage merged, or the plan when none has.
 
-Notes can be owed, so post them before the last check ends anything. Where the others hold, and the last does not or more than one build notes comment is showing, run "Posting the build notes" ([GATE.md](GATE.md)), then check the second line again: the run ends only where it is still behind. More than one still showing afterwards, where a hide was refused, neither ends the run nor repeats the section.
+Notes can be owed, so post them before the last check ends anything. Where the others hold, and the last does not or more than one build notes comment is showing, run "Posting the build notes" ([GATE.md](GATE.md)), then check the second line again: the run ends only where it is still behind. More than one still showing afterwards, where a hide was refused, neither ends the run nor repeats the section. A stop the section sets ("The stop") holds through the steps below.
 
 ## 2. Take the branch that fits
 
@@ -56,7 +56,7 @@ Done when the stage is assigned to you.
 
 ## 4. Plan it
 
-1. Re-read the brief and notes against the repository as it now is ("A stage's issue"). Brief wrong: write the record ("Writing the record" in `skills/change-stage/GATE.md`), stop, tell the reviewer.
+1. Re-read the brief and notes against the repository as it now is ("A stage's issue"). Notes that name a change for this stage: tell the reviewer of it before writing its steps. Brief wrong: write the record ("Writing the record" in `skills/change-stage/GATE.md`), stop, tell the reviewer.
 2. Write the stage's steps and its branch name where "A stage's issue" puts them, each step naming where its tests go as that section says. Stage's issue already has `## Steps`: correct them against the repository instead, adding test locations they lack, and comment on the stage's issue what changed.
 3. Post `Steps ready` as a comment on the stage's issue, close the stop as "Changes to the steps" step 4 in [STEPS.md](STEPS.md) does, its one "Writing the record" included, and stop. A word to build in this run's message is not taken, and the reviewer is told so: they have not seen the steps. An ending in it is posted first ("A decline" in [STEPS.md](STEPS.md)). The branch is cut only on the reviewer's word to build (state 2, [STEPS.md](STEPS.md)), never in this run.
 

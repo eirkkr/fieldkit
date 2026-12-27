@@ -73,7 +73,7 @@ Change built in stages, carry on:
 
 Write the record ("Writing the record"), before stopping or before the next stage.
 
-Then stop, unless the approval also asked for the next stage: then start again at SKILL.md, step 1, which takes that stage up to its steps. The build waits for the reviewer's word to build (`STEPS.md`); the approval, and "carry on", are not that word.
+Then stop, unless the approval also asked for the next stage and posting the notes set no stop: then start again at SKILL.md, step 1, which takes that stage up to its steps. The build waits for the reviewer's word to build (`STEPS.md`); the approval, and "carry on", are not that word.
 
 ## Posting the build notes
 
@@ -96,6 +96,8 @@ For a change built in stages, whose issue is `<n>`. However a stage was merged, 
 
    Hiding refused: give the reviewer the comment's link to hide it by hand, and carry on.
 7. Any other write here refused: post no notes after it, tell the reviewer what is missing, and carry on. The notes stay owed, so a later run does it all.
+
+**The stop.** Where step 3 or 4 finds a stage that has to change, tell the reviewer which stage, what and why. For the rest of this run, no stage without steps is claimed or given them, even one the message asked for, and a word to build a changed stage is not taken: the reviewer has not seen what changed. Everything else goes on: `merge` finishes its cleanup and report, "Approved" its other steps and the record, and `SKILL.md` step 1 goes on to step 2.
 
 ## Sizing a suggestion
 
