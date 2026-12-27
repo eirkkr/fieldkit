@@ -27,6 +27,8 @@ Done when each of these holds, or the reviewer has been told which does not and 
 - a sub-issue exists for each stage the brief lists;
 - the notes' second line names the last stage merged, or the plan when none has.
 
+Notes can be owed, so post them before the last check ends anything. Where the others hold, and the last does not or more than one build notes comment is showing, run "Posting the build notes" ([GATE.md](GATE.md)), then check the second line again: the run ends only where it is still behind. More than one still showing afterwards, where a hide was refused, neither ends the run nor repeats the section.
+
 ## 2. Take the branch that fits
 
 A stage is *at its gate* when open, assigned, and its branch has an open PR.

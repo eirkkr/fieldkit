@@ -77,7 +77,7 @@ Then stop, unless the approval also asked for the next stage: then start again a
 
 ## Posting the build notes
 
-For a change built in stages, whose issue is `<n>`. However a stage was merged, its notes are posted here: `merge` runs this after merging a stage's pull request, and so does "Approved" step 4.
+For a change built in stages, whose issue is `<n>`. However a stage was merged, its notes are posted here: `merge` runs this after merging a stage's pull request, and so do "Approved" step 4 and [SKILL.md](SKILL.md) step 1.
 
 1. Read the notes and the merges. Only a build notes comment from an `OWNER`, `MEMBER` or `COLLABORATOR` author counts. A stage is merged when its sub-issue, closed ones included (`gh issue view <n> --json subIssues`), was closed by a merged pull request (`gh issue view <stage> --json closedByPullRequestsReferences`), and merges are ordered by those pull requests' `mergedAt`. The stage `merge` has just merged counts too, its issue closed yet or not: GitHub closes it a moment after the merge.
 2. Notes are owed when a stage merged after the stage that the newest notes' second line names, or when any stage has merged while that line reads `Through the plan.`.
