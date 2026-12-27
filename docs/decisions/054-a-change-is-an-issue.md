@@ -114,3 +114,5 @@ The evidence is ten changes in one consumer repo, six of them review-gated, read
 > Amended by [076](076-a-stage-stops-after-its-steps.md): a stage's steps are a stop too, so `change-stage` stops there before it builds.
 >
 > Amended by [080](080-the-mattpocock-plugin-is-optional.md): the change skills now call three skills of one named plugin where it is installed, keeping the kit's own text as the fallback.
+>
+> Amended by [082](082-notes-follow-every-merge.md): the `merge` skill posts the notes too, and a later `change-stage` run posts any still owed.

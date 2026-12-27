@@ -2,7 +2,7 @@
 
 Reached from [SKILL.md](SKILL.md) when a stage is at its gate and the reviewer has answered. Forms are in `conventions/specs.md`, under the headings named.
 
-Find the stage's PR first - `gh pr list --head <branch>`, the branch being the one its steps name - and put the session on it: by the "On yes" procedure of `SKILL.md` step 2, state 1 (skip its question and its step 5). Done when the PR found closes this stage's issue.
+"Posting the build notes" is also run by the `merge` skill and `SKILL.md` step 1, which need no stage's PR. At a gate, find the stage's PR first - `gh pr list --head <branch>`, the branch being the one its steps name - and put the session on it: by the "On yes" procedure of `SKILL.md` step 2, state 1 (skip its question and its step 5). Done when the PR found closes this stage's issue.
 
 ## A review asked for
 
@@ -56,7 +56,7 @@ Done when the ending is a comment on the PR and the Review line carries it. A ru
 
 ## Approved
 
-Any clear yes is approval, and the word to merge, unless another stage waits for the word to build and the yes says neither, or a finding waits on the PR and the yes is a bare one answering no question that named one action: `SKILL.md` step 2 asks first. An approval or a word to merge that comes while findings wait still merges, and the unanswered ones are named again once it has. An ending that comes with it ("looks good, no review needed") is recorded first, by "A review ended" steps 1 and 2, and the approval then runs as below.
+Any clear yes is approval (save for a stage "The stop" holds), and the word to merge, unless another stage waits for the word to build and the yes says neither, or a finding waits on the PR and the yes is a bare one answering no question that named one action: `SKILL.md` step 2 asks first. An approval or a word to merge that comes while findings wait still merges, and the unanswered ones are named again once it has. An ending that comes with it ("looks good, no review needed") is recorded first, by "A review ended" steps 1 and 2, and the approval then runs as below.
 
 1. Write down what the gate decided ("What is said at a gate"): in the PR's gate comment ("One comment, edited in place"); in the brief with its comment if the plan changed; in an ADR committed to the stage's branch if it outlasts the change. Rewrite the PR body's Review line from the comments ("The PR body"), so a run that died after an ending still merges with it recorded.
 2. File the issues the reviewer said yes to.
@@ -66,19 +66,39 @@ Change of one pull request: the merge closes the change. Write the record ("Writ
 
 Change built in stages, carry on:
 
-4. Post the new build notes on the change's issue ("The build notes"): read the newest, carry it forward with what this stage built, post whole.
-5. Hide the notes comment before it. Its `id` is in `gh issue view <n> --json comments`:
-
-   ```sh
-   gh api graphql -f id=<comment id> -f query='mutation($id:ID!){minimizeComment(input:{subjectId:$id,classifier:OUTDATED}){minimizedComment{isMinimized}}}'
-   ```
-
+4. Run "Posting the build notes", below. `merge` ran it in step 3, so this posts nothing where `merge` posted them, and posts them where it did not.
+5. Check that one build notes comment is showing on the change's issue. More than one, where a hide was refused, is no reason to stop: carry on.
 6. Report the stage has merged. Something under the brief's Not yet specified can now be said in a line: propose it as a stage; on the reviewer's yes, add it to the brief with its comment and create its sub-issue.
 7. That was the last stage: offer the final review ("The final review") with its size, agent and effort ("Sizing a suggestion"), ask whether to close the change. The offer is a row in the change's issue record ([FINAL-REVIEW.md](FINAL-REVIEW.md)).
 
 Write the record ("Writing the record"), before stopping or before the next stage.
 
-Then stop, unless the approval also asked for the next stage: then start again at SKILL.md, step 1, which takes that stage up to its steps. The build waits for the reviewer's word to build (`STEPS.md`); the approval, and "carry on", are not that word.
+Then stop, unless the approval also asked for the next stage and no posting in this run, `merge`'s included, set "The stop": then start again at SKILL.md, step 1, which takes that stage up to its steps. The build waits for the reviewer's word to build (`STEPS.md`); the approval, and "carry on", are not that word.
+
+## Posting the build notes
+
+For a change built in stages, `<n>` its issue.
+
+1. Read notes and merges. Build notes count only from an `OWNER`, `MEMBER` or `COLLABORATOR` author. Stage merged: its sub-issue, closed ones included (`gh issue view <n> --json subIssues`), lists a pull request (`gh issue view <stage> --json closedByPullRequestsReferences`) that has merged (`gh pr view <pr> --json state,mergedAt`; the list holds open ones too). Merge order: `mergedAt`. The stage `merge` has just merged counts, its issue closed yet or not: GitHub closes it a moment after.
+2. Owed: a stage merged after the stage the newest notes' second line names, or any stage merged while that line reads `Through the plan.`. Not owed: post nothing, go to step 6.
+3. Each stage being added, oldest merge first: did it disprove an assumption in the notes, depart from the plan (its PR body's **Changed from the plan**, unrelated fixes aside, and its gate comment), or change an interface a later stage relies on (read the diff: the body may not say)? Any of these, or a stage left already has a `Changed by stage <k>.` comment (`<k>` the stage added): re-read the stages left for which have to change.
+4. Change each stage that has to change, before the post. A write refused here: no further write on that stage's issue, so no step is edited without its `Changed by` comment; the other stages still get theirs; then skip step 5.
+   - Comment on its issue, first line `Changed by stage <k>.`: what has to change and why. That comment already there, from an `OWNER`, `MEMBER` or `COLLABORATOR` author: the stage still has to change, and the run does whatever below is missing.
+   - Stage at its gate: comment only, steps and branch untouched. Any other: edit its issue, claimed or not. With `## Steps`, correct the steps the change reaches; else its one line. A step with a commit on its branch, here or on `origin`, stays as written: what has to change in its work is a new step after the last.
+   - `Steps ready` comment and no pull request: post `Steps ready` again, unless one is already newer than the `Changed by` comment. Posted now or before, close that stage's steps stop as "Changes to the steps" step 4 in [STEPS.md](STEPS.md) does, test locations named, and carry on here instead of stopping there. No `Steps ready`: post none.
+   - Tell the reviewer now, before the post, which stage, what and why, and propose any change to the brief.
+5. Post: read the newest, carry it forward with what each stage being added built (its PR body and diff, and its gate comment), oldest merge first, and post it whole on the change's issue ("The build notes"), second line naming the last stage merged. One line per stage added: `Stage <k>: <what step 3 found, or plan holds>. Has to change: <stages, or none>.` Give the reviewer the same line.
+6. Owed or not, hide every build notes comment still showing but the newest. Its `id` is in `gh issue view <n> --json comments`:
+
+   ```sh
+   gh api graphql -f id=<comment id> -f query='mutation($id:ID!){minimizeComment(input:{subjectId:$id,classifier:OUTDATED}){minimizedComment{isMinimized}}}'
+   ```
+
+   Hide refused: give the reviewer the comment's link to hide it by hand, carry on.
+
+A write refused in step 4 or 5: tell the reviewer what is missing, carry on. The notes stay owed, so a later run does it all.
+
+**The stop.** A stage has to change (step 3 or 4): for the rest of this run, claim and plan no stage, even one the message asks for or one whose steps were written with the plan, and take no word on a changed stage, neither to build it nor to approve or merge it at its gate: the reviewer has not seen what changed. Everything else goes on: `merge` its cleanup and report, "Approved" its other steps and the record, `SKILL.md` step 1 goes on to step 2. A word not taken: tell the reviewer it was not, write the record, stop. Nothing left but claiming or planning a stage: the run ends there.
 
 ## Sizing a suggestion
 
