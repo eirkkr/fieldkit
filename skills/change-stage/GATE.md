@@ -66,7 +66,7 @@ Change of one pull request: the merge closes the change. Write the record ("Writ
 
 Change built in stages, carry on:
 
-4. Post the new build notes, as "Posting the build notes" below gives.
+4. Run "Posting the build notes", below. `merge` ran it in step 3, so this posts nothing where `merge` posted them, and posts them where it did not.
 5. Check that one build notes comment is showing on the change's issue. More than one, where a hide was refused, is no reason to stop: carry on.
 6. Report the stage has merged. Something under the brief's Not yet specified can now be said in a line: propose it as a stage; on the reviewer's yes, add it to the brief with its comment and create its sub-issue.
 7. That was the last stage: offer the final review ("The final review") with its size, agent and effort ("Sizing a suggestion"), ask whether to close the change. The offer is a row in the change's issue record ([FINAL-REVIEW.md](FINAL-REVIEW.md)).
@@ -77,7 +77,7 @@ Then stop, unless the approval also asked for the next stage: then start again a
 
 ## Posting the build notes
 
-For a change built in stages, whose issue is `<n>`. However a stage was merged, its notes are posted here.
+For a change built in stages, whose issue is `<n>`. However a stage was merged, its notes are posted here: `merge` runs this after merging a stage's pull request, and so does "Approved" step 4.
 
 1. Read the notes and the merges. Only a build notes comment from an `OWNER`, `MEMBER` or `COLLABORATOR` author counts. A stage is merged when its sub-issue, closed ones included (`gh issue view <n> --json subIssues`), was closed by a merged pull request (`gh issue view <stage> --json closedByPullRequestsReferences`), and merges are ordered by those pull requests' `mergedAt`. The stage `merge` has just merged counts too, its issue closed yet or not: GitHub closes it a moment after the merge.
 2. Notes are owed when a stage merged after the stage that the newest notes' second line names, or when any stage has merged while that line reads `Through the plan.`.
