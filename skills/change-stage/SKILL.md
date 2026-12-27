@@ -27,7 +27,7 @@ Done when each of these holds, or the reviewer has been told which does not and 
 - a sub-issue exists for each stage the brief lists;
 - the notes' second line names the last stage merged, or the plan when none has.
 
-Before the last check ends anything: the others hold, and it does not or more than one build notes comment is showing, run "Posting the build notes" ([GATE.md](GATE.md)), then check the second line again. Still behind: the run ends. More than one still showing (a hide refused): neither ends the run nor repeats the section. "The stop" there, where set, holds through the steps below.
+Before the last check ends the run: where every other check holds, and either the last does not or more than one build notes comment is showing, run "Posting the build notes" ([GATE.md](GATE.md)), then check the second line again. Still behind: the run ends. More than one still showing (a hide refused): neither ends the run nor repeats the section. "The stop" there, where set, holds through the steps below.
 
 ## 2. Take the branch that fits
 

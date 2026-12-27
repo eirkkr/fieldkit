@@ -2,7 +2,7 @@
 
 ## Decision
 
-A change's build notes are posted after every merge of a stage. The `merge` skill posts them, the steps after a gate approval run the same posting, and a later `change-stage` run posts any still owed. Each posting says whether the plan still holds and edits each later stage that has to change. Where one has to, the run begins no stage.
+A change's build notes are posted after every merge of a stage. The `merge` skill posts them, the steps after a gate approval run the same posting, and a later `change-stage` run posts any still owed. Each posting says whether the plan still holds and edits each later stage that has to change. Where a later stage has to change, the run begins no stage, and takes neither an approval nor a word to build for a changed one.
 
 The rules are in [specs.md](../../conventions/specs.md), and the procedure is "Posting the build notes" in the `change-stage` skill's gate file.
 
