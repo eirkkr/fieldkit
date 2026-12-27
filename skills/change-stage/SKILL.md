@@ -90,6 +90,8 @@ Done when every step has a commit, its `Done when` checked, and the repo's full 
 
 ## 6. Open the PR, and stop
 
+First read the stage's issue again. A `Changed by` comment from an `OWNER`, `MEMBER` or `COLLABORATOR` author, newer than the newest `Steps approved to build`, means a merged stage has changed this one since its steps were approved: write the record ("Writing the record" in `skills/change-stage/GATE.md`), stop, tell the reviewer, and open no pull request.
+
 1. Open through the `pr` skill, body as "The PR body" gives it, with `Review: Not run.`
 2. `gh pr checks --watch`; fix a red check.
 3. Show the reviewer the PR body and its URL.
