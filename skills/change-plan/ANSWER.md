@@ -38,7 +38,7 @@ Done when every finding has an outcome, the round has its comment with each rati
 ## Changes asked for
 
 1. Check each claim about existing code the change adds or alters against that code, and settle each assumption that can now be settled, new or old, before writing the change ("The build notes"). Edit the brief; comment on the issue what changed and why. A priced plan's steps the change reaches are edited in their stage issues, each with a comment there. A decision the reviewer answered loses its `Proposed, not asked.` mark, one kept as it was included.
-2. Contracts, assumptions or the central promise moved, an assumption was settled, or a claim about existing code was added or changed: post the notes again, whole, and hide the one before, with the command in "Posting the build notes" step 4 of `skills/change-stage/GATE.md`.
+2. Contracts, assumptions or the central promise moved, an assumption was settled, or a claim about existing code was added or changed: post the notes again, whole, and hide the one before, with the hide command in "Posting the build notes" of `skills/change-stage/GATE.md`.
 3. Show the reviewer the brief again, then close the stop as "Review", "When it is offered" says, looking for the newest ending comment on the issue ("What is said at a gate"). A changed requirement, stage or central promise is worth a suggested review of the edited brief, the notes where they moved and the comment saying what changed, named with its size, reason, agent and effort ("Sizing a suggestion" in `skills/change-stage/GATE.md`); anything less is not. Write the record ("Writing the record" in `skills/change-stage/GATE.md`). Stop.
 
 ## A review ended

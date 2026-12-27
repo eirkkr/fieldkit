@@ -80,16 +80,17 @@ Then stop, unless the approval also asked for the next stage: then start again a
 For a change built in stages, whose issue is `<n>`. However a stage was merged, its notes are posted here: `merge` runs this after merging a stage's pull request, and so do "Approved" step 4 and [SKILL.md](SKILL.md) step 1.
 
 1. Read the notes and the merges. Only a build notes comment from an `OWNER`, `MEMBER` or `COLLABORATOR` author counts. A stage is merged when its sub-issue, closed ones included (`gh issue view <n> --json subIssues`), was closed by a merged pull request (`gh issue view <stage> --json closedByPullRequestsReferences`), and merges are ordered by those pull requests' `mergedAt`. The stage `merge` has just merged counts too, its issue closed yet or not: GitHub closes it a moment after the merge.
-2. Notes are owed when a stage merged after the stage that the newest notes' second line names, or when any stage has merged while that line reads `Through the plan.`.
-3. Owed: read the newest, carry it forward with what each such stage built (from its pull request's body and diff, and its gate comment), oldest merge first, and post it whole on the change's issue ("The build notes"), its second line naming the last stage merged. Not owed: post nothing.
-4. Either way, hide every build notes comment still showing but the newest. Its `id` is in `gh issue view <n> --json comments`:
+2. Notes are owed when a stage merged after the stage that the newest notes' second line names, or when any stage has merged while that line reads `Through the plan.`. Not owed: post nothing, and go to step 5.
+3. Say whether the plan still holds, for each stage being added, oldest merge first. Did it disprove an assumption in the notes, depart from the plan (its pull request body's **Changed from the plan**, unrelated fixes aside, and its gate comment), or change an interface a later stage relies on? If it did any of these, re-read the remaining stages for which of them have to change.
+4. Post: read the newest, carry it forward with what each stage being added built (from its pull request's body and diff, and its gate comment), oldest merge first, and post it whole on the change's issue ("The build notes"), its second line naming the last stage merged. It carries one line for each stage added: what step 3 found and each stage that has to change, or `none`. Give the reviewer the same line.
+5. Either way, hide every build notes comment still showing but the newest. Its `id` is in `gh issue view <n> --json comments`:
 
    ```sh
    gh api graphql -f id=<comment id> -f query='mutation($id:ID!){minimizeComment(input:{subjectId:$id,classifier:OUTDATED}){minimizedComment{isMinimized}}}'
    ```
 
    Hiding refused: give the reviewer the comment's link to hide it by hand, and carry on.
-5. Any other write here refused: post no notes after it, tell the reviewer what is missing, and carry on. The notes stay owed, so a later run does it all.
+6. Any other write here refused: post no notes after it, tell the reviewer what is missing, and carry on. The notes stay owed, so a later run does it all.
 
 ## Sizing a suggestion
 
