@@ -31,7 +31,7 @@ The reviewer declines the suggested review of the steps, or says no more is need
 
 ## The word to build
 
-Any clear yes to building, as above, save for a stage "The stop" in `GATE.md` holds.
+Any clear yes to building, as above, save for a stage "The stop" in `GATE.md` holds. First read the stage's comments: a `Changed by` one from an `OWNER`, `MEMBER` or `COLLABORATOR` author, newer than the newest `Steps approved to build` (any, where there is none), that the reviewer has not been told of in this session: name it, ask whether to build the steps as they stand, and post no approval before a yes.
 
 1. Comment on the stage's issue `Steps approved to build by @<login>.`, the login being the author of the change's `Plan approved.` comment.
 2. Write the record ("Writing the record" in `GATE.md`), before building.
