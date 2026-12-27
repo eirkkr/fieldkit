@@ -194,7 +194,7 @@ It has three tables, each under its own heading:
 | `### Reviews suggested` | review, reason, size, proposed agent and effort, answer |
 | `### Reviews run` | round, agent, model, effort, blocking, minor, outcomes, findings |
 
-- A row of `### Work` is one of: drafting the plan; one step; the fixes from one review round; or everything the reviewer sent back about one published plan, one stage's steps or one PR, however many requests or commits that took. A fix to a failed check, or an unrelated fix, goes in the row of the work it followed. A review itself has its row under `### Reviews run`.
+- A row of `### Work` is one of: drafting the plan; one step; the fixes from one review round; everything the reviewer sent back about one published plan, one stage's steps or one PR, however many requests or commits that took; or the changes one merged stage forced on another stage. A fix to a failed check, or an unrelated fix, goes in the row of the work it followed. A review itself has its row under `### Reviews run`.
 - `agent` is `main` (the agent running the change), `fresh agent` or a skill's name. A row that more than one did lists each `agent`, `model` and `effort`, in matching order. `model` and `effort` read `not known` where the agent cannot tell. Work an earlier run left no row for reads `not recorded`.
 - `review` says what is reviewed (plan, steps, PR or final), and the skill where the suggestion named one. The proposed agent is written with its model, as the suggestion named it.
 - `round` is written with its stop (`steps 1`, `PR 2`). Two reviews run for one request are two rows with one round; the parallel axes of one review are one row.
