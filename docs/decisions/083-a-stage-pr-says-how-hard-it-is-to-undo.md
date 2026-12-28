@@ -6,7 +6,7 @@ The body of a change's stage PR has a Merge Danger item, in two parts: how hard 
 
 ## Reason
 
-Approving a stage is the word to merge it, and the body the reviewer approves from did not say what a wrong merge would cost. A published release or deleted data calls for a closer read than a change a revert fixes.
+Approving a stage also approves its merge, and the body the reviewer approves from did not say what a wrong merge would cost. A published release or deleted data calls for a closer read than a change a revert fixes.
 
 The idea comes from the plugin's `pr` skill, which has a section of the same name. Rejected:
 
