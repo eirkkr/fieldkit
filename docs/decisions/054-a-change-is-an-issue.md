@@ -116,3 +116,5 @@ The evidence is ten changes in one consumer repo, six of them review-gated, read
 > Amended by [080](080-the-mattpocock-plugin-is-optional.md): the change skills now call three skills of one named plugin where it is installed, keeping the kit's own text as the fallback.
 >
 > Amended by [082](082-notes-follow-every-merge.md): the `merge` skill posts the notes too, and a later `change-stage` run posts any still owed.
+>
+> Amended by [083](083-a-stage-pr-says-how-hard-it-is-to-undo.md): the PR body also says how hard the merge is to undo and who is affected.
