@@ -122,10 +122,13 @@ A stage is the smallest part of a larger change that leaves the default branch g
 
 ### The PR body
 
-The PR body is the reviewer's page, and holds only what needs them:
+The PR body is the reviewer's page, and holds only what needs them. This list is its form, so `mattpocock-skills:pr` is not used to write or revise it.
 
 - The stage in a few sentences: what now works, and what does not yet.
 - **Changed from the plan** - anything built differently from the brief or from the steps, with the reason, and each unrelated fix, or one line saying nothing was.
+- **Merge Danger** - what it costs if merging is a mistake, in two labelled parts:
+  - **How hard to undo:** easy, where a revert fixes it, or hard, where a revert would not, as with a published release or deleted data.
+  - **Who is affected:** who meets it if the change is wrong.
 - **Waiting on you** - each finding waiting for the reviewer, a proposed issue included, with what is proposed and why, until it is answered. Left out when none waits. Before the PR is open, they are listed in a comment on the stage's issue, or the change's.
 - **Yours to overturn** - choices the agent made between real alternatives, or one line saying there were none.
 - **Try it** - one thing to do by hand and what a good result looks like, saying whether the agent was able to do it itself. Copy the steps and the expected result from the repo's manual-testing guide, where it has one.
