@@ -86,3 +86,4 @@ Lightweight architecture decision records (ADRs) for non-obvious design choices.
 | 080 | [The mattpocock plugin is optional](080-the-mattpocock-plugin-is-optional.md) | Accepted |
 | 081 | [Check a plan against code and data before approval](081-check-a-plan-before-approval.md) | Accepted |
 | 082 | [Build notes follow every merge, and a changed stage stops the run](082-notes-follow-every-merge.md) | Accepted |
+| 083 | [A stage's PR body says how hard the merge is to undo](083-a-stage-pr-says-how-hard-it-is-to-undo.md) | Accepted |
