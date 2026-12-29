@@ -19,6 +19,7 @@ Rejected:
 - **Keeping the size check for the always-loaded text**: it guards only what every session loads, which is not where the growth was.
 - **A budget for each kind of run**, as the audit proposed: it would reach the files that grew, at the cost of a number for each run, set and then raised by hand.
 - **A written rule about new writing**, such as asking what goes wrong without an added clause: an agent applies such a rule unreliably ([ADR 013](013-style-rules-in-tooling-not-context.md)), and it adds to the text it is meant to keep short.
+- **Checking only quotes with a file beside them**: an ordinary quote would never fail lint, but most cited headings name no file and would go unchecked.
 
 ## Consequences
 
