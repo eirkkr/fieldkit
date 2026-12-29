@@ -78,16 +78,20 @@ NOT_CITABLE: dict[tuple[str, str], str] = {
 
 _KIT_PATH = re.compile(r"(?:\.fieldkit|~/src/fieldkit)/[^\s`\"'(),;|\]]*")
 # A link, with the title or angle brackets Markdown allows around its target.
-_LINK_PATTERN = r"""\[(?P<text>[^\]]*)\]\(\s*<?(?P<link>[^)\s<>]*)>?(?:\s+["'][^)]*)?\)"""
+# Its text may hold one level of brackets, as a badge's does.
+_LINK_PATTERN = r"""\[(?P<text>(?:[^\[\]]|\[[^\[\]]*\])*)\]\(\s*<?(?P<link>[^)\s<>]*)>?(?:\s+["'][^)]*)?\)"""
 _LINK = re.compile(_LINK_PATTERN)
-_REFERENCE = re.compile(r"\s*\[(?!\^)[^\]]+\]:\s+<?([^\s<>]+)")
+# A target and at most a title, so that `[Note]: see below` is not one.
+_REFERENCE = re.compile(r"""\s*\[(?!\^)[^\]]+\]:\s+<?([^\s<>]+)>?(?:\s+["'(].*)?\s*$""")
 _CODE = re.compile(r"`([^`]+)`")
+# A code span as Markdown pairs it, by runs of backticks of one length.
+_CODE_SPAN = re.compile(r"(?<!`)(`+)(?!`).+?(?<!`)\1(?!`)")
 _URL = re.compile(r"[a-z]+://\S+")
 # What follows a path and is no part of it: an anchor or a line number.
 _SUFFIX = re.compile(r"(?:#|:\d).*")
 _BARE_NAME = re.compile(r"(?<![\w./~<>*-])[\w./~<>*-]*\.md(?![\w-])")
 # Bold or italic around a word, whose `*`s would otherwise read as a pattern.
-_EMPHASIS = re.compile(r"(?<![\w*])(\*{1,2})(?=\w)([^*]*?\w)\1(?![\w*])")
+_EMPHASIS = re.compile(r"(?<![\w*])(\*{1,2})(?=\w)([^*]*?\w[.:]?)\1(?![\w*])")
 # What can stand beside a citation, leftmost first: a quote holding backticks is
 # one quote, and a quote inside a code span is code.
 _TOKEN = re.compile(rf"""{_LINK_PATTERN}|`(?P<code>[^`]*)`|"(?P<quote>[^"]*)"|(?P<bare>{_BARE_NAME.pattern})""")
@@ -100,8 +104,10 @@ _AFTER_NAME = re.compile(rf"(?:\s+{_STEPS})?(?:\s+(?:in|of)\s+|\s*\()")
 _BEFORE_NAME = re.compile(r",?\s+|'s\s+|\s*\(")
 _HEADING = re.compile(r"#{1,6}\s+(?:\d+\.\s+)?(.*)")
 _LEAD_IN = re.compile(r"\s*(?:(?:[-*+]|\d+\.)\s+)?\*\*(.+?)\*\*")
-_FENCE = re.compile(r"\s*(`{3,}|~{3,})(.*)")
+# A fence may stand in a quote block, or on the line that opens a list item.
+_FENCE = re.compile(r"\s*(?:>\s*)*(?P<bullet>(?:[-*+]|\d+\.)\s+)?(?P<marks>`{3,}|~{3,})(?P<rest>.*)")
 _FRONTMATTER = re.compile(r"\A---\n.*?\n---\n", re.DOTALL)
+_QUOTED_VALUE = re.compile(r"""^([\w-]+:[ \t]*)(["'])(.*)\2[ \t]*$""", re.MULTILINE)
 _OPENING_END = re.compile(r"#{2,}\s|\s*(?:[-*+]|\d+\.)\s")
 
 
@@ -162,12 +168,12 @@ def main() -> int:
 
 def _unreadable(citing: str, text: str) -> Iterator[str]:
     """Yield a message for each thing that would hide citations from the checks."""
-    body = _body(text)
     # A line added at the end is read as code only if a fence is still open.
-    if list(_lines(f"{body}\nend"))[-1][2]:
+    if list(_lines(f"{_body(text)}\nend"))[-1][2]:
         yield f"{citing} ends inside a fenced block, so the rest of it is not read"
-    for number, line, fenced in _lines(body):
-        if not fenced and (line.count("`") % 2 or _CODE.sub("", line).count('"') % 2):
+    for number, line in _prose_lines(_unquoted(text)):
+        rest = _CODE_SPAN.sub("", line)
+        if "`" in rest or rest.count('"') % 2:
             yield f"{citing}:{number} has an unpaired quote or backtick, so its citations cannot be read"
 
 
@@ -215,9 +221,7 @@ def _names(line: str, *, fenced: bool) -> Iterator[_File]:
 def _unheld_names(citing: str, text: str, files: frozenset[str], held: dict[str, _HeadingsAndLeadIns]) -> Iterator[str]:
     """Yield a message for each name cited in `citing` that the file it means lacks."""
     opening = _citing_and_opened(citing, text, files)
-    for number, line, fenced in _lines(_body(text)):
-        if fenced:
-            continue
+    for number, line in _prose_lines(_unquoted(text)):
         for quote, beside in dict.fromkeys(_citations(line)):
             name = _normalised(quote)
             if (citing, name) in ALLOWED_NAMES:
@@ -244,8 +248,9 @@ def _unheld_names(citing: str, text: str, files: frozenset[str], held: dict[str,
                 yield f"{at}, which {meant[0]} does not hold"
             elif not holding:
                 yield (
-                    f"{at}, which no heading or lead-in holds, here or in a file named before the first section: "
-                    "name the file beside it, or, if it cites nothing, reword it or add it to ALLOWED_NAMES"
+                    f"{at}, but no heading or lead-in has that name, here or in a file named before the first "
+                    "section or list item: correct the name, or name its file beside it. If it cites nothing, "
+                    "reword it or add it to ALLOWED_NAMES"
                 )
             elif len(holding) > 1:
                 yield f"{at}, which {' and '.join(holding)} both hold: name the file beside it"
@@ -254,9 +259,7 @@ def _unheld_names(citing: str, text: str, files: frozenset[str], held: dict[str,
 def _citing_and_opened(citing: str, text: str, files: frozenset[str]) -> list[str]:
     """Return the citing file, then each file its opening names."""
     found = [citing]
-    for _, line, fenced in _lines(_body(text)):
-        if fenced:
-            continue
+    for _, line in _prose_lines(_body(text)):
         if _OPENING_END.match(line):
             break
         for token in _tokens(line):
@@ -272,10 +275,15 @@ def _citations(line: str) -> Iterator[tuple[str, _File | None]]:
 
     Names in a row share the file. One after the row wins over one before it.
     """
-    # A name quoted in a link's text is of the file the link points at.
+    # A reference definition's quotes are its title.
+    if _REFERENCE.match(line):
+        return
+    # A name quoted in a link's text is of the Markdown file the link points at.
+    # Any other link names no file for it.
     for match in _TOKEN.finditer(line):
-        if match["link"] is not None and (file := _markdown_file(match["link"], is_link=True)):
-            for quote in _QUOTE.findall(match["text"]):
+        if match["link"] is not None:
+            file = _markdown_file(match["link"], is_link=True)
+            for quote in _QUOTE.findall(_CODE.sub(" ", match["text"])):
                 if quote[:1].isupper():
                     yield quote, file
     tokens = list(_tokens(line))
@@ -315,7 +323,9 @@ def _tokens(line: str) -> Iterator[_Token]:
 def _markdown_file(text: str, *, is_link: bool) -> _File | None:
     """Return the Markdown file that `text` as a whole names, if it names one."""
     path = _SUFFIX.sub("", text)
-    if _BARE_NAME.fullmatch(path) and "<" not in path and "://" not in text:
+    # A link out of the kit still says whose heading is meant: not the kit's.
+    outside = is_link and "://" in path and path.endswith(".md")
+    if "<" not in path and (outside or _BARE_NAME.fullmatch(path)):
         return _File(path, is_link=is_link)
     return None
 
@@ -323,9 +333,7 @@ def _markdown_file(text: str, *, is_link: bool) -> _File | None:
 def _headings_and_lead_ins(text: str) -> _HeadingsAndLeadIns:
     """Return the headings and bold lead-ins of a file, as citations name them."""
     headings, lead_ins = set(), set()
-    for _, line, fenced in _lines(_body(text)):
-        if fenced:
-            continue
+    for _, line in _prose_lines(_body(text)):
         if heading := _HEADING.match(line):
             headings.add(_normalised(heading[1]))
         if lead_in := _LEAD_IN.match(line):
@@ -343,18 +351,29 @@ def _body(text: str) -> str:
     return _FRONTMATTER.sub(lambda match: "\n" * match[0].count("\n"), text)
 
 
+def _unquoted(text: str) -> str:
+    """Drop the quotes around a whole frontmatter value, which are YAML's."""
+    return _FRONTMATTER.sub(lambda match: _QUOTED_VALUE.sub(r"\1\3", match[0]), text)
+
+
+def _prose_lines(text: str) -> Iterator[tuple[int, str]]:
+    """Yield the number and text of each line outside fenced blocks."""
+    return ((number, line) for number, line, fenced in _lines(text) if not fenced)
+
+
 def _lines(text: str) -> Iterator[tuple[int, str, bool]]:
     """Yield each line but the fences, with its number and whether it is fenced.
 
     A block closes only on a bare fence of the character that opened it, at
-    least as long.
+    least as long, and not on a list item's line.
     """
     opened = ""
     for number, line in enumerate(text.splitlines(), 1):
         fence = _FENCE.match(line)
-        if fence and not opened and not (fence[1].startswith("`") and "`" in fence[2]):
-            opened = fence[1]
-        elif fence and opened and fence[1].startswith(opened) and not fence[2].strip():
+        marks, rest = (fence["marks"], fence["rest"]) if fence else ("", "")
+        if marks and not opened and not (marks.startswith("`") and "`" in rest):
+            opened = marks
+        elif opened and marks.startswith(opened) and not fence["bullet"] and not rest.strip():
             opened = ""
         else:
             yield number, line, bool(opened)

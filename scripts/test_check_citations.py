@@ -397,7 +397,7 @@ class CitedAloneTest(CitationCase):
             with self.subTest(form):
                 self.assert_fails(
                     {"KIT.md": f"# Kit\n\nSee `a.md`.\n\n## Do\n\n{form}\n", "conventions/a.md": "## Ruling\n"},
-                    'KIT.md:7 cites "Rules", which no heading or lead-in holds',
+                    'KIT.md:7 cites "Rules", but no heading or lead-in has that name',
                 )
 
     def test_a_heading_in_the_citing_file_or_one_its_opening_names_passes(self) -> None:
@@ -444,6 +444,91 @@ class CitedAloneTest(CitationCase):
             {"KIT.md": '# Kit\n\n- Read `a.md`.\n- As "Rules" says.\n', "conventions/a.md": "## Rules\n"},
             '"Rules"',
         )
+
+
+class SecondReviewTest(CitationCase):
+    """Cases from the second review of the pull request."""
+
+    def test_a_name_in_a_link_that_is_not_to_a_markdown_file_is_checked(self) -> None:
+        for form in ('["Gone"](#gone)', '["Gone"](conventions/)', '["Gone"](https://example.com/page)'):
+            with self.subTest(form):
+                self.assert_fails({"KIT.md": f"See {form}.\n"}, '"Gone"')
+        self.assert_passes({"KIT.md": '## Own\n\nSee ["Own"](#own).\n'})
+
+    def test_a_link_whose_text_holds_brackets_is_checked(self) -> None:
+        for form in ("[![i](base.md)](scripts/gone.sh)", "[see [1]](scripts/gone.sh)"):
+            with self.subTest(form):
+                self.assert_fails({"KIT.md": f"{form}\n", "conventions/base.md": ""}, "scripts/gone.sh")
+
+    def test_a_fence_in_a_quote_block_or_on_a_list_line_is_a_fence(self) -> None:
+        self.assert_passes(
+            {"KIT.md": '> ```bash\n> echo "Hi\n> ```\n\n- ```bash\n  echo "Hi\n  ```\n\nDone.\n'}
+        )
+
+    def test_a_double_backtick_span_holding_a_backtick_is_paired(self) -> None:
+        self.assert_passes({"KIT.md": "Type ``a ` b`` there.\n"})
+
+    def test_a_name_beside_a_link_out_of_the_kit_is_not_the_kits_to_hold(self) -> None:
+        self.assert_passes({"KIT.md": 'As "Usage" in [the readme](https://example.com/README.md) says.\n'})
+
+    def test_a_bold_name_with_closing_punctuation_is_a_name(self) -> None:
+        for form in ("**guide.md:** read it.", "**guide.md.**"):
+            with self.subTest(form):
+                self.assert_fails(
+                    {"KIT.md": f"{form}\n", "conventions/style-guide.md": ""},
+                    "names a file that does not exist: guide.md",
+                )
+
+    def test_code_in_a_links_text_and_a_bracketed_label_are_not_read(self) -> None:
+        self.assert_passes(
+            {"KIT.md": '[`git commit -m "Fix it"`](conventions/base.md)\n\n[Note]: see below\n'}
+        )
+
+    def test_a_citation_inside_a_frontmatter_value_is_checked(self) -> None:
+        self.assert_fails(
+            {
+                "skills/base/SKILL.md": '---\ndescription: As "Gone" in conventions/base.md says\n---\n',
+                "conventions/base.md": "",
+            },
+            '"Gone", which conventions/base.md does not hold',
+        )
+
+    def test_a_footnote_is_not_a_reference_link(self) -> None:
+        self.assert_passes({"KIT.md": "[^1]: gone\n"})
+
+    def test_a_reference_link_with_a_title_and_a_link_with_a_single_quoted_one_are_checked(self) -> None:
+        for form in ('[1]: scripts/gone.sh "Title"', "[a](scripts/gone.sh 'Title')"):
+            with self.subTest(form):
+                self.assert_fails({"KIT.md": f"{form}\n"}, "scripts/gone.sh")
+
+    def test_steps_in_a_list_and_a_line_number_on_a_kit_path(self) -> None:
+        self.assert_fails(
+            {"KIT.md": '## Own\n\n"Own" steps 1, 2 in `a.md`.\n', "conventions/a.md": ""},
+            '"Own", which conventions/a.md does not hold',
+        )
+        self.assert_passes({"KIT.md": "See .fieldkit/scripts/run.sh:12 too.\n", "scripts/run.sh": "\n"})
+
+    def test_a_url_in_backticks_is_not_the_file_beside_a_name(self) -> None:
+        self.assert_fails({"KIT.md": '"Gone" in `https://example.com/x.md`.\n'}, '"Gone", but no heading')
+
+    def test_a_fence_with_words_after_it_does_not_close_a_block(self) -> None:
+        self.assert_passes({"KIT.md": "```text\n``` not a close\n`gone.md`\n```\n"})
+
+    def test_a_links_text_is_still_read_for_bare_names(self) -> None:
+        self.assert_fails({"KIT.md": "[see gone.md](conventions/base.md)\n", "conventions/base.md": ""}, "gone.md")
+
+    def test_frontmatter_holds_no_heading_and_names_no_opening_and_keeps_line_numbers(self) -> None:
+        self.assert_fails(
+            {
+                "KIT.md": '---\n# Held\nsee: a.md\n---\n\n"Held" and "Rules".\n',
+                "conventions/a.md": "## Rules\n",
+            },
+            'KIT.md:6 cites "Held"',
+            'KIT.md:6 cites "Rules"',
+        )
+
+    def test_a_lowercase_quote_in_a_links_text_is_no_citation(self) -> None:
+        self.assert_passes({"KIT.md": '[the "gone" one](conventions/base.md)\n', "conventions/base.md": ""})
 
 
 if __name__ == "__main__":
