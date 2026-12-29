@@ -28,3 +28,5 @@ Why the choices above:
 - Where hiding a comment is refused, older records stay visible. The newest still governs.
 
 > Amended by [078](078-one-record-comment-and-one-gate-comment.md): the record is one comment, edited in place rather than posted whole, and a work row can cover several commits or requests.
+>
+> Amended by [082](082-notes-follow-every-merge.md): a stage's record is also written as the build notes are posted, where a merged stage forces a change on it.

@@ -7,8 +7,11 @@ Find the plan first: the issue named, else the open `change` issue with no appro
 One message can do several of these. Take them in this order:
 
 1. An ending of the reviews: "A review ended" step 1.
-2. A change, or an answer to a `Proposed, not asked.` decision (one keeping it included): "Changes asked for" steps 1 and 2. Exception: a yes that only keeps decisions is approval. Go to "Approved" and leave the marks as written.
-3. Then what else it asks: a review, a close, approval. A yes with a change is not approval ("Asking first, and approval"). Step 2 ran and neither a review nor a close follows: "Changes asked for" step 3.
+2. A change, an answer to a `Proposed, not asked.` decision (one keeping it included), or data or anything else sent to settle an assumption, with a yes or without: "Changes asked for" steps 1 and 2. Exception: a yes that only keeps decisions is approval. Go to "Approved" and leave the marks as written.
+3. Then what else it asks: a review, a close, approval.
+   - A yes with a change is not approval ("Asking first, and approval"), whatever data came with it.
+   - A yes with data, or anything else sent to settle an assumption, and no change: approval where the result confirms that assumption, so go to "Approved". Any other result, one that settles nothing included, is not approval: say so, and why.
+   - Step 2 ran and no review, close or standing yes follows: "Changes asked for" step 3.
 
 A question to the reviewer here is yours to ask, in the form [SKILL.md](SKILL.md) step 2 gives: one at a time, your recommended answer, a worked example per option where it is about what something means.
 
@@ -50,7 +53,7 @@ The reviewer declines the suggested reviews, or says no more is needed ("Review"
 
 ## Approved
 
-Any clear yes is approval.
+Any clear yes is approval, save one the order at the top rules out.
 
 1. Run the permission check ("Asking first, and approval") on your own login (`gh api user -q .login`):
    - `admin`: comment the approval line, naming that login.

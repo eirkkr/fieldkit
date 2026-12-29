@@ -20,6 +20,8 @@ Rejected:
 
 - `/merge` on a stage's pull request reads the change's issue and writes to it, so it does more than merge.
 - Amends [049](049-approval-does-not-start-the-next-stage.md): an approval that asks for the next stage does not get it when the merge changes a later stage.
+- Amends [076](076-a-stage-stops-after-its-steps.md): a word to build is not taken for a changed stage in the run that finds the change, and a later session that has not told the reviewer of it names it and asks first.
+- Amends [077](077-each-stage-keeps-a-record.md): a stage's record is also written as the build notes are posted, where a merged stage forces a change on it.
 - Amends [054](054-a-change-is-an-issue.md): `change-stage` is no longer the only skill that posts the notes.
 - A claimed stage can be edited by a session that does not hold it, which is why a session building one checks for the change before opening its pull request.
 - The merged stage's own record is still not written when `/merge` is the only thing that runs.
