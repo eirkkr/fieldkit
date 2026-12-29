@@ -582,5 +582,25 @@ class ThirdReviewTest(CitationCase):
         )
 
 
+class FourthReviewTest(CitationCase):
+    """Cases from the fourth review of the pull request."""
+
+    def test_an_unclosed_fence_ends_where_its_list_item_or_quote_block_does(self) -> None:
+        for opened in ("- ```bash\n  x\n- Second item.", "> ```bash\n> x"):
+            with self.subTest(opened):
+                self.assert_fails(
+                    {"KIT.md": f"{opened}\n\nSee `scripts/gone.sh`.\n\n```bash\nz\n```\n"},
+                    "scripts/gone.sh",
+                )
+
+    def test_a_list_line_fence_shown_inside_an_example_does_not_end_the_opening(self) -> None:
+        self.assert_passes(
+            {
+                "KIT.md": '````markdown\n- ```bash\n  x\n  ```\n````\n\nSee `a.md`.\n\n## Do\n\nAs "Rules" says.\n',
+                "conventions/a.md": "## Rules\n",
+            }
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
