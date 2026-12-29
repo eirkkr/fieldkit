@@ -2,7 +2,7 @@
 
 ## Decision
 
-On a change's plan and on a stage's pull request, once a review has read all of it, every stop at its gate where it has changed since also suggests a review of the whole, beside the review of a fix or alone where no fix is left to review. On a pull request, only a review that covered both axes counts as having read all of it. Each suggestion is sized on its own. Once a review has read all of it, a review the reviewer asks for without saying which reads the fixes not yet reviewed, or the whole where there are none. Taking or turning down only one of two suggestions is not an ending of the reviews.
+On a change's plan and on a stage's pull request, once a review has read all of it, every stop at its gate where it has changed since also suggests a review of the whole, beside the review of a fix or alone where no fix is left to review. On a pull request, only a review that covered both axes counts as having read all of it. Each suggestion is sized on its own. Once a review has read all of it, a review the reviewer asks for without saying which reads the fixes not yet reviewed, or the whole where there are none. Taking or turning down only one of two suggestions is not an ending of the reviews, and neither is turning down the review of the whole where it is suggested alone.
 
 Each `## Review findings` comment says, for each review run, whether it read the whole or only the fixes, and on a pull request which axes it covered, so a later session can tell when the whole was last read. The review of the whole is told nothing about earlier rounds.
 
@@ -20,7 +20,7 @@ Rejected:
 - **The whole every time**: one rule with no gap, but expensive on a large pull request, and likely to raise points already rejected.
 - **The whole in place of the fixes**: the two find different things. In the pull request above, reviews of the fixes alone kept finding faults in the new text.
 - **Offering the whole only after a fix**: nothing would need recording, since right after a fix the whole has always changed since it was last read. But once a review of the fixes came back clean, nothing would offer the whole, at the stop where it is most wanted.
-- **A decline of one suggestion ending both**: "just the fixes, not the whole" would silence every later review of a fix.
+- **A decline of one suggestion ending both, or of a lone review of the whole ending the reviews**: "just the fixes, not the whole", or "no, not the whole" after a clean review of the fixes, would silence every later review of a fix.
 - **Ending each suggestion on its own**: it needs a second form of the ending comment and more rules, for a reviewer who can leave a suggestion unanswered.
 - **Telling the review of the whole what earlier rounds rejected**: it would repeat less, but be steered away from challenging those calls.
 
