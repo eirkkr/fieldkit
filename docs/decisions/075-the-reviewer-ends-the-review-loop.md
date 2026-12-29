@@ -39,3 +39,5 @@ Why the choices above:
 > Amended by [076](076-a-stage-stops-after-its-steps.md): the steps written is a stop that suggests a review too, so the Decision's list of stops gains it, its ending is `Review ended by the reviewer at steps (declined).` (or `(no more needed)`) on the stage's issue, and its rounds are `## Review findings` comments there. The ending covers that stop only, and a new `Steps ready` voids an older one.
 >
 > Changed after [the change's final review](https://github.com/eirkkr/fieldkit/issues/173): an ending at the steps stop now lasts through a new `Steps ready` (see the foot of [076](076-a-stage-stops-after-its-steps.md)).
+>
+> Amended by [084](084-a-fix-is-suggested-for-review.md): after a fix the agent no longer judges whether a review is worth running. It suggests one unless the fix only renames or rewords.
