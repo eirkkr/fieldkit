@@ -63,7 +63,7 @@ Lightweight architecture decision records (ADRs) for non-obvious design choices.
 | 057 | [A plan priced to decide keeps its stages in sub-issues](057-a-priced-plan-keeps-its-stages-in-sub-issues.md) | Accepted |
 | 058 | [Compact tables](058-compact-tables.md) | Accepted |
 | 059 | [Small findings are fixed in place](059-small-findings-are-fixed-in-place.md) | Accepted |
-| 060 | [Budget the always-loaded context in CI](060-budget-the-always-loaded-context.md) | Accepted |
+| 060 | [Budget the always-loaded context in CI](060-budget-the-always-loaded-context.md) | Superseded |
 | 061 | [Lint shell scripts with shellcheck and shfmt](061-shellcheck-and-shfmt.md) | Accepted |
 | 062 | [A push voids merge approval](062-a-push-voids-merge-approval.md) | Accepted |
 | 063 | [Give Claude a write-role bot account](063-a-write-role-bot-account.md) | Accepted |
@@ -88,3 +88,4 @@ Lightweight architecture decision records (ADRs) for non-obvious design choices.
 | 082 | [Build notes follow every merge, and a changed stage stops the run](082-notes-follow-every-merge.md) | Accepted |
 | 083 | [A stage's PR body says how hard the merge is to undo](083-a-stage-pr-says-how-hard-it-is-to-undo.md) | Accepted |
 | 084 | [A review is suggested after every fix](084-a-review-is-suggested-after-every-fix.md) | Accepted |
+| 085 | [Lint checks what instructions cite, not their size](085-lint-checks-citations-not-size.md) | Accepted |

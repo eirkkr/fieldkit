@@ -32,3 +32,5 @@ Rejected:
 - A file with both audiences, such as a skill whose steps a person also follows, takes the style of the first reader named in its header or its location above. When unsure, use full sentences.
 - Editing an agent-first file, match its telegraphic style; editing a people-first one, keep sentences.
 - Moving a file between the two groups is a style change too.
+
+> The size check has since been removed ([ADR 085](085-lint-checks-citations-not-size.md)), so skill descriptions are no longer budgeted. Writing them tight still stands.

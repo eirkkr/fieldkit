@@ -19,6 +19,10 @@ Issues, ADRs, specs and convention docs outlive the conversation that produced t
 
 A convention doc is read by people as well as agents. It states git and GitHub mechanics as plain facts and leaves the agent-instruction vocabulary (act-then-show, ask first, dispatching a subagent) to `KIT.md` and the skills, so it reads without either open.
 
+## Citing a heading
+
+In the kit's own instruction files, a quoted phrase that starts with a capital cites a heading or bold lead-in, and `just lint` checks that it is there ([ADR 085](../docs/decisions/085-lint-checks-citations-not-size.md)). Name the file beside the quote, joined by "in", "of", a comma, a bracket or a possessive, as in `"The brief" in specs.md`. With no file beside it, the name must be in the citing file or in one it names before its first section or list item, and in only one of them. A quote that cites nothing is reworded, or added to the allow-list in `scripts/check_citations.py` with its reason. Quotes inside code are not read. A line with an unpaired quote or backtick fails, so write a lone one inside code.
+
 ## Style follows the primary reader
 
 ([ADR 066](../docs/decisions/066-style-follows-the-primary-reader.md))

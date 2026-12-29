@@ -29,3 +29,7 @@ Rejected:
 ## Update
 
 A later trim cut `KIT.md` to about 5.7 KB by moving the change-workflow exemptions into `conventions/specs.md` and tightening the wording, and the budget dropped to 7700 bytes, about 8% above the new total (7144). The trim also tightened the on-demand convention docs and split `conventions/bot-account.md`'s reference material into its own file, which loads only when a step points to it.
+
+## Superseded
+
+Superseded by [ADR 085](085-lint-checks-citations-not-size.md): the size check is removed, and lint checks what the instruction text cites instead.

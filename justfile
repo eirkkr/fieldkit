@@ -27,10 +27,14 @@ ci:
     @"{{ justfile_directory() }}/scripts/ci.sh"
 
 # Run the tests of the kit's scripts and hooks; the Test workflow runs it when started.
-test: test-new-worktree test-worktree-edit-hook test-merge-message-hook test-install-guard test-register-hooks test-check-pr-title
+test: test-new-worktree test-worktree-edit-hook test-merge-message-hook test-install-guard test-register-hooks test-check-pr-title test-citations
 
-# Lint markdown and shell scripts, check the always-loaded text fits its budget, and that every registered PreToolUse hook is named in the docs.
-lint: rumdl check-shell check-context-size check-hooks-documented
+# Lint markdown and shell scripts, check that every file and heading the instructions cite exists, and that every registered PreToolUse hook is named in the docs.
+lint: rumdl check-shell check-citations check-hooks-documented
+
+# Check that every file and heading the instruction text cites exists.
+check-citations:
+    @uv run python "{{ justfile_directory() }}/scripts/check_citations.py" "{{ justfile_directory() }}"
 
 # Check that every registered PreToolUse hook is named in the git conventions and the README.
 check-hooks-documented:
@@ -64,6 +68,12 @@ test-register-hooks:
     set -euo pipefail
     uv run python "{{ justfile_directory() }}/scripts/test_register_hooks.py" 2>&1 | sed 's/^/test-register-hooks: /'
 
+# Test the citation check against throwaway repos.
+test-citations:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    uv run python "{{ justfile_directory() }}/scripts/test_check_citations.py" 2>&1 | sed 's/^/test-citations: /'
+
 # Lint all markdown.
 rumdl:
     #!/usr/bin/env bash
@@ -73,10 +83,6 @@ rumdl:
 # Lint the shell scripts with shellcheck and check their shfmt formatting.
 check-shell:
     @"{{ justfile_directory() }}/scripts/check-shell.sh" "{{ justfile_directory() }}"
-
-# Check the text the kit loads into every consumer session against its byte budget.
-check-context-size:
-    @"{{ justfile_directory() }}/scripts/check-context-size.sh" "{{ justfile_directory() }}"
 
 # Check this branch's name against git.md - the PR's branch in CI, else the checked-out one.
 check-branch-name:

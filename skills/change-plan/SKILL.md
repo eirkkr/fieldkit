@@ -18,7 +18,7 @@ Done when the reviewer has been told which test the work meets, or that it meets
 
 ## 2. Ask
 
-List what only the reviewer can decide, including (for a large, hard-to-undo change) whether to price it to decide whether to do it at all ("Planning to decide"). Run `gh issue list --label change --state open` for a change this one overlaps or waits on. Ask one question at a time, each with the answer you would pick, through the harness's question tool where it has one (choices as options, yours first, marked recommended).
+List what only the reviewer can decide, including (for a large, hard-to-undo change) whether to price it to decide whether to do it at all ("Planning to decide, not only to build"). Run `gh issue list --label change --state open` for a change this one overlaps or waits on. Ask one question at a time, each with the answer you would pick, through the harness's question tool where it has one (choices as options, yours first, marked recommended).
 
 Who asks, first that applies:
 
@@ -37,7 +37,7 @@ Done when every question has the reviewer's answer, or their word that it stays 
 Write the brief ("The brief") for the reviewer, in plain words, and the first build notes ("The build notes") for the next agent. Check each claim they, or a priced plan's steps, make about existing code against that code as you write it, and settle before publishing each assumption that can be settled now ("The build notes"). A result that raises a question only the reviewer can decide goes back to step 2. Run the plan past "What a plan tends to miss".
 
 - A change fitting one pull request says so under Stages, no stage lines.
-- A plan priced to decide ("Planning to decide") also has every stage's steps, as "A stage's issue" gives them, ready for its sub-issues.
+- A plan priced to decide ("Planning to decide, not only to build") also has every stage's steps, as "A stage's issue" gives them, ready for its sub-issues.
 - An existing issue asking for the change stays as is; the brief names it.
 - Both published as written, every line readable by someone who never saw this conversation.
 
