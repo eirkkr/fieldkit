@@ -6,7 +6,7 @@ At a change's stops (its plan, a stage's steps and a stage's pull request):
 
 - Every review reads the whole, whatever an earlier one read.
 - A round with a blocking finding that reproduces has its findings fixed together, and one more review is suggested.
-- The first rated round with none ends the reviews. Nothing is fixed for it, and its findings are listed as left. An edit the reviewer asks for, a left finding they name included, has a review suggested again.
+- The first rated round with none ends the reviews. Nothing is fixed for it, and its findings are listed as left. On a pull request it ends them only where it covered both axes, the repository's conventions and the requirements, so that one specialist skill finding nothing cannot end them. An edit the reviewer asks for, a left finding they name included, has a review suggested again.
 - Where two rounds running have a blocking finding, the fixes after the second remove or simplify text rather than add to it, and a finding that cannot be fixed that way waits for the reviewer.
 - A blocking finding names a concrete failure in a situation likely to arise. The building agent may raise a rating and never lowers one.
 
