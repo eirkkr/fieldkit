@@ -90,3 +90,4 @@ Lightweight architecture decision records (ADRs) for non-obvious design choices.
 | 084 | [A review is suggested after every fix](084-a-review-is-suggested-after-every-fix.md) | Accepted |
 | 085 | [Lint checks what instructions cite, not their size](085-lint-checks-citations-not-size.md) | Accepted |
 | 086 | [The per-stage record is dropped](086-drop-the-stage-record.md) | Accepted |
+| 087 | [A review of the whole is offered beside a review of the fixes](087-a-review-of-the-whole-is-offered-too.md) | Accepted |
