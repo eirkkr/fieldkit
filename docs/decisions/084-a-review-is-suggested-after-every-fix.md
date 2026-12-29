@@ -12,12 +12,13 @@ Over [one stage's PR](https://github.com/eirkkr/fieldkit/pull/283) and [the next
 
 Rejected:
 
-- **Exempting a fix that only renames or rewords**: the agent would still decide whether its own fix is only that, which is the judgement that failed. Two of the fixes it advised against reviewing were described as wording or removed text, and their reviews found faults. The exemption would save little, since a suggestion costs one line to read and a word to decline.
-- **A better test for the agent to judge by**: the second cause would remain.
+- **Exempting a fix that only renames or rewords**: the agent would still decide whether its own fix is only that, which is the judgement that failed. Two of the fixes it advised against reviewing were described as partly wording ("the rest was wording") or "mostly removed text", and their reviews found faults. The exemption would save little, since a suggestion costs one line to read, and one left unanswered ends nothing.
+- **A better test for the agent to judge by**: it would still be judging its own work.
 - **The same rule at a first stop**: the evidence is all from fixes.
 
 ## Consequences
 
 - A trivial fix, such as a typo, gets a suggestion too. Its size says how little it is worth.
 - More rounds are offered, some finding only small things, and fixing those by adding text grows the instructions an agent loads.
-- The reviewer still ends the loop by declining or saying no more is needed.
+- The reviewer still ends the loop by declining or saying no more is needed. A decline ends suggestions for the whole gate, so turning down the review of a typo also silences a later, larger fix. Leaving the suggestion unanswered does not.
+- The rule sits with a change's review rules, and no skill step applies it to the fixes on an ordinary pull request.

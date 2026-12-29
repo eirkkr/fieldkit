@@ -23,7 +23,7 @@ A *fresh* agent is a subagent given only what is listed here, nothing from this 
    - Each axis agent reviews directly and starts no agents.
 2. Reproduce each finding, then triage as "Review", "Findings" says: fix it here as a commit; edit it into the later stage that will handle it, with a comment there saying so; leave it waiting, listed under **Waiting on you** in the PR body; list it as an issue to file, under **Waiting on you** too until answered; or reject it with the reason. On a PR approved on GitHub, no fix is pushed without the reviewer's yes, so each one waits.
 3. Comment the findings, ratings and outcomes on the PR as `## Review findings` ("Review"), naming the head read, `No findings.` when there are none, so every round leaves its comment; rewrite the Review line from the comments ("The PR body").
-4. `gh pr checks --watch`. Show the reviewer, in one message, the findings and outcomes, the counts of every round on this PR ("Review", "Counts") and what waits for them with what you propose and why, then close the stop as "Review", "When it is offered" says, looking for the newest ending comment on the PR ("What is said at a gate"): a fix made here is what a suggested review would read, named with its size, reason, agent and effort ("Sizing a suggestion"). Write the record ("Writing the record"). Stop.
+4. `gh pr checks --watch`. Show the reviewer, in one message, the findings and outcomes, the counts of every round on this PR ("Review", "Counts") and what waits for them with what you propose and why, then close the stop as "Review", "When it is offered" says, looking for the newest ending comment on the PR ("What is said at a gate"): one governs, so suggest nothing. Else suggest a review of any fix made here ("After a fix"), named with its size, reason, agent and effort ("Sizing a suggestion"). Write the record ("Writing the record"). Stop.
 
 Done when every finding has one of those outcomes, each waiting one is in the PR body, the round has its comment, the reviewer has the counts and the full check passes.
 
@@ -34,7 +34,7 @@ Any answer asking for something to change is this one, an answer about a finding
 1. Fix it on the stage's branch, as plain commits.
 2. Write what was asked and what changed into the PR's gate comment ("What is said at a gate"; "One comment, edited in place"); bring the PR body up to date, its Review line rewritten from the comments ("The PR body").
 3. `gh pr checks --watch`.
-4. Show the reviewer what changed, then close the stop as "Review", "When it is offered" says, looking for the newest ending comment on the PR ("What is said at a gate"). Suggest a review of the fix's diff, however small the fix ("After a fix"), named with its size, reason, agent and effort ("Sizing a suggestion"). Write the record ("Writing the record"). Stop.
+4. Show the reviewer what changed, then close the stop as "Review", "When it is offered" says, looking for the newest ending comment on the PR ("What is said at a gate"): one governs, so suggest nothing. Else suggest a review of the diff of any fix ("After a fix"), named with its size, reason, agent and effort ("Sizing a suggestion"). Write the record ("Writing the record"). Stop.
 
 ## A finding answered
 
