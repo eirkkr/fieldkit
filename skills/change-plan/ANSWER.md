@@ -46,7 +46,7 @@ Done when every finding has an outcome, the round has its comment with each rati
 
 ## A review ended
 
-The reviewer declines the suggested reviews, or says no more is needed ("Review"). With another ask in the same message, do step 1, then that other outcome, and skip step 2: nothing is suggested, and a review the reviewer asked for still runs, as "A review asked for".
+The reviewer declines the suggested reviews, or says no more is needed ("Review"). Taking or turning down only one of two is neither. With another ask in the same message, do step 1, then that other outcome, and skip step 2: nothing is suggested, and a review the reviewer asked for still runs, as "A review asked for".
 
 1. Comment the ending on the issue, in the `at plan` form and with the choice of text "What is said at a gate" gives.
 2. Suggest no review. Say what has not been reviewed, and stop.

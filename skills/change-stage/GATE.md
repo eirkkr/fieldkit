@@ -49,7 +49,7 @@ Done when the finding is off the list, and its round's comment gives what became
 
 ## A review ended
 
-The reviewer declines the suggested reviews, or says no more is needed ("Review"). With another ask in the same message, do steps 1 and 2, then that other outcome, and skip step 3: nothing is suggested, and a review the reviewer asked for still runs, as "A review asked for".
+The reviewer declines the suggested reviews, or says no more is needed ("Review"). Taking or turning down only one of two is neither. With another ask in the same message, do steps 1 and 2, then that other outcome, and skip step 3: nothing is suggested, and a review the reviewer asked for still runs, as "A review asked for".
 
 1. Comment the ending on the PR, in the form and with the choice of text "What is said at a gate" gives.
 2. Rewrite the PR body's Review line from the comments ("The PR body").
