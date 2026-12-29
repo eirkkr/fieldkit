@@ -72,7 +72,7 @@ Change built in stages, carry on:
 4. Run "Posting the build notes", below. `merge` ran it in step 3, so this posts nothing where `merge` posted them, and posts them where it did not.
 5. Check that one build notes comment is showing on the change's issue. More than one, where a hide was refused, is no reason to stop: carry on.
 6. Report the stage has merged. Something under the brief's Not yet specified can now be said in a line: propose it as a stage; on the reviewer's yes, add it to the brief with its comment and create its sub-issue.
-7. That was the last stage: offer the final review ("The final review") with its size, agent and effort ("Sizing a suggestion"), ask whether to close the change.
+7. That was the last stage: offer the final review ("The final review") with its size, agent and effort ("Sizing a suggestion"), ask whether to close the change. A yes to the review runs [FINAL-REVIEW.md](FINAL-REVIEW.md).
 
 Then stop, unless the approval also asked for the next stage and no posting in this run, `merge`'s included, set "The stop": then start again at SKILL.md, step 1, which takes that stage up to its steps. The build waits for the reviewer's word to build (`STEPS.md`); the approval, and "carry on", are not that word.
 
