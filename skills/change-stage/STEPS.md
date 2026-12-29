@@ -16,7 +16,7 @@ A *fresh* agent is a subagent given only what is listed here, nothing from this 
    - anything a builder from the steps alone would have to guess.
 
    Ask it to rate each finding `BLOCKING` or `MINOR`, passing the definition's words ("Review", "Rating").
-2. Reproduce each finding, then triage it: fix it by editing `## Steps`; edit it into the later stage that will handle it, with a comment there saying so; list it as an issue to file; or reject it with the reason. "Review", "After a fix" says when they are left instead, and what a second blocking round's fixes may do.
+2. Reproduce each finding, then triage it: fix it by editing `## Steps`; edit it into the later stage that will handle it, with a comment there saying so; list it as an issue to file; or reject it with the reason. "Review", "After a fix" says when they are not fixed at once.
 3. Comment the findings, ratings and outcomes on the stage's issue as `## Review findings` ("Review"), `No findings.` when there are none. A round that fixed anything then comments what changed and posts `Steps ready` again, which voids older approvals ("A stage's issue").
 4. Show the reviewer each finding with its outcome, and the counts of every round at this stop ("Review", "Counts"). Remove each `not confirmed` from `## Steps` and name where each step's tests go ("A stage's issue"). Look for an `at steps` ending ("What is said at a gate"): where one governs, suggest nothing. Otherwise close the stop as "Review", "When it is offered" says: suggest a review where "After a fix" gives one, named with its size, reason, agent and effort ("Sizing a suggestion" in `GATE.md`). Say what has not been reviewed. Stop.
 
