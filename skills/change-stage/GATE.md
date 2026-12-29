@@ -2,7 +2,7 @@
 
 Reached from [SKILL.md](SKILL.md) when a stage is at its gate and the reviewer has answered. Forms are in `conventions/specs.md`, under the headings named.
 
-Other skills use three sections here: "Posting the build notes" (`merge` runs it, and `change-plan` takes its hide command), and "Sizing a suggestion" and "Writing the record" (`change-plan` and `pr`). The posting is run by `SKILL.md` step 1 too, and like `merge` it needs no stage's PR. At a gate, find the stage's PR first - `gh pr list --head <branch>`, the branch being the one its steps name - and put the session on it: by the "On yes" procedure of `SKILL.md` step 2, state 1 (skip its question and its step 5). Done when the PR found closes this stage's issue.
+Other skills use three sections here: "Posting the build notes" (`merge` runs it, and `change-plan` takes its hide command), and "Sizing a suggestion" and "Writing the record" (`change-plan` and `pr`). The posting needs no stage's PR, whether `merge` or `SKILL.md` step 1 runs it. At a gate, find the stage's PR first - `gh pr list --head <branch>`, the branch being the one its steps name - and put the session on it: by the "On yes" procedure of `SKILL.md` step 2, state 1 (skip its question and its step 5). Done when the PR found closes this stage's issue.
 
 ## A review asked for
 
@@ -85,11 +85,11 @@ For a change built in stages, `<n>` its issue.
 1. Read notes and merges. Build notes count only from an `OWNER`, `MEMBER` or `COLLABORATOR` author. Stage merged: its sub-issue, closed ones included (`gh issue view <n> --json subIssues`), lists a pull request (`gh issue view <stage> --json closedByPullRequestsReferences`) that has merged (`gh pr view <pr> --json state,mergedAt`; the list holds open ones too). Merge order: `mergedAt`. The stage `merge` has just merged counts, its issue closed yet or not: GitHub closes it a moment after.
 2. Owed: a stage merged after the stage the newest notes' second line names, or any stage merged while that line reads `Through the plan.`. Not owed: post nothing, go to step 6.
 3. Each stage being added, oldest merge first: did it disprove an assumption in the notes, depart from the plan (its PR body's **Changed from the plan**, unrelated fixes aside, and its gate comment), or change an interface a later stage relies on (read the diff: the body may not say)? Any of these, or a stage left already has a `Changed by stage <k>.` comment (`<k>` the stage added): re-read the stages left for which have to change.
-4. Change each stage that has to change, before the post. A comment, issue edit or `Steps ready` refused here: no further write on that stage's issue, so no step is edited without its `Changed by` comment; the other stages still get theirs; then skip step 5.
+4. Change each stage that has to change, before the post. A `Changed by` comment, issue edit or `Steps ready` refused here: no further write on that stage's issue, so no step is edited without its `Changed by` comment; the other stages still get theirs; then skip step 5.
    - Comment on its issue, first line `Changed by stage <k>.`: what has to change and why. That comment already there, from an `OWNER`, `MEMBER` or `COLLABORATOR` author: the stage still has to change, and the run does whatever below is missing.
    - Stage at its gate: comment only, steps and branch untouched. Any other: edit its issue, claimed or not. With `## Steps`, correct the steps the change reaches; else its one line. A step with a commit on its branch, here or on `origin`, stays as written: what has to change in its work is a new step after the last.
    - `Steps ready` comment and no pull request: post `Steps ready` again, unless one is already newer than the `Changed by` comment. Posted now or before, close that stage's steps stop as "Changes to the steps" step 4 in [STEPS.md](STEPS.md) does, test locations named, and carry on here instead of stopping there, its record left to the next bullet. No `Steps ready`: post none.
-   - Write that stage's record ("Writing the record"): a work row for the changes stage `<k>` forced on it. A stage at its gate has the row too, saying it got the comment alone.
+   - Write that stage's record ("Writing the record"): a work row for the changes stage `<k>` forced on it. A stage at its gate has the row too, saying it got the comment alone. A record write refused holds nothing back: tell the reviewer which row is missing, and go on.
    - Tell the reviewer now, before the post, which stage, what and why, and propose any change to the brief.
 5. Post: read the newest, carry it forward with what each stage being added built (its PR body and diff, and its gate comment), oldest merge first, and post it whole on the change's issue ("The build notes"), second line naming the last stage merged. One line per stage added: `Stage <k>: <what step 3 found, or plan holds>. Has to change: <stages, or none>.` Give the reviewer the same line.
 6. Owed or not, hide every build notes comment still showing but the newest. Its `id` is in `gh issue view <n> --json comments`:
@@ -100,7 +100,7 @@ For a change built in stages, `<n>` its issue.
 
    Hide refused: give the reviewer the comment's link to hide it by hand, carry on.
 
-A write refused in step 4 or 5: tell the reviewer what is missing, carry on. The notes stay owed, so a later run does it all.
+A `Changed by` comment, issue edit or `Steps ready` refused in step 4, or a write refused in step 5: tell the reviewer what is missing, carry on. The notes stay owed, so a later run does it all.
 
 **The stop.** A stage has to change (step 3 or 4): for the rest of this run, claim and plan no stage, even one the message asks for or one whose steps were written with the plan, and take no word on a changed stage, neither to build it nor to approve or merge it at its gate: the reviewer has not seen what changed. Everything else goes on: `merge` its cleanup and report, "Approved" its other steps and the record, `SKILL.md` step 1 goes on to step 2. A word not taken: tell the reviewer it was not, write the record, stop. Nothing left but claiming or planning a stage: the run ends there.
 
