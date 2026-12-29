@@ -9,12 +9,15 @@ Reached from [SKILL.md](SKILL.md) when a stage is at its gate and the reviewer h
 A *fresh* agent is a subagent given only what is listed here, nothing from this conversation.
 
 1. Run what the reviewer asked for: the skills they named, or the axes of "Review" they chose. Asked without naming one: what "Review", "Which skills" picks. Whatever runs (an axis, a named skill, the one "Which skills" picks) rates each finding `BLOCKING` or `MINOR`, its request passing the definition's words ("Review", "Rating"). Each axis below is a fresh agent, run in parallel, at the agent and effort proposed or the reviewer's change ("Sizing a suggestion").
-   - **Conventions.** Give it `git diff origin/<default>...HEAD` and the repo's convention docs. It reports each place the diff breaks one, and each thing a person will read that is not in plain words.
+
+   A review reads `git diff <start>...HEAD`, `<start>` being `origin/<default>`. Only a review of a fix starts later, at the head read by the last review that covered both axes, where one has: say the work before it was reviewed already, so nothing outside the diff counts as missing.
+
+   - **Conventions.** Give it `git diff <start>...HEAD` and the repo's convention docs. It reports each place the diff breaks one, and each thing a person will read that is not in plain words.
    - **Requirements.** Give it the same diff, the stage's steps, the brief's requirements and the PR body's **Changed from the plan**, saying the unrelated fixes named there are expected. It reports each requirement the stage claims and misses, each with no test behind it, and each thing built that none asked for.
 
    `mattpocock-skills:code-review` on a change's PR, however chosen:
    - Call it from the main agent, not a subagent, giving each of its two axis agents the size's model and effort ("Sizing a suggestion").
-   - Fixed point: `origin/<default>`. Only a review of a fix starts later, at the head read by the last review that covered both axes, where one has: say the work before it was reviewed already, so nothing outside the diff counts as missing.
+   - Fixed point: `<start>`, as above.
    - In the call, give the spec (the stage's steps and the brief's requirements); say the tracker is GitHub through `gh` and that unrelated fixes named under **Changed from the plan** are expected; ask for a `BLOCKING` or `MINOR` rating on each finding, with the definition's words in each axis agent's prompt.
    - Standards axis also reports each thing a person will read that is not in plain words; Spec axis, each requirement the stage claims with no test behind it.
    - Each axis agent reviews directly and starts no agents.
@@ -105,7 +108,7 @@ A write refused in step 4 or 5: tell the reviewer what is missing, carry on. The
 
 Applies to every stop that suggests a review (a plan published, the steps written, a PR at its gate or just opened, a fix made, the final review's offer), not only to an answer at a gate. A suggestion names the review, its size, its reason, and the agent and effort proposed, so the reviewer can change either before it runs. A review the reviewer asks for that no suggestion proposed is sized the same way.
 
-**The size.** Count a first review of a plan over the brief and the notes, of steps over the steps, of a PR over its diff, and of the final review over the diffs it reads, summed. Count a later review over the lines changed since the last one. A later review of anything counts only the requirements the changed lines touch. A first review counts the brief's for a plan, the stage's for steps or a PR, and the change's for the final review; a PR with no stage counts the change's if it has them, else none. Then:
+**The size.** Count a first review of a plan over the brief, the notes and a priced plan's steps, of steps over the steps, of a PR over its diff, and of the final review over the diffs it reads, summed. Count a later review over the lines changed since the last one. A later review of anything counts only the requirements the changed lines touch. A first review counts the brief's for a plan, the stage's for steps or a PR, and the change's for the final review; a PR with no stage counts the change's if it has them, else none. Then:
 
 - *Small*: at most 50 changed lines, at most two requirements, and no choices beyond a rename or a rewording.
 - *Large*: over 300 changed lines, or five or more requirements, or three or more files that change what an agent does (skill files, hooks, and the instruction docs an agent loads: `KIT.md`, `CLAUDE.md` and `conventions/`).
