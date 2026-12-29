@@ -29,4 +29,4 @@ Then run it, in this turn:
 
 Report the commit (short hash and subject), the branch, whether the push succeeded, and any PR edit made.
 
-Pushed to an open PR a fix of a review's finding, or a change the reviewer asked for: with the report, suggest a review of it (`conventions/specs.md`, "Review", "After a fix"), sized by "Sizing a suggestion" in `skills/change-stage/GATE.md`. Not where a change skill called this (it closes its own stop), or the reviewer has ended the reviews for this PR.
+Pushed to an open PR a fix of a review's finding, or a change the reviewer asked for: with the report, suggest a review of it (`conventions/specs.md`, "Review", "After a fix"), sized by "Sizing a suggestion" in `skills/change-stage/GATE.md`. Not where a change skill called this (it closes its own stop), or the reviewer has ended the reviews for this PR, in this session or by an ending comment on it. A decline or "no more reviews" in answer: comment the ending on the PR ("What is said at a gate").
