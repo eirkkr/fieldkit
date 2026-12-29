@@ -44,4 +44,9 @@ Suggest no review. A decline, if the same message made one, was posted first.
 1. Edit `## Steps` in the stage's issue. Word to build in the same message, and posted by this run: the reviewer has not seen a new or changed test location their message did not name, so write `not confirmed` beside each such one (`SKILL.md` step 5). One they named themselves is confirmed.
 2. Comment what changed and why.
 3. Post `Steps ready` again, which voids older approvals.
-4. Where this run will post no word to build (step 1), remove each `not confirmed` from `## Steps` and name where each step's tests go ("A stage's issue"), so that a later word to build confirms them. Close the stop: an `at steps` ending, or a word to build this run posts, means suggest nothing. Else, for changes the reviewer asked for, suggest a review of the steps ("Review", "After a fix"); for steps this run wrote or corrected otherwise (`SKILL.md` step 4, "Posting the build notes" in `GATE.md`), name each review worth running, or say none is. Size any review named ("Sizing a suggestion" in `GATE.md`). Say what has not been reviewed. Message also gave the word to build: post it and build (the opening paragraph), the record written by "The word to build" step 2. Else write the record ("Writing the record" in `GATE.md`), stop.
+4. Where this run will post no word to build (step 1), remove each `not confirmed` from `## Steps` and name where each step's tests go ("A stage's issue"), so that a later word to build confirms them. Close the stop, saying what has not been reviewed:
+   - `at steps` ending, or a word to build this run posts: suggest nothing.
+   - Changes the reviewer asked for: suggest a review of the steps ("Review", "After a fix").
+   - Steps written or corrected otherwise (`SKILL.md` step 4, "Posting the build notes" in `GATE.md`): name each review worth running, or say none is.
+
+   Size any named ("Sizing a suggestion" in `GATE.md`). Message also gave the word to build: post it and build (the opening paragraph), the record written by "The word to build" step 2. Else write the record ("Writing the record" in `GATE.md`), stop.

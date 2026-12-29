@@ -15,10 +15,10 @@ A *fresh* agent is a subagent given only what is listed here, nothing from this 
    - **Conventions.** Give it that diff and the repo's convention docs. It reports each place the diff breaks one, and each thing a person will read that is not in plain words.
    - **Requirements.** Give it the same diff, the stage's steps, the brief's requirements and the PR body's **Changed from the plan**, saying the unrelated fixes named there are expected. It reports each requirement the stage claims and misses, each with no test behind it, and each thing built that none asked for.
 
-   `mattpocock-skills:code-review` on a change's PR, however chosen:
+   `mattpocock-skills:code-review` on a pull request, however chosen:
    - Call it from the main agent, not a subagent, giving each of its two axis agents the size's model and effort ("Sizing a suggestion").
    - Fixed point: `<start>`, as above.
-   - In the call, give the spec (the stage's steps and the brief's requirements); say the tracker is GitHub through `gh` and that unrelated fixes named under **Changed from the plan** are expected; ask for a `BLOCKING` or `MINOR` rating on each finding, with the definition's words in each axis agent's prompt.
+   - In the call, give the spec (the stage's steps and the brief's requirements; on an ordinary pull request, the issue it closes, else its body); say the tracker is GitHub through `gh` and that unrelated fixes named under **Changed from the plan** are expected; ask for a `BLOCKING` or `MINOR` rating on each finding, with the definition's words in each axis agent's prompt.
    - Standards axis also reports each thing a person will read that is not in plain words; Spec axis, each requirement the stage claims with no test behind it.
    - Each axis agent reviews directly and starts no agents.
 2. Reproduce each finding, then triage as "Review", "Findings" says: fix it here as a commit; edit it into the later stage that will handle it, with a comment there saying so; leave it waiting, listed under **Waiting on you** in the PR body; list it as an issue to file, under **Waiting on you** too until answered; or reject it with the reason. On a PR approved on GitHub, no fix is pushed without the reviewer's yes, so each one waits.
@@ -29,7 +29,7 @@ Done when every finding has one of those outcomes, each waiting one is in the PR
 
 ## Sent back
 
-Any answer asking for something to change is this one, an answer about a finding aside ("A finding answered"; a message holding both gets both). An ending that comes with it ("fix X, no more reviews") is recorded first, by "A review ended" steps 1 and 2, and the fix follows. A review asked for in the same message runs after the fix, as "A review asked for".
+Any answer asking for something to change is this one, an answer about a finding aside ("A finding answered"; a message holding both gets both). An ending that comes with it ("fix X, no more reviews") is recorded first, by "A review ended" steps 1 and 2, and the fix follows. A review asked for in the same message runs after the fix, as "A review asked for", in place of step 4's suggestion.
 
 1. Fix it on the stage's branch, as plain commits.
 2. Write what was asked and what changed into the PR's gate comment ("What is said at a gate"; "One comment, edited in place"); bring the PR body up to date, its Review line rewritten from the comments ("The PR body").

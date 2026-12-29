@@ -22,7 +22,7 @@ Rejected:
 
 ## Consequences
 
-- A trivial fix, such as a typo, gets a suggestion too. Its size says how little it is worth.
+- A trivial fix, such as a typo, gets a suggestion too. It is sized as any other change is, so a typo across three files that steer agents is proposed as large.
 - More rounds are offered, some finding only small things, and fixing those by adding text grows the instructions an agent loads.
 - The reviewer still ends the loop by declining or saying no more is needed. A decline ends suggestions for the whole gate, so turning down the review of a typo also silences a later, larger fix. Leaving the suggestion unanswered does not.
 - An ending on an ordinary pull request is recorded as at a change's gate, by a comment on the pull request, so it holds in a later session. The `pr` and `push` skills, where reviews are suggested there, post it.
