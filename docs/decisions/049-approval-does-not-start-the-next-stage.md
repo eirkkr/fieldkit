@@ -36,3 +36,5 @@ Starting unasked costs more than tokens:
 > Since [075](075-the-reviewer-ends-the-review-loop.md), [077](077-each-stage-keeps-a-record.md) and [082](082-notes-follow-every-merge.md), the gate's file also holds "Sizing a suggestion", "Writing the record" and "Posting the build notes", which are also read away from a gate, so its steps after approval can be in view during a build.
 >
 > Amended by [082](082-notes-follow-every-merge.md): where a merge means a later stage has to change, the run that finds it starts no stage, even one the approval asked for.
+>
+> [086](086-drop-the-stage-record.md) drops the per-stage record, so the gate's file no longer holds "Writing the record".

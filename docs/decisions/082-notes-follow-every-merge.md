@@ -26,3 +26,5 @@ Rejected:
 - A claimed stage can be edited by a session that does not hold it, which is why a session building one checks for the change before opening its pull request.
 - The merged stage's own record is still not written when `/merge` is the only thing that runs.
 - No automated test checks that an agent follows these rules.
+
+> Amended by [086](086-drop-the-stage-record.md): there is no record, so posting the build notes writes none.
