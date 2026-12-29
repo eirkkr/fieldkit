@@ -24,3 +24,5 @@ Rejected:
 - More rounds are offered, some finding only small things, and fixing those by adding text grows the instructions an agent loads.
 - The reviewer still ends the loop by declining or saying no more is needed. A decline ends suggestions for the whole gate, so turning down the review of a typo also silences a later, larger fix. Leaving the suggestion unanswered does not.
 - No step brings the rule to the fixes on an ordinary pull request, though the reason for it holds there too.
+
+> Superseded by [087](087-reviews-end-at-a-round-with-nothing-blocking.md): a review is no longer suggested after every fix. It is suggested after the fixes for a round with a blocking finding, and after a change the reviewer asks for.

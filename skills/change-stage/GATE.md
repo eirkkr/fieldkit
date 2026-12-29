@@ -10,22 +10,22 @@ A *fresh* agent is a subagent given only what is listed here, nothing from this 
 
 1. Run what the reviewer asked for: the skills they named, or the axes of "Review" they chose. Asked without naming one: what "Review", "Which skills" picks. Whatever runs (an axis, a named skill, the one "Which skills" picks) rates each finding `BLOCKING` or `MINOR`, its request passing the definition's words ("Review", "Rating"). Each axis below is a fresh agent, run in parallel, at the agent and effort proposed or the reviewer's change ("Sizing a suggestion").
 
-   A review reads `git diff <start>...HEAD`, `<start>` being `origin/<default>`. Only a review of a fix starts later, at the head read by the last review that covered both axes, where one has: say the work before it was reviewed already, so nothing outside the diff counts as missing.
+   A review reads `git diff origin/<default>...HEAD`, the whole PR, however much an earlier one read ("Review", "After a fix").
 
    - **Conventions.** Give it that diff and the repo's convention docs. It reports each place the diff breaks one, and each thing a person will read that is not in plain words.
    - **Requirements.** Give it the same diff, the stage's steps, the brief's requirements and the PR body's **Changed from the plan**, saying the unrelated fixes named there are expected. It reports each requirement the stage claims and misses, each with no test behind it, and each thing built that none asked for.
 
    `mattpocock-skills:code-review` on a change's PR, however chosen:
    - Call it from the main agent, not a subagent, giving each of its two axis agents the size's model and effort ("Sizing a suggestion").
-   - Fixed point: `<start>`, as above.
+   - Fixed point: `origin/<default>`.
    - In the call, give the spec (the stage's steps and the brief's requirements); say the tracker is GitHub through `gh` and that unrelated fixes named under **Changed from the plan** are expected; ask for a `BLOCKING` or `MINOR` rating on each finding, with the definition's words in each axis agent's prompt.
    - Standards axis also reports each thing a person will read that is not in plain words; Spec axis, each requirement the stage claims with no test behind it.
    - Each axis agent reviews directly and starts no agents.
-2. Reproduce each finding, then triage as "Review", "Findings" says: fix it here as a commit; edit it into the later stage that will handle it, with a comment there saying so; leave it waiting, listed under **Waiting on you** in the PR body; list it as an issue to file, under **Waiting on you** too until answered; or reject it with the reason. On a PR approved on GitHub, no fix is pushed without the reviewer's yes, so each one waits.
-3. Comment the findings, ratings and outcomes on the PR as `## Review findings` ("Review"), naming the head read, `No findings.` when there are none, so every round leaves its comment; rewrite the Review line from the comments ("The PR body").
-4. `gh pr checks --watch`. Show the reviewer, in one message, the findings and outcomes, the counts of every round on this PR ("Review", "Counts") and what waits for them with what you propose and why, then close the stop as "Review", "When it is offered" says, looking for the newest ending comment on the PR ("What is said at a gate"): where one governs, suggest nothing. Else suggest a review of any fix made here ("After a fix"), named with its size, reason, agent and effort ("Sizing a suggestion"). Stop.
+2. Reproduce each finding, then triage as "Review", "Findings" says: fix it here as a commit; edit it into the later stage that will handle it, with a comment there saying so; leave it waiting, listed under **Waiting on you** in the PR body; list it as an issue to file, under **Waiting on you** too until answered; or reject it with the reason. On a PR approved on GitHub, no fix is pushed without the reviewer's yes, so each one waits. "Review", "After a fix" says when a finding is left instead.
+3. Comment the findings, ratings and outcomes on the PR as `## Review findings` ("Review"), naming the head read and whether it covered both axes, `No findings.` when there are none, so every round leaves its comment; rewrite the Review line from the comments ("The PR body").
+4. `gh pr checks --watch`. Show the reviewer, in one message, the findings and outcomes, the counts of every round on this PR ("Review", "Counts") and what waits for them with what you propose and why, then close the stop as "Review", "When it is offered" says, looking for the newest ending comment on the PR ("What is said at a gate"): where one governs, suggest nothing. Else suggest a review where "After a fix" gives one, named with its size, reason, agent and effort ("Sizing a suggestion"). Stop.
 
-Done when every finding has one of those outcomes, each waiting one is in the PR body, the round has its comment, the reviewer has the counts and the full check passes.
+Done when every finding has an outcome, each waiting one is in the PR body, the round has its comment, the reviewer has the counts and the full check passes.
 
 ## Sent back
 
@@ -34,7 +34,7 @@ Any answer asking for something to change is this one, an answer about a finding
 1. Fix it on the stage's branch, as plain commits.
 2. Write what was asked and what changed into the PR's gate comment ("What is said at a gate"; "One comment, edited in place"); bring the PR body up to date, its Review line rewritten from the comments ("The PR body").
 3. `gh pr checks --watch`.
-4. Show the reviewer what changed, then close the stop as "Review", "When it is offered" says, looking for the newest ending comment on the PR ("What is said at a gate"): where one governs, suggest nothing. Else suggest a review of any fix ("After a fix"), over the diff "A review asked for" step 1 gives, named with its size, reason, agent and effort ("Sizing a suggestion"). Stop.
+4. Show the reviewer what changed, then close the stop as "Review", "When it is offered" says, looking for the newest ending comment on the PR ("What is said at a gate"): where one governs, suggest nothing. Else suggest a review where "After a fix" gives one, named with its size, reason, agent and effort ("Sizing a suggestion"). Stop.
 
 ## A finding answered
 
@@ -105,7 +105,7 @@ A refusal that skips step 5, or a write refused in step 5: tell the reviewer wha
 
 Applies to every stop that suggests a review (a plan published, the steps written, a PR at its gate or just opened, a fix made, the final review's offer), not only to an answer at a gate. A suggestion names the review, its size, its reason, and the agent and effort proposed, so the reviewer can change either before it runs. A review the reviewer asks for that no suggestion proposed is sized the same way.
 
-**The size.** Count a first review of a plan over the brief, the notes and a priced plan's steps, of steps over the steps, of a PR over its diff, and of the final review over the diffs it reads, summed. Count a later review over the lines changed since the last one (for a PR, the last that covered both axes; where none has, count it as a first review). A later review of anything counts only the requirements the changed lines touch. A first review counts the brief's for a plan, the stage's for steps or a PR, and the change's for the final review; a PR with no stage counts the change's if it has them, else none. Then:
+**The size.** Count every review over all it reads, a later one as the first: of a plan the brief, the notes and a priced plan's steps, of steps the steps, of a PR its diff, and of the final review the diffs it reads, summed. For requirements, count the brief's for a plan, the stage's for steps or a PR, and the change's for the final review; a PR with no stage counts the change's if it has them, else none. Then:
 
 - *Small*: at most 50 changed lines, at most two requirements, and no choices beyond a rename or a rewording.
 - *Large*: over 300 changed lines, or five or more requirements, or three or more files that change what an agent does (skill files, hooks, and the instruction docs an agent loads: `KIT.md`, `CLAUDE.md` and `conventions/`).
