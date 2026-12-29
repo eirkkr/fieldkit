@@ -10,7 +10,7 @@ A *fresh* agent is a subagent given only what is listed here, nothing from this 
 
 1. Run what the reviewer asked for: the skills they named, or the axes of "Review" they chose. Asked without naming one: what "Review", "Which skills" picks. Whatever runs (an axis, a named skill, the one "Which skills" picks) rates each finding `BLOCKING` or `MINOR`, its request passing the definition's words ("Review", "Rating"). Each axis below is a fresh agent, run in parallel, at the agent and effort proposed or the reviewer's change ("Sizing a suggestion").
 
-   A review reads `git diff <start>...HEAD`, `<start>` being `origin/<default>`. Only a review of a fix starts later, at the head read by the last review that covered both axes, where one has: say the work before it was reviewed already, so nothing outside the diff counts as missing. A review of the whole is told nothing of earlier rounds. Asked without saying which, once a review has read the whole: the fixes not yet reviewed, else the whole ("Review", "The whole").
+   A review reads `git diff <start>...HEAD`, `<start>` being `origin/<default>`. Only a review of a fix starts later, at the head read by the last review that covered both axes, where one has: say the work before it was reviewed already, so nothing outside the diff counts as missing. What a bare `review` reads, and what a review of the whole is told: "Review", "The whole".
 
    - **Conventions.** Give it that diff and the repo's convention docs. It reports each place the diff breaks one, and each thing a person will read that is not in plain words.
    - **Requirements.** Give it the same diff, the stage's steps, the brief's requirements and the PR body's **Changed from the plan**, saying the unrelated fixes named there are expected. It reports each requirement the stage claims and misses, each with no test behind it, and each thing built that none asked for.
@@ -49,7 +49,7 @@ Done when the finding is off the list, and its round's comment gives what became
 
 ## A review ended
 
-The reviewer declines the suggested reviews, or says no more is needed ("Review"). One of two suggested turned down, or the review of the whole turned down, is no ending ("Review", "The reviewer ends it"), so nothing below applies to it. With another ask in the same message, do steps 1 and 2, then that other outcome, and skip step 3: nothing is suggested, and a review the reviewer asked for still runs, as "A review asked for".
+The reviewer declines the suggested reviews, or says no more is needed ("Review"). Not every no is an ending ("Review", "The reviewer ends it"): nothing below applies to one that is not. With another ask in the same message, do steps 1 and 2, then that other outcome, and skip step 3: nothing is suggested, and a review the reviewer asked for still runs, as "A review asked for".
 
 1. Comment the ending on the PR, in the form and with the choice of text "What is said at a gate" gives.
 2. Rewrite the PR body's Review line from the comments ("The PR body").

@@ -43,3 +43,5 @@ Why the choices above:
 > Amended by [084](084-a-review-is-suggested-after-every-fix.md): after a fix the agent no longer judges whether a review is worth running. It suggests one unless the reviewer has ended the reviews or 084 names an exception.
 >
 > Amended by [086](086-drop-the-stage-record.md): there is no record, so nothing keeps each suggested review's answer. The two ending texts stand, carrying what the reviewer said.
+>
+> Amended by [087](087-a-review-of-the-whole-is-offered-too.md): turning down only some of the suggested reviews, or the review of the whole that 087 adds, is not a decline that ends them.
