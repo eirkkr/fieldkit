@@ -2,15 +2,17 @@
 
 ## Decision
 
-On a change's plan and on a stage's pull request, once a review has read all of it and it has changed since, a review of the whole is suggested: beside the review of a fix, and after a review of a fix that leads to no further one. Each suggestion is sized on its own. A review asked for without saying which reads the fixes not yet reviewed, or the whole where there are none.
+On a change's plan and on a stage's pull request, once a review has read all of it, every stop where it has changed since also suggests a review of the whole, beside the review of a fix or alone where no fix is left to review. On a pull request, only a review that covered both axes counts as having read all of it. Each suggestion is sized on its own. From then on, where the reviewer asks for a review without saying which, it reads the fixes not yet reviewed, or the whole where there are none.
 
-Each `## Review findings` comment says whether it read the whole or only the fixes, so a later session can tell when the whole was last read. The review of the whole is told nothing about earlier rounds.
+Each `## Review findings` comment says whether the round read the whole or only the fixes, and on a pull request which axes it covered, so a later session can tell when the whole was last read. The review of the whole is told nothing about earlier rounds.
 
 A stage's steps are unchanged, since every review of them reads them all. A pull request that is not part of a change is left to [a later design](https://github.com/eirkkr/fieldkit/issues/296). This amends [ADR 084](084-a-review-is-suggested-after-every-fix.md).
 
 ## Reason
 
 A review of a fix reads only what changed, so fixes from different rounds can clash and the whole can drift from its goal with every edit looking right. In [one pull request](https://github.com/eirkkr/fieldkit/pull/294) the first round read the whole branch and each later round only the new commits, so behaviour added after the first round was only ever reviewed in pieces.
+
+A review of a fix still starts at the last review that covered both axes. What came before has been read on both, and reading it again at every fix costs as much as the whole and brings back points already rejected.
 
 Rejected:
 
