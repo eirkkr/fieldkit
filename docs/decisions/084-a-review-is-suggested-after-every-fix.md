@@ -2,7 +2,7 @@
 
 ## Decision
 
-After a fix, whether a review found it or the reviewer's answer led to it, a review of the fix is suggested, whatever its size or kind, and the agent does not advise against running it. There is no suggestion where nothing was fixed or changed, or where a word to build that came with the changes sends the run straight on to build.
+After a fix, whether a review found it or the reviewer's answer led to it, a review of the fix is suggested, whatever its size or kind, and the agent does not advise against running it. There is no suggestion where nothing was fixed or changed, or where the run moves straight on: a word to build that came with the changes, or edits that come with an approval.
 
 It holds at a change's stops: its plan, a stage's steps and a stage's pull request. A pull request that is not part of a change is left to [a later design](https://github.com/eirkkr/fieldkit/issues/296).
 
