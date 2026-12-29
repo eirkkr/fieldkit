@@ -456,7 +456,7 @@ class SecondReviewTest(CitationCase):
         self.assert_passes({"KIT.md": '## Own\n\nSee ["Own"](#own).\n'})
 
     def test_a_link_whose_text_holds_brackets_is_checked(self) -> None:
-        for form in ("[![i](base.md)](scripts/gone.sh)", "[see [1]](scripts/gone.sh)"):
+        for form in ("[![i](conventions/base.md)](scripts/gone.sh)", "[see [1]](scripts/gone.sh)"):
             with self.subTest(form):
                 self.assert_fails({"KIT.md": f"{form}\n", "conventions/base.md": ""}, "scripts/gone.sh")
 
@@ -529,6 +529,57 @@ class SecondReviewTest(CitationCase):
 
     def test_a_lowercase_quote_in_a_links_text_is_no_citation(self) -> None:
         self.assert_passes({"KIT.md": '[the "gone" one](conventions/base.md)\n', "conventions/base.md": ""})
+
+
+class ThirdReviewTest(CitationCase):
+    """Cases from the third review of the pull request."""
+
+    def test_a_backtick_written_as_code_hides_nothing_after_it(self) -> None:
+        self.assert_fails(
+            {"KIT.md": 'Escape `` ` `` as "Gone" in `conventions/base.md` says.\n'},
+            '"Gone", which conventions/base.md does not hold',
+        )
+        self.assert_fails({"KIT.md": "Escape `` ` `` as in `scripts/gone.sh` here.\n"}, "scripts/gone.sh")
+        self.assert_passes({"KIT.md": 'Type `` ` `` then `git commit -m "Fix it"`.\n'})
+
+    def test_a_quoted_name_in_a_links_text_keeps_the_code_in_it(self) -> None:
+        self.assert_passes(
+            {"KIT.md": '["Read `gh` output"](conventions/base.md)\n', "conventions/base.md": "**Read `gh` output.**\n"}
+        )
+
+    def test_frontmatter_other_than_the_description_is_not_read_for_citations(self) -> None:
+        self.assert_passes(
+            {
+                "skills/base/SKILL.md": (
+                    '---\nname: "Base" # a comment\nallowed-tools: ["Bash", "Read"]\n'
+                    'metadata:\n  author: "Someone"\n---\n'
+                )
+            }
+        )
+
+    def test_a_quoted_description_is_read_as_yaml_reads_it(self) -> None:
+        for description in ('"As \\"Own\\" says"', '"Draft it,\n  then open it"'):
+            with self.subTest(description):
+                self.assert_passes({"skills/base/SKILL.md": f"---\ndescription: {description}\n---\n\n## Own\n"})
+
+    def test_a_quoted_fence_inside_a_fenced_example_does_not_close_it(self) -> None:
+        self.assert_fails(
+            {"KIT.md": "```markdown\n> ```bash\n> x\n> ```\n```\n\nSee `scripts/gone.sh`.\n\n```bash\nx\n```\n"},
+            "scripts/gone.sh",
+        )
+        self.assert_passes({"KIT.md": '```markdown\n> ```\n> echo "Hi"\n> ```\n```\n'})
+
+    def test_the_image_in_a_badge_is_checked(self) -> None:
+        self.assert_fails({"KIT.md": "[![CI](img/gone.png)](https://example.com)\n"}, "img/gone.png")
+
+    def test_a_list_item_that_opens_with_a_fence_ends_the_opening(self) -> None:
+        self.assert_fails(
+            {
+                "KIT.md": '- ```bash\n  x\n  ```\n\nSee `a.md`.\n\n## Do\n\nAs "Rules" says.\n',
+                "conventions/a.md": "## Rules\n",
+            },
+            '"Rules"',
+        )
 
 
 if __name__ == "__main__":
