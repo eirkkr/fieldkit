@@ -87,7 +87,7 @@ Lightweight architecture decision records (ADRs) for non-obvious design choices.
 | 081 | [Check a plan against code and data before approval](081-check-a-plan-before-approval.md) | Accepted |
 | 082 | [Build notes follow every merge, and a changed stage stops the run](082-notes-follow-every-merge.md) | Accepted |
 | 083 | [A stage's PR body says how hard the merge is to undo](083-a-stage-pr-says-how-hard-it-is-to-undo.md) | Accepted |
-| 084 | [A review is suggested after every fix](084-a-review-is-suggested-after-every-fix.md) | Accepted |
+| 084 | [A review is suggested after every fix](084-a-review-is-suggested-after-every-fix.md) | Superseded |
 | 085 | [Lint checks what instructions cite, not their size](085-lint-checks-citations-not-size.md) | Accepted |
 | 086 | [The per-stage record is dropped](086-drop-the-stage-record.md) | Accepted |
-| 087 | [A review of the whole is offered beside a review of the fixes](087-a-review-of-the-whole-is-offered-too.md) | Accepted |
+| 087 | [Reviews end at the first round with nothing blocking](087-reviews-end-at-a-round-with-nothing-blocking.md) | Accepted |

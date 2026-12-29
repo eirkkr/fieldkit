@@ -25,4 +25,4 @@ Rejected:
 - The reviewer still ends the loop by declining or saying no more is needed. A decline ends suggestions for the whole gate, so turning down the review of a typo also silences a later, larger fix. Leaving the suggestion unanswered does not.
 - No step brings the rule to the fixes on an ordinary pull request, though the reason for it holds there too.
 
-> Amended by [087](087-a-review-of-the-whole-is-offered-too.md): a review of the whole plan or pull request is now suggested too where it has changed since one last read all of it, even after a review of a fix that leaves nothing more to fix. Turning down only some of the suggested reviews, or that review of the whole, does not end the suggestions.
+> Superseded by [087](087-reviews-end-at-a-round-with-nothing-blocking.md): a review is no longer suggested after every fix. It is suggested after the fixes for a round with a blocking finding, and after a change the reviewer asks for.

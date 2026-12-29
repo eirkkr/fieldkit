@@ -44,4 +44,4 @@ Why the choices above:
 >
 > Amended by [086](086-drop-the-stage-record.md): there is no record, so nothing keeps each suggested review's answer. The two ending texts stand, carrying what the reviewer said.
 >
-> Amended by [087](087-a-review-of-the-whole-is-offered-too.md): turning down only some of the suggested reviews, or the review of the whole that 087 adds, is not a decline that ends them.
+> Amended by [087](087-reviews-end-at-a-round-with-nothing-blocking.md): the reviews also end on their own, at the first round with nothing blocking.
