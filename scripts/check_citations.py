@@ -427,7 +427,8 @@ def _lines(text: str) -> Iterator[tuple[int, str, bool, bool]]:
                 bool(opened)
                 and opens
                 and marks.startswith(opened)
-                and bool(rest.strip())
+                # On a list item's line even a bare fence can only open one.
+                and bool(rest.strip() or fence["bullet"])
                 and (in_quote or not fence["quoted"])
             )
             yield number, line, bool(opened), reopens

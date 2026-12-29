@@ -600,6 +600,12 @@ class FourthReviewTest(CitationCase):
                     f"KIT.md:{line} opens a fenced block inside one still open",
                 )
 
+    def test_a_bare_fence_on_a_list_line_in_an_open_block_is_reported(self) -> None:
+        self.assert_fails(
+            {"KIT.md": "- ```bash\n  x\n- See `scripts/gone.sh`.\n- ```\n  y\n  ```\n"},
+            "KIT.md:4 opens a fenced block inside one still open",
+        )
+
     def test_a_forgotten_close_in_a_quote_block_is_reported(self) -> None:
         self.assert_fails(
             {"KIT.md": "> ```bash\n> x\n\nSee `scripts/gone.sh`.\n\n```bash\nz\n```\n"},
