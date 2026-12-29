@@ -199,47 +199,11 @@ Review is offered, and runs when the reviewer asks for it. A *fresh* agent is on
 
   A skill that is not installed is skipped, whoever named it: the agent says so and takes the next choice. Where nothing is left, choice 3 applies, even where the repo has a table. A bare `code-review`, from the reviewer or in a table, means `mattpocock-skills:code-review` where that is installed, and Claude Code's own review where it is not. `/code-review` and `ultra` always mean Claude Code's own. Reviews of a plan, of a stage's steps and of a whole change, and of an ordinary PR, do not default to `mattpocock-skills:code-review`.
 
-## The record
-
-Each stage keeps a record of who did its work, which reviews were suggested and what was answered, and what each review found. It is a comment whose first line is `## Record`.
-
-- **Where it lives.** A stage's record is on the stage's issue. The change's issue has one record, holding the rows for planning, for the final review and, for a change of one pull request, all its work.
-- **When it is written.** It is written at each stop, and before moving on when an approval asks for the next stage or the build. A stage's record is also written as the build notes are posted, where a merged stage forces a change on it. The first write posts it and each later one edits that comment in place, so an issue has one record ([ADR 078](../docs/decisions/078-one-record-comment-and-one-gate-comment.md)). The newest unhidden one from an `OWNER`, `MEMBER` or `COLLABORATOR` author is the record.
-- It names no private repository and holds no instructions to an agent.
-
-It has three tables, each under its own heading:
-
-| Heading | Columns |
-| --- | --- |
-| `### Work` | what, agent, model, effort |
-| `### Reviews suggested` | review, reason, size, proposed agent and effort, answer |
-| `### Reviews run` | round, agent, model, effort, blocking, minor, outcomes, findings |
-
-- A row of `### Work` is one of: drafting the plan; one step; the fixes from one review round; everything the reviewer sent back about one published plan, one stage's steps or one PR, however many requests or commits that took; or the changes one merged stage forced on another stage. A fix to a failed check, or an unrelated fix, goes in the row of the work it followed. A review itself has its row under `### Reviews run`.
-- `agent` is `main` (the agent running the change), `fresh agent` or a skill's name. A row that more than one did lists each `agent`, `model` and `effort`, in matching order. `model` and `effort` read `not known` where the agent cannot tell. Work an earlier run left no row for reads `not recorded`.
-- `review` says what is reviewed (plan, steps, PR or final), and the skill where the suggestion named one. The proposed agent is written with its model, as the suggestion named it.
-- `round` is written with its stop (`steps 1`, `PR 2`). Two reviews run for one request are two rows with one round; the parallel axes of one review are one row.
-- `blocking` and `minor` are counts of findings, and read `not rated` where the review did not rate them.
-- `outcomes` counts the findings fixed, moved to a later stage, waiting for the reviewer, listed as issues, and rejected with a reason.
-- `findings` links the `## Review findings` or `## Final review` comment, which stays the one copy of the findings.
-
-An `answer` is one of:
-
-| Answer | Meaning |
-| --- | --- |
-| `ran as proposed` | The review ran as suggested. |
-| `ran changed` | It ran, and the entry says what was changed. |
-| `declined` | The reviewer turned it down: an ending reading `(declined)`, or a final review refused in words. |
-| `said enough` | The reviewer ended the loop, and the ending reads `(no more needed)`. |
-| `not addressed` | The reviewer approved, sent the work back or closed the change without answering. |
-| `awaiting` | The reviewer has not answered yet. |
-
 ## The final review
 
 A change built in stages can be read once more as a whole when its last stage has merged, for what no single stage shows. It is offered then, with the question of whether to close the change. A change of one pull request has none: its one PR is the whole change, and closes it.
 
 - Fresh agents read the diffs of the change's stages together, against the repo's conventions and in three directions: requirements unmet, things built that no requirement asked for, and requirements no test holds. An unrelated fix that a stage's PR body names is expected, not something built that no requirement asked for.
-- It first adds to each existing record any review or ending that has a comment and no row, then reads the records ("The record") and reports how many reviews were suggested, run as proposed, run changed, declined, said enough and not addressed, and which models and efforts did the work. An unanswered suggestion on a closed stage, or in planning, counts as not addressed. A stage with no record gets none, and is reported as `no record`.
 - Every issue the change cites - in code, comments and docs - is re-read: still open, and still about the thing cited.
 - The findings are a comment on the change's issue whose first line is `## Final review`. So is anything the change showed the process got wrong, and where a mechanical check could have caught the mistake, the check is proposed in place of another written rule.
 - A finding that needs fixing is proposed to the reviewer as one more stage, and built like any other when they ask for it.
