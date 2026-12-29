@@ -45,7 +45,7 @@ Worked when: the token is listed on the bot's token page.
 
 ### 4. Protect the default branch
 
-A private repo on a free plan most likely cannot have this: see "Plan limits" in the reference. If so, skip the step and know that the bot can push, force-push and delete on the default branch.
+A private repo on a free plan most likely cannot have this: see "Plan limits" in [the reference](bot-account-reference.md). If so, skip the step and know that the bot can push, force-push and delete on the default branch.
 
 Before the ruleset, add a `CODEOWNERS` file naming who may approve pull requests. Add `.github/CODEOWNERS` containing your username (more usernames, separated by spaces, to allow more people; each needs write access to the repo, and on a personal repo there are no teams) ([about code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners)):
 
@@ -167,14 +167,14 @@ alias kit-claude=~/src/fieldkit/scripts/kit-claude.sh
 
 `kit-claude` starts a session that acts as the bot. It refuses to start when the token is missing, as `as-bot.sh` does, and does not fall back to your login. `kit-claude --self` starts it as you instead of the bot, and every other argument goes to `claude` unchanged (`kit-claude --resume`, `kit-claude mcp list`). Plain `claude` still uses your own login.
 
-Worked when, in a `kit-claude` session: asked to run `gh api user -q .login`, the session prints the bot's login, not yours; and `git config --get credential.https://github.com.helper` prints `!gh auth git-credential`. Commits still carry your name and email unless you also set `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL` and the `GIT_COMMITTER_` pair; "Who gets credit" in the reference says what that does to your profile.
+Worked when, in a `kit-claude` session: asked to run `gh api user -q .login`, the session prints the bot's login, not yours; and `git config --get credential.https://github.com.helper` prints `!gh auth git-credential`. Commits still carry your name and email unless you also set `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL` and the `GIT_COMMITTER_` pair; "Who gets credit" in [the reference](bot-account-reference.md) says what that does to your profile.
 
 Three more things:
 
 - A token expires; when it does, make a new one and run the save-the-token commands above again.
 - Do not put the token in a Claude `settings.json` `env` block, where it sits in plain text in a file that may be shared.
-- This makes the bot the credential Claude uses by default; it is not a wall. Your own token is still stored on the same machine, and a session that wanted it could read the file, use your SSH agent or keys with `ssh` directly, point `GH_CONFIG_DIR` at your own `gh` settings, or let git fall back to a login in `~/.netrc` (see "Not covered here" in the reference).
+- This makes the bot the credential Claude uses by default; it is not a wall. Your own token is still stored on the same machine, and a session that wanted it could read the file, use your SSH agent or keys with `ssh` directly, point `GH_CONFIG_DIR` at your own `gh` settings, or let git fall back to a login in `~/.netrc` (see "Not covered here" in [the reference](bot-account-reference.md)).
 
 ## Reference
 
-[bot-account-reference.md](bot-account-reference.md) holds what the roles and token allow, "Plan limits", "Who gets credit", "Terms" and "Not covered here". Read the section a step names; the steps above stand alone.
+What the roles and token allow, and the sections "Plan limits", "Who gets credit", "Terms" and "Not covered here" in [bot-account-reference.md](bot-account-reference.md), are kept apart from the steps. Read the section a step names; the steps above stand alone.

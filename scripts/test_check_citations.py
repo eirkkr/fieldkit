@@ -252,5 +252,53 @@ class CitedBesideTest(CitationCase):
         )
 
 
+class CitedAloneTest(CitationCase):
+    """A quoted name with no file beside it."""
+
+    def test_a_heading_renamed_everywhere_fails_alone_and_in_running_text(self) -> None:
+        for form in ('Stop ("Rules").', 'Stop, as "Rules" says.', 'Do what "Rules" gives.', 'Do "Rules" step 2.'):
+            with self.subTest(form):
+                self.assert_fails(
+                    {"KIT.md": f"# Kit\n\nSee `a.md`.\n\n## Do\n\n{form}\n", "conventions/a.md": "## Ruling\n"},
+                    'KIT.md:7 cites "Rules", which neither it nor a file its opening names holds',
+                )
+
+    def test_a_heading_in_the_citing_file_or_one_its_opening_names_passes(self) -> None:
+        self.assert_passes(
+            {
+                "skills/a/SKILL.md": (
+                    "---\nname: a\n---\n\n# A\n\nForms are in `conventions/specs.md`.\n\n"
+                    '## Own\n\nAs "Own" and "Theirs" say.\n'
+                ),
+                "conventions/specs.md": "## Theirs\n",
+            }
+        )
+
+    def test_a_heading_moved_out_of_a_file_the_opening_names_fails(self) -> None:
+        self.assert_fails(
+            {
+                "KIT.md": '# Kit\n\nSee `a.md`.\n\n## Do\n\nAs "Rules" says.\n',
+                "conventions/a.md": "# A\n",
+                "conventions/b.md": "## Rules\n",
+            },
+            '"Rules"',
+        )
+
+    def test_a_name_held_by_two_of_those_files_fails(self) -> None:
+        self.assert_fails(
+            {
+                "KIT.md": '# Kit\n\nSee `a.md`.\n\n## Rules\n\nAs "Rules" says.\n',
+                "conventions/a.md": "## Rules\n",
+            },
+            'KIT.md:7 cites "Rules", which KIT.md and conventions/a.md both hold: name the file beside it',
+        )
+
+    def test_a_file_named_after_the_first_list_item_is_not_in_the_opening(self) -> None:
+        self.assert_fails(
+            {"KIT.md": '# Kit\n\n- Read `a.md`.\n- As "Rules" says.\n', "conventions/a.md": "## Rules\n"},
+            '"Rules"',
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -6,8 +6,10 @@ It reads the instruction files (INSTRUCTIONS), outside fenced code blocks.
 - A file named by a local link, a bare `*.md` name or a backticked path ending
   in one of EXTENSIONS must exist, as must a path into the kit, fenced or not.
   Link anchors are rumdl's to check.
-- A quoted name that starts with a capital, with a file beside it, must be a
-  heading or bold lead-in of that file.
+- A quoted name that starts with a capital cites a heading or bold lead-in: of
+  the file beside it or, with none, of exactly one of the citing file and the
+  files its opening names. The opening is what precedes the first `##` heading
+  or list item.
 """
 
 import fnmatch
@@ -46,6 +48,22 @@ ALLOWED_FILES: dict[tuple[str, str], str] = {
 # Quotes that no heading or lead-in should answer to, as (citing file, name):
 # why the quote is not a citation.
 ALLOWED_NAMES: dict[tuple[str, str], str] = {
+    ("KIT.md", "X is more correct; switching costs Y"): "wording to use",
+    ("conventions/bot-account-reference.md", "Advanced tools and insights in private repositories"): (
+        "a heading on GitHub's plans page"
+    ),
+    (
+        "conventions/bot-account-reference.md",
+        "You may maintain no more than one free machine account in addition to your free Personal Account",
+    ): "a sentence of GitHub's terms",
+    ("conventions/bot-account.md", "Allow GitHub Actions to create and approve pull requests"): "a GitHub setting",
+    ("conventions/ci.md", "CI has not run"): "what the merge skill concludes",
+    ("conventions/records.md", "Done when"): "the words that open a step's check",
+    ("conventions/specs.md", "No more reviews"): "the reviewer's words",
+    ("conventions/specs.md", "None - a fresh agent"): "a cell of a repo's review table",
+    ("conventions/specs.md", "When to offer"): "a column of a repo's review table",
+    ("python-skills/update-deps/SKILL.md", "All checks passed"): "a tool's output",
+    ("python-skills/update-deps/SKILL.md", "ParamType is now generic"): "an example line of a changelog",
     ("skills/change-stage/GATE.md", "On yes"): "quotes a sentence of SKILL.md step 2",
     ("skills/change-stage/SKILL.md", "On yes"): "quotes a sentence of its own step 2",
 }
@@ -76,6 +94,8 @@ _AFTER_NAME = re.compile(r"\s+(?:in|of)\s+|\s*\(|\s+step\s+[\d.]+\s+in\s+")
 _BEFORE_NAME = re.compile(r",?\s+|'s\s+")
 _HEADING = re.compile(r"#{1,6}\s+(?:\d+\.\s+)?(.*)")
 _LEAD_IN = re.compile(r"\s*(?:(?:[-*+]|\d+\.)\s+)?\*\*(.+?)\*\*")
+_FRONTMATTER = re.compile(r"\A---\n.*?\n---\n", re.DOTALL)
+_OPENING_END = re.compile(r"#{2,}\s|\s*(?:[-*+]|\d+\.)\s")
 
 
 class _File(NamedTuple):
@@ -158,29 +178,54 @@ def _names(line: str, *, fenced: bool) -> Iterator[tuple[str, bool]]:
 
 
 def _unheld_names(citing: str, text: str, files: frozenset[str], held: dict[str, _Held]) -> Iterator[str]:
-    """Yield a message for each name cited in `citing` that the file beside it lacks."""
+    """Yield a message for each name cited in `citing` that the file it means lacks."""
+    opening = _citing_and_opened(citing, text, files)
     for number, line, fenced in _lines(text):
         if fenced:
             continue
         for quote, beside in dict.fromkeys(_citations(line)):
             name = _cited(quote)
-            if beside is None or (citing, name) in ALLOWED_NAMES:
-                continue
-            found = _resolve(beside.path, citing, files, is_link=beside.is_link)
-            # No file: reported as a missing one, or not the kit's to hold.
-            if not found:
+            if (citing, name) in ALLOWED_NAMES:
                 continue
             at = f'{citing}:{number} cites "{name}"'
-            if len(found) > 1:
-                yield f"{at} in {beside.path}, a name several files answer to"
-                continue
-            target = found[0]
-            headings, lead_ins = held[target]
-            lead_ins -= {other for file, other in NOT_CITABLE if file == target}
-            if name in headings & lead_ins:
-                yield f"{at}, which {target} holds as both a heading and a lead-in"
-            elif name not in headings | lead_ins:
-                yield f"{at}, which {target} does not hold"
+            meant = opening
+            if beside:
+                meant = _resolve(beside.path, citing, files, is_link=beside.is_link)
+                # No file: reported as a missing one, or not the kit's to hold.
+                if not meant:
+                    continue
+                if len(meant) > 1:
+                    yield f"{at} in {beside.path}, a name several files answer to"
+                    continue
+            holding = []
+            for file in meant:
+                headings, lead_ins = held[file]
+                lead_ins -= {other for where, other in NOT_CITABLE if where == file}
+                if name in headings & lead_ins:
+                    yield f"{at}, which {file} holds as both a heading and a lead-in"
+                if name in headings | lead_ins:
+                    holding.append(file)
+            if not holding:
+                lacking = f"{meant[0]} does not hold" if beside else "neither it nor a file its opening names holds"
+                yield f"{at}, which {lacking}"
+            elif len(holding) > 1:
+                yield f"{at}, which {' and '.join(holding)} both hold: name the file beside it"
+
+
+def _citing_and_opened(citing: str, text: str, files: frozenset[str]) -> list[str]:
+    """Return the citing file, then each file its opening names."""
+    found = [citing]
+    for _, line, fenced in _lines(_FRONTMATTER.sub("", text)):
+        if fenced:
+            continue
+        if _OPENING_END.match(line):
+            break
+        for token in _tokens(line):
+            if token.file:
+                meant = _resolve(token.file.path, citing, files, is_link=token.file.is_link)
+                if len(meant) == 1 and meant[0] not in found:
+                    found.append(meant[0])
+    return found
 
 
 def _citations(line: str) -> Iterator[tuple[str, _File | None]]:
