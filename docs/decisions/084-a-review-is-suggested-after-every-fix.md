@@ -25,4 +25,4 @@ Rejected:
 - The reviewer still ends the loop by declining or saying no more is needed. A decline ends suggestions for the whole gate, so turning down the review of a typo also silences a later, larger fix. Leaving the suggestion unanswered does not.
 - No step brings the rule to the fixes on an ordinary pull request, though the reason for it holds there too.
 
-> Amended by [087](087-a-review-of-the-whole-is-offered-too.md): a review of the whole is now suggested too where it has changed since it was last read, even after a review of a fix that leaves nothing more to fix.
+> Amended by [087](087-a-review-of-the-whole-is-offered-too.md): a review of the whole is now suggested too where it has changed since it was last read, even after a review of a fix that leaves nothing more to fix. Where two reviews are suggested, turning down one no longer ends the suggestions.

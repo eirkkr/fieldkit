@@ -22,7 +22,7 @@ A *fresh* agent is a subagent given only what is listed here, nothing from this 
    - Standards axis also reports each thing a person will read that is not in plain words; Spec axis, each requirement the stage claims with no test behind it.
    - Each axis agent reviews directly and starts no agents.
 2. Reproduce each finding, then triage as "Review", "Findings" says: fix it here as a commit; edit it into the later stage that will handle it, with a comment there saying so; leave it waiting, listed under **Waiting on you** in the PR body; list it as an issue to file, under **Waiting on you** too until answered; or reject it with the reason. On a PR approved on GitHub, no fix is pushed without the reviewer's yes, so each one waits.
-3. Comment the findings, ratings and outcomes on the PR as `## Review findings` ("Review"), naming the head read, the axes covered and whether the round read the whole or only the fixes, `No findings.` when there are none, so every round leaves its comment; rewrite the Review line from the comments ("The PR body").
+3. Comment the findings, ratings and outcomes on the PR as `## Review findings` ("Review"), naming the head read and, for each review run, its axes and whether it read the whole or only the fixes, `No findings.` when there are none, so every round leaves its comment; rewrite the Review line from the comments ("The PR body").
 4. `gh pr checks --watch`. Show the reviewer, in one message, the findings and outcomes, the counts of every round on this PR ("Review", "Counts") and what waits for them with what you propose and why, then close the stop as "Review", "When it is offered" says, looking for the newest ending comment on the PR ("What is said at a gate"): where one governs, suggest nothing. Else suggest a review of any fix made here ("After a fix") and one of the whole where "The whole" gives it, each named with its size, reason, agent and effort ("Sizing a suggestion"). Stop.
 
 Done when every finding has one of those outcomes, each waiting one is in the PR body, the round has its comment, the reviewer has the counts and the full check passes.
@@ -49,7 +49,7 @@ Done when the finding is off the list, and its round's comment gives what became
 
 ## A review ended
 
-The reviewer declines the suggested reviews, or says no more is needed ("Review"). Taking or turning down only one of two is neither. With another ask in the same message, do steps 1 and 2, then that other outcome, and skip step 3: nothing is suggested, and a review the reviewer asked for still runs, as "A review asked for".
+The reviewer declines the suggested reviews, or says no more is needed ("Review"). One of two suggested turned down is no ending ("Review", "The reviewer ends it"), so nothing below applies to it. With another ask in the same message, do steps 1 and 2, then that other outcome, and skip step 3: nothing is suggested, and a review the reviewer asked for still runs, as "A review asked for".
 
 1. Comment the ending on the PR, in the form and with the choice of text "What is said at a gate" gives.
 2. Rewrite the PR body's Review line from the comments ("The PR body").
