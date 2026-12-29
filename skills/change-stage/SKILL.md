@@ -33,7 +33,7 @@ Before the last check ends the run: where every other check holds, and either th
 
 A stage is *at its gate* when open, assigned, and its branch has an open PR.
 
-A stop below that asks or waits writes the record first ("Writing the record" in `skills/change-stage/GATE.md`). One that reports a stage waiting also says what has not been reviewed and names the reviews "Review" has it suggest, none where an ending governs ("What is said at a gate").
+A stop below that asks or waits writes the record first ("Writing the record" in `skills/change-stage/GATE.md`). One that reports a stage waiting also closes as "Review", "When it is offered" says, suggesting nothing where an ending governs ("What is said at a gate").
 
 - Run on a change, not a stage; one stage at its gate and another waiting for the word to build (state 3 below); and a message that is a bare yes (`yes`, `ok`, `go ahead`, `carry on`), saying neither to merge nor to build, or an ending of the reviews (`no more reviews`) or a `review` naming neither: it could be meant for either. Ask which and act on neither. Checked first. A message that says to merge goes to the stage at its gate, one that says to build to the stage waiting, and one that names a stage to that stage.
 - Stage at its gate with a finding waiting (under **Waiting on you** in its PR body), and a bare yes as above that answers no question naming one action: it is not approval. Ask what it means, naming the findings, and stop.

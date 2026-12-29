@@ -49,4 +49,4 @@ Suggest no review. A decline, if the same message made one, was posted first.
    - Changes the reviewer asked for: suggest a review of the steps ("Review", "After a fix").
    - Steps written or corrected otherwise (`SKILL.md` step 4, "Posting the build notes" in `GATE.md`): name each review worth running, or say none is.
 
-   Size any named ("Sizing a suggestion" in `GATE.md`). Message asked for a step review: post no word to build, and run it ("A step review"). Else it gave the word to build: post it and build (the opening paragraph), the record written by "The word to build" step 2. Else write the record ("Writing the record" in `GATE.md`), stop.
+   Size any named ("Sizing a suggestion" in `GATE.md`). Message asked for a step review: post no word to build, and run it ("A step review"). Else this run posts a word to build: post it and build (the opening paragraph), the record written by "The word to build" step 2. Else write the record ("Writing the record" in `GATE.md`), stop.
