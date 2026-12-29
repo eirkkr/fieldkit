@@ -31,5 +31,5 @@ Reaching this skill means opening the PR is approved (user typed `/pr`, caller a
 7. **Read the body back** (`gh pr view --json body`) as that reader. Catches lines that only answer your own reasoning; fix with `gh pr edit`.
 8. **Report** PR number and URL, and the title and body as opened. Then the reviews:
    - An ordinary pull request: where the repo's `CLAUDE.md` names reviews under `## Reviews` (or in the doc that heading points to), name those the diff matches, each with its size, its reason, and the agent and effort proposed ("Sizing a suggestion" in `skills/change-stage/GATE.md`), or say in one line that none is worth running.
-   - A change's pull request (step 5) that `change-stage` did not call this skill to open: name, in the same form, those `conventions/specs.md`, "Review", "Which skills" picks, including its default when the repo has no table. Say the pull request has not been reviewed, then write the record ("Writing the record" in `skills/change-stage/GATE.md`).
-   - A change's pull request `change-stage` called this skill to open: leave the reviews and the record to it.
+   - A change's pull request (step 5) that `change-stage` did not call this skill to open: name, in the same form, those `conventions/specs.md`, "Review", "Which skills" picks, including its default when the repo has no table. Say the pull request has not been reviewed.
+   - A change's pull request `change-stage` called this skill to open: leave the reviews to it.

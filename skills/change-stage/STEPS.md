@@ -18,7 +18,7 @@ A *fresh* agent is a subagent given only what is listed here, nothing from this 
    Ask it to rate each finding `BLOCKING` or `MINOR`, passing the definition's words ("Review", "Rating").
 2. Reproduce each finding, then triage it: fix it by editing `## Steps`; edit it into the later stage that will handle it, with a comment there saying so; list it as an issue to file; or reject it with the reason.
 3. Comment the findings, ratings and outcomes on the stage's issue as `## Review findings` ("Review"), `No findings.` when there are none. A round that fixed anything then comments what changed and posts `Steps ready` again, which voids older approvals ("A stage's issue").
-4. Show the reviewer each finding with its outcome, and the counts of every round at this stop ("Review", "Counts"). Remove each `not confirmed` from `## Steps` and name where each step's tests go ("A stage's issue"). Look for an `at steps` ending ("What is said at a gate"): where one governs, suggest nothing. Otherwise close the stop as "Review", "When it is offered" says: suggest a review of any fix ("After a fix"), named with its size, reason, agent and effort ("Sizing a suggestion" in `GATE.md`). Say what has not been reviewed. Write the record ("Writing the record" in `GATE.md`). Stop.
+4. Show the reviewer each finding with its outcome, and the counts of every round at this stop ("Review", "Counts"). Remove each `not confirmed` from `## Steps` and name where each step's tests go ("A stage's issue"). Look for an `at steps` ending ("What is said at a gate"): where one governs, suggest nothing. Otherwise close the stop as "Review", "When it is offered" says: suggest a review of any fix ("After a fix"), named with its size, reason, agent and effort ("Sizing a suggestion" in `GATE.md`). Say what has not been reviewed. Stop.
 
 Done when every finding has one of those outcomes, the round has its comment and the reviewer has the counts.
 
@@ -27,15 +27,14 @@ Done when every finding has one of those outcomes, the round has its comment and
 The reviewer declines the suggested review of the steps, or says no more is needed.
 
 1. Comment on the stage's issue `Review ended by the reviewer at steps (declined).` or `Review ended by the reviewer at steps (no more needed).`, with the choice of text "What is said at a gate" gives.
-2. Suggest no review. Say what has not been reviewed, write the record ("Writing the record" in `GATE.md`), and stop.
+2. Suggest no review. Say what has not been reviewed, and stop.
 
 ## The word to build
 
 Any clear yes to building, as above, save for a stage "The stop" in `GATE.md` holds. First read the stage's comments: a `Changed by` one from an `OWNER`, `MEMBER` or `COLLABORATOR` author, newer than the newest `Steps approved to build` (any, where there is none), that the reviewer has not been told of in this session: name it, ask whether to build the steps as they stand, and post no approval before a yes.
 
 1. Comment on the stage's issue `Steps approved to build by @<login>.`, the login being the author of the change's `Plan approved.` comment.
-2. Write the record ("Writing the record" in `GATE.md`), before building.
-3. Put the session on the stage's branch as `SKILL.md` step 2, state 2 says, then go to step 5, matching the step numbers in `git log` subjects against the steps as state 1 does. Steps renumbered since the commits were made (a commit's step number names a step whose text differs from the commit's subject): write the record ("Writing the record" in `GATE.md`), tell the reviewer, and stop.
+2. Put the session on the stage's branch as `SKILL.md` step 2, state 2 says, then go to step 5, matching the step numbers in `git log` subjects against the steps as state 1 does. Steps renumbered since the commits were made (a commit's step number names a step whose text differs from the commit's subject): tell the reviewer, and stop.
 
 Suggest no review. A decline, if the same message made one, was posted first.
 
@@ -49,4 +48,4 @@ Suggest no review. A decline, if the same message made one, was posted first.
    - Changes the reviewer asked for: suggest a review of the steps ("Review", "After a fix").
    - Steps written or corrected otherwise (`SKILL.md` step 4, "Posting the build notes" in `GATE.md`): name each review worth running, or say none is.
 
-   Size any named ("Sizing a suggestion" in `GATE.md`). Message asked for a step review: post no word to build, and run it ("A step review"). Else this run posts a word to build: post it and build (the opening paragraph), the record written by "The word to build" step 2. Else write the record ("Writing the record" in `GATE.md`), stop.
+   Size any named ("Sizing a suggestion" in `GATE.md`). Message asked for a step review: post no word to build, and run it ("A step review"). Else this run posts a word to build: post it and build (the opening paragraph). Else stop.

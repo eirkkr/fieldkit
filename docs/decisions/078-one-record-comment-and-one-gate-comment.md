@@ -26,3 +26,5 @@ A reviewer who iterates at a gate fills the threads. In one stage in a consumer 
 - Comments already posted stay. The newest unhidden record is the one edited from here on, and the rows it already has are left as they are.
 - A run that dies before writing the record can leave commits that an existing row appears to cover. They are not marked `not recorded`, so the final review can miss a model.
 - An edit that GitHub refuses falls back to a new comment, and the newest governs.
+
+> Amended by [086](086-drop-the-stage-record.md): the record is dropped. Each pull request still has one gate comment, edited in place.

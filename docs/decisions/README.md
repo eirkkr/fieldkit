@@ -80,7 +80,7 @@ Lightweight architecture decision records (ADRs) for non-obvious design choices.
 | 074 | [The merge hook checks the squash credit lines](074-merge-hook-checks-squash-credit.md) | Accepted |
 | 075 | [The reviewer ends the review loop](075-the-reviewer-ends-the-review-loop.md) | Accepted |
 | 076 | [A stage stops after its steps](076-a-stage-stops-after-its-steps.md) | Accepted |
-| 077 | [Each stage keeps a record](077-each-stage-keeps-a-record.md) | Accepted |
+| 077 | [Each stage keeps a record](077-each-stage-keeps-a-record.md) | Superseded |
 | 078 | [One record comment and one gate comment](078-one-record-comment-and-one-gate-comment.md) | Accepted |
 | 079 | [Fix findings on the branch they turn up on](079-fix-findings-on-the-branch.md) | Accepted |
 | 080 | [The mattpocock plugin is optional](080-the-mattpocock-plugin-is-optional.md) | Accepted |
@@ -89,3 +89,4 @@ Lightweight architecture decision records (ADRs) for non-obvious design choices.
 | 083 | [A stage's PR body says how hard the merge is to undo](083-a-stage-pr-says-how-hard-it-is-to-undo.md) | Accepted |
 | 084 | [A review is suggested after every fix](084-a-review-is-suggested-after-every-fix.md) | Accepted |
 | 085 | [Lint checks what instructions cite, not their size](085-lint-checks-citations-not-size.md) | Accepted |
+| 086 | [The per-stage record is dropped](086-drop-the-stage-record.md) | Accepted |

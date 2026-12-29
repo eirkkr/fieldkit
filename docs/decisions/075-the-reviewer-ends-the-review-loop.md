@@ -41,3 +41,5 @@ Why the choices above:
 > Changed after [the change's final review](https://github.com/eirkkr/fieldkit/issues/173): an ending at the steps stop now lasts through a new `Steps ready` (see the foot of [076](076-a-stage-stops-after-its-steps.md)).
 >
 > Amended by [084](084-a-review-is-suggested-after-every-fix.md): after a fix the agent no longer judges whether a review is worth running. It suggests one unless the reviewer has ended the reviews or 084 names an exception.
+>
+> Amended by [086](086-drop-the-stage-record.md): there is no record, so nothing keeps each suggested review's answer. The two ending texts stand, carrying what the reviewer said.
