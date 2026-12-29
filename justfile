@@ -27,10 +27,14 @@ ci:
     @"{{ justfile_directory() }}/scripts/ci.sh"
 
 # Run the tests of the kit's scripts and hooks; the Test workflow runs it when started.
-test: test-new-worktree test-worktree-edit-hook test-merge-message-hook test-install-guard test-register-hooks test-check-pr-title
+test: test-new-worktree test-worktree-edit-hook test-merge-message-hook test-install-guard test-register-hooks test-check-pr-title test-citations
 
-# Lint markdown and shell scripts, and check that every registered PreToolUse hook is named in the docs.
-lint: rumdl check-shell check-hooks-documented
+# Lint markdown and shell scripts, check that every file the instructions name exists, and that every registered PreToolUse hook is named in the docs.
+lint: rumdl check-shell check-citations check-hooks-documented
+
+# Check that every file the instruction text names exists.
+check-citations:
+    @uv run python "{{ justfile_directory() }}/scripts/check_citations.py" "{{ justfile_directory() }}"
 
 # Check that every registered PreToolUse hook is named in the git conventions and the README.
 check-hooks-documented:
@@ -63,6 +67,12 @@ test-register-hooks:
     #!/usr/bin/env bash
     set -euo pipefail
     uv run python "{{ justfile_directory() }}/scripts/test_register_hooks.py" 2>&1 | sed 's/^/test-register-hooks: /'
+
+# Test the citation check against throwaway repos.
+test-citations:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    uv run python "{{ justfile_directory() }}/scripts/test_check_citations.py" 2>&1 | sed 's/^/test-citations: /'
 
 # Lint all markdown.
 rumdl:
