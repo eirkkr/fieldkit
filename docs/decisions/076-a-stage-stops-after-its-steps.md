@@ -33,3 +33,5 @@ Why the choices above:
 - The stop applies to a stage the agent builds from written steps. A change that is one pull request has its steps in a comment on its own issue and stops the same way.
 
 > Changed after [the change's final review](https://github.com/eirkkr/fieldkit/issues/173): a new `Steps ready` still voids older approvals, but no longer voids an ending. A decline of the step review lasts through changed steps, as a decline at a gate lasts through its fixes; asking again after a no was what the change set out to stop.
+>
+> Amended by [082](082-notes-follow-every-merge.md): a word to build for a stage a merge has changed is not taken in the run that finds the change, and a later session that has not told the reviewer of it names it and asks before taking one.
