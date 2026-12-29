@@ -53,4 +53,4 @@ Rejected:
 | README typo seen while an approved merge waits on CI | Merge, then raise it |
 | Approved change found to delete the wrong file | Hold the merge and ask |
 
-> Amended by [087](087-reviews-end-at-a-round-with-nothing-blocking.md): the findings of a review round with nothing blocking are not fixed, unless the reviewer names one.
+> Amended by [087](087-reviews-end-at-a-round-with-nothing-blocking.md): at a change's stops, the findings of a review round with nothing blocking are not fixed, unless the reviewer names one.

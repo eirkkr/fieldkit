@@ -39,7 +39,6 @@ Where these rules conflict with the repo's own docs, flag it briefly before proc
 - *Large* (not a review's size): the reviewer would want its fix as a separate PR. *Related*: the branch's change (on a stage's, the stage's) caused it, or is incomplete or wrong without the fix.
 - Non-default branch, head not approved (on GitHub counts): fix unasked, related or not, a reproduced finding if it isn't large, needs no decision and isn't a later stage's, a stage's untouched files included. Unrelated fix: own commit, named in the PR body.
 - Large or needs a decision: fix on the branch only after a yes. A fix that grows large: back it out, treat as large.
-- Ask every review of a branch to rate each finding `BLOCKING` or `MINOR`, passing the words of `conventions/specs.md`, "Rating". A rated round with no `BLOCKING` finding that reproduces, a change's final review aside: whatever the other bullets here say, fix none of its findings and list none as waiting; report them as left. Fix one the reviewer names.
 - Issue: only when unrelated and large, or a decision is left unsettled; say what it would say, file on a yes.
 - Next stop: one report of fixes, plus each waiting finding (proposed issues too) with your proposal and why. The reviewer may change any outcome, undoing a fix included.
 - List waiting findings in the PR body under **Waiting on you** until answered. While one waits, a bare yes (`yes`, `ok`, `go ahead`, `carry on`) means only the one action your question named; failing that, ask.
