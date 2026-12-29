@@ -34,7 +34,7 @@ Any answer asking for something to change is this one, an answer about a finding
 1. Fix it on the stage's branch, as plain commits.
 2. Write what was asked and what changed into the PR's gate comment ("What is said at a gate"; "One comment, edited in place"); bring the PR body up to date, its Review line rewritten from the comments ("The PR body").
 3. `gh pr checks --watch`.
-4. Show the reviewer what changed, then close the stop as "Review", "When it is offered" says, looking for the newest ending comment on the PR ("What is said at a gate"). Suggest a review of the fix's diff unless the fix only renames or rewords ("After a fix"), named with its size, reason, agent and effort ("Sizing a suggestion"). Write the record ("Writing the record"). Stop.
+4. Show the reviewer what changed, then close the stop as "Review", "When it is offered" says, looking for the newest ending comment on the PR ("What is said at a gate"). Suggest a review of the fix's diff, however small the fix ("After a fix"), named with its size, reason, agent and effort ("Sizing a suggestion"). Write the record ("Writing the record"). Stop.
 
 ## A finding answered
 

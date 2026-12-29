@@ -1,8 +1,8 @@
-# 084 - A fix is suggested for review unless it only renames or rewords
+# 084 - A review is suggested after every fix
 
 ## Decision
 
-After a fix, whether a review found it or the reviewer asked for it, a review of the fix is suggested unless the fix only renames or rewords, and the agent does not advise against running it. A fix that changes what a rule, a requirement or code does is neither, however small.
+After a fix, whether a review found it or the reviewer asked for it, a review of the fix is suggested, whatever its size or kind, and the agent does not advise against running it. Only where nothing was fixed or changed is there nothing to suggest.
 
 This covers only the stop after a fix. At a first stop (a plan published, steps written, a PR opened) the agent still names the reviews worth running or says none is. It amends [ADR 075](075-the-reviewer-ends-the-review-loop.md), which left the judgement to the agent after a fix too.
 
@@ -12,10 +12,12 @@ Over [one stage's PR](https://github.com/eirkkr/fieldkit/pull/283) and [the next
 
 Rejected:
 
-- **A better test for the agent to judge by**, over removing the judgement: the second cause would remain.
+- **Exempting a fix that only renames or rewords**: the agent would still decide whether its own fix is only that, which is the judgement that failed. Two of the fixes it advised against reviewing were described as wording or removed text, and their reviews found faults. The exemption would save little, since a suggestion costs one line to read and a word to decline.
+- **A better test for the agent to judge by**: the second cause would remain.
 - **The same rule at a first stop**: the evidence is all from fixes.
 
 ## Consequences
 
+- A trivial fix, such as a typo, gets a suggestion too. Its size says how little it is worth.
 - More rounds are offered, some finding only small things, and fixing those by adding text grows the instructions an agent loads.
 - The reviewer still ends the loop by declining or saying no more is needed.
