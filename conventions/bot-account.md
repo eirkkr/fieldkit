@@ -177,4 +177,4 @@ Three more things:
 
 ## Reference
 
-What the roles and token allow, and the sections "Plan limits", "Who gets credit", "Terms" and "Not covered here" in [bot-account-reference.md](bot-account-reference.md), are kept apart from the steps. Read the section a step names; the steps above stand alone.
+The sections "Plan limits", "Who gets credit", "Terms" and "Not covered here" in [bot-account-reference.md](bot-account-reference.md) hold the background, along with what the roles and token allow. Read the section a step names; the steps above stand alone.

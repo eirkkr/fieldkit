@@ -3,13 +3,15 @@
 Run via `just check-citations`. Takes the kit directory as its one argument.
 It reads the instruction files (INSTRUCTIONS), outside fenced code blocks.
 
-- A file named by a local link, a bare `*.md` name or a backticked path ending
-  in one of EXTENSIONS must exist, as must a path into the kit, fenced or not.
-  Link anchors are rumdl's to check.
+- A file named by a local link, a bare `*.md` name or the first word of a code
+  span ending in one of EXTENSIONS must exist, as must a path into the kit,
+  fenced or not. Link anchors are rumdl's to check.
 - A quoted name that starts with a capital cites a heading or bold lead-in: of
   the file beside it or, with none, of exactly one of the citing file and the
   files its opening names. The opening is what precedes the first `##` heading
   or list item.
+- What would stop a file being read fails too: an unclosed fence, an unpaired
+  quote or backtick, or text that is not UTF-8.
 """
 
 import fnmatch
@@ -64,8 +66,8 @@ ALLOWED_NAMES: dict[tuple[str, str], str] = {
     ("conventions/specs.md", "When to offer"): "a column of a repo's review table",
     ("python-skills/update-deps/SKILL.md", "All checks passed"): "a tool's output",
     ("python-skills/update-deps/SKILL.md", "ParamType is now generic"): "an example line of a changelog",
-    ("skills/change-stage/GATE.md", "On yes"): "quotes a sentence of SKILL.md step 2",
-    ("skills/change-stage/SKILL.md", "On yes"): "quotes a sentence of its own step 2",
+    ("skills/change-stage/GATE.md", "On yes"): "no heading or lead-in: a sentence inside SKILL.md step 2",
+    ("skills/change-stage/SKILL.md", "On yes"): "no heading or lead-in: a sentence inside its own step 2",
 }
 # Bold lead-ins that share a heading's text and are never what a citation means,
 # as (file, name): what the lead-in is.
@@ -75,25 +77,30 @@ NOT_CITABLE: dict[tuple[str, str], str] = {
 }
 
 _KIT_PATH = re.compile(r"(?:\.fieldkit|~/src/fieldkit)/[^\s`\"'(),;|\]]*")
-_LINK = re.compile(r"\]\(([^)\s]+)\)")
+# A link, with the title or angle brackets Markdown allows around its target.
+_LINK_PATTERN = r"""\[(?P<text>[^\]]*)\]\(\s*<?(?P<link>[^)\s<>]*)>?(?:\s+["'][^)]*)?\)"""
+_LINK = re.compile(_LINK_PATTERN)
+_REFERENCE = re.compile(r"\s*\[(?!\^)[^\]]+\]:\s+<?([^\s<>]+)")
 _CODE = re.compile(r"`([^`]+)`")
 _URL = re.compile(r"[a-z]+://\S+")
+# What follows a path and is no part of it: an anchor or a line number.
+_SUFFIX = re.compile(r"(?:#|:\d).*")
 _BARE_NAME = re.compile(r"(?<![\w./~<>*-])[\w./~<>*-]*\.md(?![\w-])")
+# Bold or italic around a word, whose `*`s would otherwise read as a pattern.
+_EMPHASIS = re.compile(r"(?<![\w*])(\*{1,2})(?=\w)([^*]*?\w)\1(?![\w*])")
 # What can stand beside a citation, leftmost first: a quote holding backticks is
 # one quote, and a quote inside a code span is code.
-_TOKEN = re.compile(
-    r"\[[^\]]*\]\((?P<link>[^)\s#]+\.md)(?:#[^)\s]*)?\)"
-    r"|`(?P<code>[^`]*)`"
-    r'|"(?P<quote>[^"]*)"'
-    rf"|(?P<bare>{_BARE_NAME.pattern})"
-)
+_TOKEN = re.compile(rf"""{_LINK_PATTERN}|`(?P<code>[^`]*)`|"(?P<quote>[^"]*)"|(?P<bare>{_BARE_NAME.pattern})""")
+_QUOTE = re.compile(r'"([^"]*)"')
 # The text between two names in a row, between a name and the file after it, and
 # between a file and the name after it.
 _ROW_GAP = re.compile(r"\s*(?:,\s*and|,|and)\s+")
-_AFTER_NAME = re.compile(r"\s+(?:in|of)\s+|\s*\(|\s+step\s+[\d.]+\s+in\s+")
-_BEFORE_NAME = re.compile(r",?\s+|'s\s+")
+_STEPS = r"steps?\s+[\d.]+(?:(?:\s+and\s+|-|,\s*)[\d.]+)*"
+_AFTER_NAME = re.compile(rf"(?:\s+{_STEPS})?(?:\s+(?:in|of)\s+|\s*\()")
+_BEFORE_NAME = re.compile(r",?\s+|'s\s+|\s*\(")
 _HEADING = re.compile(r"#{1,6}\s+(?:\d+\.\s+)?(.*)")
 _LEAD_IN = re.compile(r"\s*(?:(?:[-*+]|\d+\.)\s+)?\*\*(.+?)\*\*")
+_FENCE = re.compile(r"\s*(`{3,}|~{3,})(.*)")
 _FRONTMATTER = re.compile(r"\A---\n.*?\n---\n", re.DOTALL)
 _OPENING_END = re.compile(r"#{2,}\s|\s*(?:[-*+]|\d+\.)\s")
 
@@ -103,7 +110,7 @@ class _File(NamedTuple):
     is_link: bool
 
 
-class _Held(NamedTuple):
+class _HeadingsAndLeadIns(NamedTuple):
     headings: frozenset[str]
     lead_ins: frozenset[str]
 
@@ -121,17 +128,27 @@ def main() -> int:
     files = _listed_files(kit)
     read = sorted(f for f in files if f.endswith(".md") and f.startswith(INSTRUCTIONS))
 
-    texts = {name: (kit / name).read_text(encoding="utf-8") for name in files if name.endswith(".md")}
-    held = {name: _held(text) for name, text in texts.items()}
+    problems = [
+        f"no instruction file at {entry}" for entry in INSTRUCTIONS if not any(f.startswith(entry) for f in read)
+    ]
+    texts = {}
+    for name in sorted(f for f in files if f.endswith(".md")):
+        try:
+            texts[name] = (kit / name).read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            problems.append(f"{name} is not UTF-8")
+            texts[name] = ""
+    held = {name: _headings_and_lead_ins(text) for name, text in texts.items()}
 
-    problems = [] if read else [f"no instruction files in {kit}"]
     for citing, name in ALLOWED_NAMES:
         problems += [
-            f'the allow-list lets {citing} cite "{name}", which {file} holds'
+            f'ALLOWED_NAMES lets {citing} quote "{name}", but {file} has a heading or lead-in of that name: '
+            "remove the entry or rename the heading"
             for file in read
             if name in held[file].headings | held[file].lead_ins
         ]
     for citing in read:
+        problems += _unreadable(citing, texts[citing])
         problems += _missing_files(citing, texts[citing], files)
         problems += _unheld_names(citing, texts[citing], files, held)
 
@@ -141,6 +158,17 @@ def main() -> int:
         return 1
     print(f"check-citations: {len(read)} instruction files, every file and heading they cite exists")
     return 0
+
+
+def _unreadable(citing: str, text: str) -> Iterator[str]:
+    """Yield a message for each thing that would hide citations from the checks."""
+    body = _body(text)
+    # A line added at the end is read as code only if a fence is still open.
+    if list(_lines(f"{body}\nend"))[-1][2]:
+        yield f"{citing} ends inside a fenced block, so the rest of it is not read"
+    for number, line, fenced in _lines(body):
+        if not fenced and (line.count("`") % 2 or _CODE.sub("", line).count('"') % 2):
+            yield f"{citing}:{number} has an unpaired quote or backtick, so its citations cannot be read"
 
 
 def _missing_files(citing: str, text: str, files: frozenset[str]) -> Iterator[str]:
@@ -155,43 +183,50 @@ def _missing_files(citing: str, text: str, files: frozenset[str]) -> Iterator[st
                 yield f"{citing}:{number} names a file that does not exist: {name}"
 
 
-def _names(line: str, *, fenced: bool) -> Iterator[tuple[str, bool]]:
-    """Yield each file name on the line, and whether it is a link's target."""
+def _names(line: str, *, fenced: bool) -> Iterator[_File]:
+    """Yield each file named on the line."""
     for path in _KIT_PATH.findall(line):
-        path = path.split("#")[0]
-        yield path if path.endswith("/...") else path.rstrip(".:"), False
+        path = _SUFFIX.sub("", path)
+        yield _File(path if path.endswith("/...") else path.rstrip(".:"), is_link=False)
     if fenced:
         return
-    for target in _LINK.findall(line):
+    # A link inside a code span is an example of one.
+    prose = _CODE.sub(" ", line)
+    targets = [link["link"] for link in _LINK.finditer(prose)]
+    if reference := _REFERENCE.match(prose):
+        targets.append(reference[1])
+    for target in targets:
         target = target.split("#")[0]
         if target and "://" not in target and not target.startswith(("mailto:", *KIT_PREFIXES)):
-            yield target, True
+            yield _File(target, is_link=True)
     for span in _CODE.findall(line):
         # The first word is the path; the rest are its arguments.
-        words = span.split()
-        if words and words[0].endswith(EXTENSIONS) and not words[0].startswith(KIT_PREFIXES):
-            yield words[0], False
-    prose = _URL.sub(" ", _LINK.sub("]", _CODE.sub(" ", line)))
-    for name in _BARE_NAME.findall(prose):
+        word = next(iter(span.split()), "")
+        path = _SUFFIX.sub("", word)
+        if path.endswith(EXTENSIONS) and "://" not in word and not path.startswith(KIT_PREFIXES):
+            yield _File(path, is_link=False)
+    # A link out of the kit may be named by its file, so its text goes with it.
+    prose = _LINK.sub(lambda link: " " if "://" in link["link"] else f"{link['text']} ", prose)
+    for name in _BARE_NAME.findall(_EMPHASIS.sub(r"\2", _URL.sub(" ", prose))):
         if not name.startswith(KIT_PREFIXES):
-            yield name, False
+            yield _File(name, is_link=False)
 
 
-def _unheld_names(citing: str, text: str, files: frozenset[str], held: dict[str, _Held]) -> Iterator[str]:
+def _unheld_names(citing: str, text: str, files: frozenset[str], held: dict[str, _HeadingsAndLeadIns]) -> Iterator[str]:
     """Yield a message for each name cited in `citing` that the file it means lacks."""
     opening = _citing_and_opened(citing, text, files)
-    for number, line, fenced in _lines(text):
+    for number, line, fenced in _lines(_body(text)):
         if fenced:
             continue
         for quote, beside in dict.fromkeys(_citations(line)):
-            name = _cited(quote)
+            name = _normalised(quote)
             if (citing, name) in ALLOWED_NAMES:
                 continue
             at = f'{citing}:{number} cites "{name}"'
             meant = opening
             if beside:
                 meant = _resolve(beside.path, citing, files, is_link=beside.is_link)
-                # No file: reported as a missing one, or not the kit's to hold.
+                # No file: reported as a missing one, or allow-listed as not the kit's.
                 if not meant:
                     continue
                 if len(meant) > 1:
@@ -202,12 +237,16 @@ def _unheld_names(citing: str, text: str, files: frozenset[str], held: dict[str,
                 headings, lead_ins = held[file]
                 lead_ins -= {other for where, other in NOT_CITABLE if where == file}
                 if name in headings & lead_ins:
-                    yield f"{at}, which {file} holds as both a heading and a lead-in"
+                    yield f"{at}, which {file} holds as both a heading and a lead-in: rename one, or list it in NOT_CITABLE"
                 if name in headings | lead_ins:
                     holding.append(file)
-            if not holding:
-                lacking = f"{meant[0]} does not hold" if beside else "neither it nor a file its opening names holds"
-                yield f"{at}, which {lacking}"
+            if not holding and beside:
+                yield f"{at}, which {meant[0]} does not hold"
+            elif not holding:
+                yield (
+                    f"{at}, which no heading or lead-in holds, here or in a file named before the first section: "
+                    "name the file beside it, or, if it cites nothing, reword it or add it to ALLOWED_NAMES"
+                )
             elif len(holding) > 1:
                 yield f"{at}, which {' and '.join(holding)} both hold: name the file beside it"
 
@@ -215,7 +254,7 @@ def _unheld_names(citing: str, text: str, files: frozenset[str], held: dict[str,
 def _citing_and_opened(citing: str, text: str, files: frozenset[str]) -> list[str]:
     """Return the citing file, then each file its opening names."""
     found = [citing]
-    for _, line, fenced in _lines(_FRONTMATTER.sub("", text)):
+    for _, line, fenced in _lines(_body(text)):
         if fenced:
             continue
         if _OPENING_END.match(line):
@@ -233,6 +272,12 @@ def _citations(line: str) -> Iterator[tuple[str, _File | None]]:
 
     Names in a row share the file. One after the row wins over one before it.
     """
+    # A name quoted in a link's text is of the file the link points at.
+    for match in _TOKEN.finditer(line):
+        if match["link"] is not None and (file := _markdown_file(match["link"], is_link=True)):
+            for quote in _QUOTE.findall(match["text"]):
+                if quote[:1].isupper():
+                    yield quote, file
     tokens = list(_tokens(line))
     first = 0
     while first < len(tokens):
@@ -263,54 +308,75 @@ def _tokens(line: str) -> Iterator[_Token]:
         quote, link, code, bare = match.group("quote", "link", "code", "bare")
         if quote is not None:
             yield _Token(*match.span(), quote, None)
-            continue
-        path = link or bare or (code.split("#")[0] if _BARE_NAME.fullmatch(code.split("#")[0]) else None)
-        if path and "<" not in path:
-            yield _Token(*match.span(), None, _File(path, is_link=link is not None))
+        elif file := _markdown_file(link or code or bare or "", is_link=link is not None):
+            yield _Token(*match.span(), None, file)
 
 
-def _held(text: str) -> _Held:
+def _markdown_file(text: str, *, is_link: bool) -> _File | None:
+    """Return the Markdown file that `text` as a whole names, if it names one."""
+    path = _SUFFIX.sub("", text)
+    if _BARE_NAME.fullmatch(path) and "<" not in path and "://" not in text:
+        return _File(path, is_link=is_link)
+    return None
+
+
+def _headings_and_lead_ins(text: str) -> _HeadingsAndLeadIns:
     """Return the headings and bold lead-ins of a file, as citations name them."""
     headings, lead_ins = set(), set()
-    for _, line, fenced in _lines(text):
+    for _, line, fenced in _lines(_body(text)):
         if fenced:
             continue
         if heading := _HEADING.match(line):
-            headings.add(_cited(heading[1]))
+            headings.add(_normalised(heading[1]))
         if lead_in := _LEAD_IN.match(line):
-            lead_ins.add(_cited(lead_in[1]))
-    return _Held(frozenset(headings), frozenset(lead_ins))
+            lead_ins.add(_normalised(lead_in[1]))
+    return _HeadingsAndLeadIns(frozenset(headings), frozenset(lead_ins))
 
 
-def _cited(name: str) -> str:
+def _normalised(name: str) -> str:
     """Drop what a citation leaves off a name: backticks and a closing `.` or `:`."""
     return name.replace("`", "").strip().rstrip(".:")
 
 
+def _body(text: str) -> str:
+    """Blank the frontmatter, keeping each line's number."""
+    return _FRONTMATTER.sub(lambda match: "\n" * match[0].count("\n"), text)
+
+
 def _lines(text: str) -> Iterator[tuple[int, str, bool]]:
-    """Yield each line but the fences, with its number and whether it is fenced."""
-    fenced = False
+    """Yield each line but the fences, with its number and whether it is fenced.
+
+    A block closes only on a bare fence of the character that opened it, at
+    least as long.
+    """
+    opened = ""
     for number, line in enumerate(text.splitlines(), 1):
-        if line.lstrip().startswith("```"):
-            fenced = not fenced
-            continue
-        yield number, line, fenced
+        fence = _FENCE.match(line)
+        if fence and not opened and not (fence[1].startswith("`") and "`" in fence[2]):
+            opened = fence[1]
+        elif fence and opened and fence[1].startswith(opened) and not fence[2].strip():
+            opened = ""
+        else:
+            yield number, line, bool(opened)
 
 
 def _resolve(name: str, citing: str, files: frozenset[str], *, is_link: bool) -> list[str]:
     """Return what `name`, as written in `citing`, can mean: nothing if no file answers.
 
-    A link resolves from the citing file's directory. A path into the kit
-    resolves from its root, and may be a directory. Any other name is looked
+    A link resolves from the citing file's directory, and may be a directory. A
+    path into the kit resolves from its root, and may be one too. Any other name is looked
     for from the citing directory, then the root, then, without a `/`,
     anywhere, where more than one file can answer.
     """
+    directories = {parent.as_posix() for file in files for parent in pathlib.PurePosixPath(file).parents}
     for prefix in KIT_PREFIXES:
         if name.startswith(prefix):
-            directories = {parent.as_posix() for file in files for parent in pathlib.PurePosixPath(file).parents}
             return _matching(posixpath.normpath(name.removeprefix(prefix) or "."), files | directories)
-    found = _matching(posixpath.normpath(posixpath.join(posixpath.dirname(citing), name)), files)
-    if found or is_link:
+    beside = posixpath.normpath(posixpath.join(posixpath.dirname(citing), name))
+    if is_link:
+        return _matching(beside, files | directories)
+    found = _matching(beside, files)
+    if found:
         return found
     found = _matching(posixpath.normpath(name), files)
     if found or "/" in name:

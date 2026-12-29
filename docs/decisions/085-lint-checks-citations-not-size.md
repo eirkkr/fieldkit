@@ -10,7 +10,7 @@ This supersedes [ADR 060](060-budget-the-always-loaded-context.md).
 
 ## Reason
 
-[The audit of what a change run loads](https://github.com/eirkkr/fieldkit/issues/284) found the growth in files the size check never counted. `conventions/specs.md` went from 19,902 bytes to 35,281 and the gate file from 8,180 to 20,194 while the check passed. [The plan that followed](https://github.com/eirkkr/fieldkit/issues/285) drops the check and leaves growth to be found by audit.
+[The audit of what a change run loads](https://github.com/eirkkr/fieldkit/issues/284) found the growth in files the size check never counted. `conventions/specs.md` went from 19,902 bytes to 35,281 and `skills/change-stage/GATE.md` from 8,180 to 20,194 while the check passed. [The plan that followed](https://github.com/eirkkr/fieldkit/issues/285) drops the check and leaves growth to be found by audit.
 
 That plan also moves text between files. A citation left pointing at the old place sends an agent to something that is no longer there, and nothing caught it: `rumdl` checks links and anchors only, and most citations are quoted headings, not links.
 

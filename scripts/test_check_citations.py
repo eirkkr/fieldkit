@@ -11,6 +11,15 @@ import tempfile
 import unittest
 
 SCRIPT = pathlib.Path(__file__).with_name("check_citations.py")
+# One empty file under each entry of the script's INSTRUCTIONS, which fails on an entry with none.
+EVERY_ENTRY = (
+    "skills/base/SKILL.md",
+    "python-skills/base/SKILL.md",
+    "conventions/base.md",
+    "KIT.md",
+    "CLAUDE.md",
+    "docs/reviews.md",
+)
 
 
 class CitationCase(unittest.TestCase):
@@ -19,6 +28,7 @@ class CitationCase(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.kit = pathlib.Path(tmp.name)
         self.git("init", "--quiet")
+        self.write(dict.fromkeys(EVERY_ENTRY, ""))
 
     def git(self, *args: str) -> None:
         subprocess.run(["git", "-C", str(self.kit), *args], check=True, capture_output=True)
@@ -136,8 +146,78 @@ class NamedFileTest(CitationCase):
     def test_an_allow_list_entry_covers_only_its_own_file(self) -> None:
         self.assert_fails({"KIT.md": "Edit `pyproject.toml`.\n"}, "KIT.md:1")
 
-    def test_a_tree_with_no_instruction_files_fails(self) -> None:
-        self.assert_fails({"README.md": "# Readme\n"}, "no instruction files")
+    def test_an_entry_of_the_instructions_with_no_file_fails(self) -> None:
+        (self.kit / "docs/reviews.md").unlink()
+        self.assert_fails({}, "no instruction file at docs/reviews.md")
+
+    def test_each_kind_of_instruction_file_is_read_and_decision_records_are_not(self) -> None:
+        self.assert_fails(
+            {
+                "CLAUDE.md": "`a.md`\n",
+                "docs/reviews.md": "`b.md`\n",
+                "python-skills/base/SKILL.md": "`c.md`\n",
+                "docs/decisions/001-x.md": "`d.md`\n",
+            },
+            "CLAUDE.md:1",
+            "docs/reviews.md:1",
+            "python-skills/base/SKILL.md:1",
+        )
+
+    def test_each_kind_of_backticked_path_is_checked(self) -> None:
+        self.assert_fails(
+            {"KIT.md": "`a.py`\n\n`b.yml`\n\n`c.yaml`\n\n`d.json`\n\n`e.toml`\n"},
+            "a.py",
+            "b.yml",
+            "c.yaml",
+            "d.json",
+            "e.toml",
+        )
+
+    def test_later_words_a_matching_pattern_and_a_directory_of_the_kit_pass(self) -> None:
+        self.assert_passes(
+            {
+                "KIT.md": "`run.sh gone.sh`, `enable-*.sh`, `scripts/enable-*.sh`, `.fieldkit/scripts/` and .fieldkit/scripts.\n",
+                "scripts/run.sh": "\n",
+                "scripts/enable-x.sh": "\n",
+            }
+        )
+
+    def test_a_path_with_an_anchor_or_a_line_number_is_checked(self) -> None:
+        for name in ("conventions/gone.md#rules", "scripts/gone.sh:12"):
+            with self.subTest(name):
+                self.assert_fails({"KIT.md": f"See `{name}`.\n"}, name.split("#")[0].split(":")[0])
+        self.assert_fails({"KIT.md": 'See "Rules" in `conventions/gone.md#rules`.\n'}, "conventions/gone.md")
+
+    def test_every_way_of_writing_a_link_is_checked(self) -> None:
+        for form in (
+            '[a](scripts/gone.sh "the guide")',
+            "[a](<scripts/gone.sh>)",
+            "[1]: scripts/gone.sh",
+        ):
+            with self.subTest(form):
+                self.assert_fails({"KIT.md": f"{form}\n"}, "scripts/gone.sh")
+
+    def test_a_bold_name_is_a_name_and_not_a_pattern(self) -> None:
+        self.assert_fails(
+            {"KIT.md": "Put it in **reference.md**.\n", "conventions/account-reference.md": "\n"},
+            "names a file that does not exist: reference.md",
+        )
+        self.assert_passes({"KIT.md": "Put it in **base.md** or *base.md*.\n"})
+
+    def test_a_right_reference_that_names_no_listed_file_passes(self) -> None:
+        self.assert_passes(
+            {
+                "conventions/base.md": (
+                    "[records](../docs/decisions/), [CHANGELOG.md](https://example.com/CHANGELOG.md), "
+                    "`https://example.com/x.md` and `[NNN](gone-title.md)`.\n"
+                ),
+                "docs/decisions/001-x.md": "\n",
+            }
+        )
+
+    def test_a_file_that_is_not_utf8_is_named(self) -> None:
+        (self.kit / "KIT.md").write_bytes(b"caf\xe9\n")
+        self.assert_fails({}, "KIT.md is not UTF-8")
 
 
 class CitedBesideTest(CitationCase):
@@ -244,11 +324,68 @@ class CitedBesideTest(CitationCase):
                 self.assert_fails({"KIT.md": f"{line}\n"}, *failed)
         self.assert_passes({"KIT.md": '`b.md`, "Rules" and "Terms" in `a.md`.\n'})
 
+    def test_the_citing_directory_then_the_root_then_anywhere_is_looked_in(self) -> None:
+        self.assert_passes(
+            {
+                "skills/base/SKILL.md": 'See "Near" in `a.md` and "Top" in `b.md`.\n',
+                "skills/base/a.md": "## Near\n",
+                "a.md": "## Far\n",
+                "b.md": "## Top\n",
+                "conventions/b.md": "## Far\n",
+            }
+        )
+
+    def test_the_other_ways_of_writing_a_step_or_a_file_are_read(self) -> None:
+        for form in (
+            'Do "Rules" steps 1 and 2 in `a.md`.',
+            'Do "Rules" steps 2-3 in `a.md`.',
+            'Do "Rules" step 2 of `a.md`.',
+            'Do "Rules" step 2 (`a.md`).',
+            'Do `a.md` ("Rules").',
+            'Do "Other", and "Rules" in `a.md`.',
+            'Do ["Rules"](conventions/a.md).',
+            'Do [the "Rules" section](conventions/a.md).',
+        ):
+            with self.subTest(form):
+                self.assert_fails(
+                    {"KIT.md": f"## Rules\n\n{form}\n", "conventions/a.md": "## Other\n"},
+                    '"Rules", which conventions/a.md does not hold',
+                )
+
+    def test_a_link_title_is_no_citation(self) -> None:
+        self.assert_passes({"KIT.md": '[a](conventions/base.md "The guide").\n'})
+
+    def test_a_fence_closes_only_on_a_bare_fence_of_its_kind_as_long(self) -> None:
+        for opened in ("````text\n```bash\n````", "~~~\n```\n~~~", "```just lint``` runs it."):
+            with self.subTest(opened):
+                self.assert_fails({"KIT.md": f"{opened}\n\n`gone.md`\n"}, "gone.md")
+
+    def test_a_block_inside_a_longer_fence_is_neither_read_nor_held(self) -> None:
+        nested = '````md\n```bash\necho "Hello there"\n# Gone\n```\n````\n'
+        self.assert_fails(
+            {"KIT.md": f'{nested}\nSee "Gone" in `a.md`.\n', "conventions/a.md": nested},
+            '"Gone", which conventions/a.md does not hold',
+        )
+
+    def test_a_file_that_ends_inside_a_fence_fails(self) -> None:
+        self.assert_fails({"KIT.md": "```text\nstill open\n"}, "KIT.md ends inside a fenced block")
+
+    def test_an_unpaired_quote_or_backtick_fails(self) -> None:
+        for line in ('See Rules" here.', "A stray ` tick."):
+            with self.subTest(line):
+                self.assert_fails({"KIT.md": f"{line}\n"}, "KIT.md:1 has an unpaired quote or backtick")
+
+    def test_a_quoted_frontmatter_value_is_no_citation(self) -> None:
+        self.assert_passes({"skills/base/SKILL.md": '---\ndescription: "Draft it: then open it"\n---\n'})
+
+    def test_an_allow_listed_name_passes(self) -> None:
+        self.assert_passes({"KIT.md": 'Say "X is more correct; switching costs Y".\n'})
+
     def test_an_allow_listed_name_that_is_a_heading_fails(self) -> None:
         self.assert_fails(
             {"KIT.md": "# Guide\n", "conventions/a.md": "## On yes\n"},
-            'the allow-list lets skills/change-stage/GATE.md cite "On yes", which conventions/a.md holds',
-            'the allow-list lets skills/change-stage/SKILL.md cite "On yes", which conventions/a.md holds',
+            'ALLOWED_NAMES lets skills/change-stage/GATE.md quote "On yes", but conventions/a.md has',
+            'ALLOWED_NAMES lets skills/change-stage/SKILL.md quote "On yes", but conventions/a.md has',
         )
 
 
@@ -260,7 +397,7 @@ class CitedAloneTest(CitationCase):
             with self.subTest(form):
                 self.assert_fails(
                     {"KIT.md": f"# Kit\n\nSee `a.md`.\n\n## Do\n\n{form}\n", "conventions/a.md": "## Ruling\n"},
-                    'KIT.md:7 cites "Rules", which neither it nor a file its opening names holds',
+                    'KIT.md:7 cites "Rules", which no heading or lead-in holds',
                 )
 
     def test_a_heading_in_the_citing_file_or_one_its_opening_names_passes(self) -> None:
@@ -291,6 +428,15 @@ class CitedAloneTest(CitationCase):
                 "conventions/a.md": "## Rules\n",
             },
             'KIT.md:7 cites "Rules", which KIT.md and conventions/a.md both hold: name the file beside it',
+        )
+
+    def test_a_file_named_after_the_first_section_heading_is_not_in_the_opening(self) -> None:
+        self.assert_fails(
+            {
+                "KIT.md": '# Kit\n\n## Do\n\nSee `a.md`.\n\nAs "Rules" says.\n',
+                "conventions/a.md": "## Rules\n",
+            },
+            '"Rules"',
         )
 
     def test_a_file_named_after_the_first_list_item_is_not_in_the_opening(self) -> None:
