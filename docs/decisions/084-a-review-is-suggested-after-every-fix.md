@@ -2,7 +2,7 @@
 
 ## Decision
 
-After a fix, whether a review found it or the reviewer asked for it, a review of the fix is suggested, whatever its size or kind, and the agent does not advise against running it. Only where nothing was fixed or changed is there nothing to suggest.
+After a fix, whether a review found it or the reviewer asked for it, a review of the fix is suggested, whatever its size or kind, and the agent does not advise against running it. There is no suggestion where nothing was fixed or changed, or where a word to build that came with the changes sends the run straight on to build.
 
 This covers only the stop after a fix. At a first stop (a plan published, steps written, a PR opened) the agent still names the reviews worth running or says none is. It amends [ADR 075](075-the-reviewer-ends-the-review-loop.md), which left the judgement to the agent after a fix too.
 
