@@ -33,6 +33,6 @@ Starting unasked costs more than tokens:
 >
 > Amended by [076](076-a-stage-stops-after-its-steps.md): "carry on" in an approval still starts the next stage, but it no longer starts its build. The stage writes and re-reads its steps, stops, and builds only on the reviewer's word to build.
 >
-> Since [075](075-the-reviewer-ends-the-review-loop.md) and [077](077-each-stage-keeps-a-record.md), the gate's file also holds "Sizing a suggestion" and "Writing the record", which are also read at stops before the gate, so its steps after approval can be in view during a build.
+> Since [075](075-the-reviewer-ends-the-review-loop.md), [077](077-each-stage-keeps-a-record.md) and [082](082-notes-follow-every-merge.md), the gate's file also holds "Sizing a suggestion", "Writing the record" and "Posting the build notes", which are also read away from a gate, so its steps after approval can be in view during a build.
 >
 > Amended by [082](082-notes-follow-every-merge.md): where a merge means a later stage has to change, the run that finds it starts no stage, even one the approval asked for.

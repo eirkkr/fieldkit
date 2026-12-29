@@ -2,7 +2,7 @@
 
 Reached from [SKILL.md](SKILL.md) when a stage is at its gate and the reviewer has answered. Forms are in `conventions/specs.md`, under the headings named.
 
-"Posting the build notes" is also run by the `merge` skill and `SKILL.md` step 1, which need no stage's PR. At a gate, find the stage's PR first - `gh pr list --head <branch>`, the branch being the one its steps name - and put the session on it: by the "On yes" procedure of `SKILL.md` step 2, state 1 (skip its question and its step 5). Done when the PR found closes this stage's issue.
+Other skills use three sections here: "Posting the build notes" (`merge` runs it, and `change-plan` takes its hide command), and "Sizing a suggestion" and "Writing the record" (`change-plan` and `pr`). The posting is run by `SKILL.md` step 1 too, and neither it nor `merge` needs a stage's PR for it. At a gate, find the stage's PR first - `gh pr list --head <branch>`, the branch being the one its steps name - and put the session on it: by the "On yes" procedure of `SKILL.md` step 2, state 1 (skip its question and its step 5). Done when the PR found closes this stage's issue.
 
 ## A review asked for
 
