@@ -39,7 +39,7 @@ Everything but the requirements fits one screen.
 ### Asking first, and approval
 
 - Before the brief is written, the reviewer is asked what only they can decide, one question at a time.
-- Approval is the reviewer saying so with no conditions attached; anything less is a request for changes. It is recorded as a comment on the issue whose first line is `Plan approved.`, and a change is built once it has that comment.
+- Approval is the reviewer saying so with no conditions attached; anything less is a request for changes. A yes sent with data that settles an assumption is approval only where the result confirms it. It is recorded as a comment on the issue whose first line is `Plan approved.`, and a change is built once it has that comment.
 - The comment counts only when its author has admin permission on the repository. `gh api repos/{owner}/{repo}/collaborators/<author login>/permission -q .permission` prints `admin` for one; `maintain` and lower roles print less and do not count. The bot account has Write, as `bot-account.md` sets it up, so its comment never counts.
 - An agent whose own account lacks admin gives the reviewer this command, `<n>` being the plan's issue number:
 
@@ -72,10 +72,10 @@ A plan prices every part of a change, where a proposal argues only from what it 
 The build notes are a comment on the change's issue whose first line is `## Build notes` and whose second says how far they run: `Through the plan.`, then `Through stage <k>.` They are written for the next agent, in whatever form serves it; no person is asked to read them.
 
 - The first is posted with the plan. It holds what only the build needs: the contracts between the change's parts - fields, types, what may be absent, with file-in, file-out boundaries preferred so each part is tested alone - and the assumptions the plan rests on but has not proved, as below. It also states the plan's central promise, the claim the rest of the plan exists to keep (such as "never reports an error that is untrue"), or says that it has none.
-- One is posted once a stage has merged, however it was merged, and adds the state: the interfaces as built, which test holds each requirement, stopgaps still to remove. A change of one pull request has no such posting.
-- The notes are also posted again, their second line unchanged, when a change to the plan, or a settled assumption, alters them.
+- Another is posted after a merge, however the stage was merged, and adds the state: the interfaces as built, which test holds each requirement, stopgaps still to remove. A change of one pull request has no such posting.
 - Of the postings that follow a merge, exactly one covers each merged stage, and one may cover several.
 - A posting that follows a merge says for each stage it adds whether the plan still holds: whether the stage disproved an assumption, departed from the plan or changed an interface a later stage relies on, and which later stages have to change, or `none`. The reviewer is told the same.
+- The notes are also posted again, their second line unchanged, when a change to the plan, or a settled assumption, alters them.
 - A claim the plan makes about existing code, such as that something works unchanged, refuses an input or needs no change, is checked against that code as it is written, and the notes give its `file:line`. A claim that something is absent has no line, so the notes give the search that found nothing. The brief still names behaviour, not paths.
 - An assumption that a script over real data, a few lines run against the framework, a research read or a throwaway prototype can settle is settled before approval, and the notes record what was run and what it showed.
   - An assumption that needs built code waits, with the stage that will test it.
@@ -112,8 +112,8 @@ A stage is the smallest part of a larger change that leaves the default branch g
 - The steps go in the stage's issue under `## Steps`, with its branch under `## Branch`, named by the branch rules in [git.md](git.md), whose prefixes are not the commit types. A change of one pull request has them in a comment on its own issue, under the same two headings.
 - Something an earlier stage finds that changes a later one is edited into the later stage's issue, with a comment saying so.
   - Where the finding is made as the stage merges, the comment's first line is `Changed by stage <k>.` and a claimed stage is edited too.
-    - A step with a commit stays as written there, and the correction is a new step after the last.
-    - A stage with `Steps ready` and no pull request gets it posted again, so an earlier word to build no longer stands.
+    - A step with a commit stays as written, and the correction is a new step after the last.
+    - A stage with `Steps ready` and no pull request gets `Steps ready` posted again, so an earlier word to build no longer stands.
     - A stage already at its gate gets the comment alone.
   - A `Changed by` comment newer than the newest `Steps approved to build` keeps the stage's pull request from opening. Before that stage is merged or a word to build it is taken, the reviewer is told of such a comment and asked, unless they have heard of it in the same session.
 - Two comments on the stage's issue mark the stop after its steps. `Steps ready` is the first line of the comment saying the steps are written and re-read. `Steps approved to build by @<login>.` is the reviewer's word to build, written by the agent on that word and matched on its first line. The newest of each from an `OWNER`, `MEMBER` or `COLLABORATOR` author governs, and a new `Steps ready` voids older approvals, not an ending of the reviews.
@@ -182,7 +182,11 @@ Review is offered, and runs when the reviewer asks for it. A *fresh* agent is on
 - **Rating.** Each finding is rated `BLOCKING` or `MINOR`. A `BLOCKING` one names a concrete failure: what would be built wrong or could not be built, or, for a PR or a finished change, what goes wrong with it merged. A fresh agent or a skill sees only what it is handed, so the agent asking for a review passes these words with each request. A `## Final review` comment gives the rating of each finding.
 - **Counts.** The stop that follows a review gives the `BLOCKING` and `MINOR` counts of every round at that stop, oldest first, read from the findings comments. Findings are counted as the review rated them, whatever became of each. Two reviews in one round are summed, and one that did not rate is named as `not rated`. Which comments are a stop's rounds is in "What is said at a gate" for a plan and a stage's steps, and in "The PR body" for a PR. A final review's rounds are the `## Final review` comments on the change's issue from `OWNER`, `MEMBER` or `COLLABORATOR` authors: more than one where a stage it led to is followed by another final review.
 - **Findings.** The building agent reproduces each one, then triages it: fixed here, edited into the later stage that will handle it, waiting for the reviewer, listed as an issue to file, or rejected with a reason.
-  - On a PR, a finding that needs no decision, is not large and belongs to no later stage is fixed there, unless the PR is already approved; one that is large or needs a decision waits for the reviewer's yes, with what is proposed and why; and an issue is listed only for one that is unrelated and large, or whose decision the reviewer leaves unsettled, and it waits until the reviewer answers. `KIT.md`'s "Findings" says what large and unrelated mean.
+  - On a PR:
+    - A finding that needs no decision, is not large and belongs to no later stage is fixed there, unless the PR is already approved.
+    - One that is large or needs a decision waits for the reviewer's yes, with what is proposed and why.
+    - An issue is listed only for one that is unrelated and large, or whose decision the reviewer leaves unsettled, and it waits until the reviewer answers.
+  - `KIT.md`'s "Findings" says what large and unrelated mean.
   - Findings on a plan or a stage's steps are edited into the text.
   - The next stop reports what was fixed and what waits, and the reviewer can move any finding to another outcome.
   - The findings go on the PR, or on the issue for a plan or a stage's steps, as a comment headed `## Review findings`. It says what ran (the skill or agent, its model and effort), on a PR the head it read, and each finding with its rating and outcome. Every round posts one, reading `No findings.` when it found none.
