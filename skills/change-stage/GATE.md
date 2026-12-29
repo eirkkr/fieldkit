@@ -2,7 +2,7 @@
 
 Reached from [SKILL.md](SKILL.md) when a stage is at its gate and the reviewer has answered. Forms are in `conventions/specs.md`, under the headings named.
 
-Other skills use three sections here: "Posting the build notes" (`merge` runs it, and `change-plan` takes its hide command), and "Sizing a suggestion" (`change-plan`, `pr` and `push`) and "Writing the record" (`change-plan` and `pr`). The posting needs no stage's PR, whether `merge` or `SKILL.md` step 1 runs it. At a gate, find the stage's PR first - `gh pr list --head <branch>`, the branch being the one its steps name - and put the session on it: by the "On yes" procedure of `SKILL.md` step 2, state 1 (skip its question and its step 5). Done when the PR found closes this stage's issue.
+Other skills use three sections here: "Posting the build notes" (`merge` runs it, and `change-plan` takes its hide command), and "Sizing a suggestion" and "Writing the record" (`change-plan` and `pr`). The posting needs no stage's PR, whether `merge` or `SKILL.md` step 1 runs it. At a gate, find the stage's PR first - `gh pr list --head <branch>`, the branch being the one its steps name - and put the session on it: by the "On yes" procedure of `SKILL.md` step 2, state 1 (skip its question and its step 5). Done when the PR found closes this stage's issue.
 
 ## A review asked for
 
@@ -15,9 +15,7 @@ A *fresh* agent is a subagent given only what is listed here, nothing from this 
    - **Conventions.** Give it that diff and the repo's convention docs. It reports each place the diff breaks one, and each thing a person will read that is not in plain words.
    - **Requirements.** Give it the same diff, the stage's steps, the brief's requirements and the PR body's **Changed from the plan**, saying the unrelated fixes named there are expected. It reports each requirement the stage claims and misses, each with no test behind it, and each thing built that none asked for.
 
-   On an ordinary pull request, however run: the spec is the issue it closes, else its body, and the unrelated fixes expected are those its body names.
-
-   `mattpocock-skills:code-review` on a pull request, however chosen:
+   `mattpocock-skills:code-review` on a change's PR, however chosen:
    - Call it from the main agent, not a subagent, giving each of its two axis agents the size's model and effort ("Sizing a suggestion").
    - Fixed point: `<start>`, as above.
    - In the call, give the spec (the stage's steps and the brief's requirements); say the tracker is GitHub through `gh` and that unrelated fixes named under **Changed from the plan** are expected; ask for a `BLOCKING` or `MINOR` rating on each finding, with the definition's words in each axis agent's prompt.
@@ -130,7 +128,7 @@ The repo's reviews doc (the `## Reviews` heading in its `CLAUDE.md`, or the doc 
 
 A review run through a skill names the skill and the effort it is run at. A skill with no effort setting is run by a subagent of the size's tier, and the effort is set when dispatching it, as this section names or the reviewer chose. A review's parallel axes count as one review, each run at the size's agent and effort.
 
-Exception: `mattpocock-skills:code-review` on a pull request is called as "A review asked for" gives, with no subagent around it. Its suggestion names the model too, so the reviewer can change it.
+Exception: `mattpocock-skills:code-review` on a change's PR runs as "A review asked for" gives, with no subagent around it. Its suggestion names the model too, so the reviewer can change it.
 
 The sizes top out at high. The reviewer names `xhigh`, `max` or `/code-review ultra`; none is proposed unasked.
 
