@@ -29,10 +29,10 @@ ci:
 # Run the tests of the kit's scripts and hooks; the Test workflow runs it when started.
 test: test-new-worktree test-worktree-edit-hook test-merge-message-hook test-install-guard test-register-hooks test-check-pr-title test-citations
 
-# Lint markdown and shell scripts, check that every file the instructions name exists, and that every registered PreToolUse hook is named in the docs.
+# Lint markdown and shell scripts, check that every file and heading the instructions cite exists, and that every registered PreToolUse hook is named in the docs.
 lint: rumdl check-shell check-citations check-hooks-documented
 
-# Check that every file the instruction text names exists.
+# Check that every file and heading the instruction text cites exists.
 check-citations:
     @uv run python "{{ justfile_directory() }}/scripts/check_citations.py" "{{ justfile_directory() }}"
 

@@ -140,5 +140,117 @@ class NamedFileTest(CitationCase):
         self.assert_fails({"README.md": "# Readme\n"}, "no instruction files")
 
 
+class CitedBesideTest(CitationCase):
+    """A quoted name with the file beside it, in KIT.md."""
+
+    TARGET = "# Guide\n\n## Other\n"
+
+    def test_a_heading_moved_to_another_file_fails_in_every_form(self) -> None:
+        forms = (
+            'See "Rules" in `conventions/a.md`.',
+            'See "Rules" of `conventions/a.md`.',
+            'See "Rules" (`conventions/a.md`).',
+            'See "Rules" ([a](conventions/a.md)).',
+            'See "Rules" step 2 in `conventions/a.md`.',
+            'See `conventions/a.md`, "Rules".',
+            'See `conventions/a.md` "Rules".',
+            "See `conventions/a.md`'s \"Rules\".",
+            'See [a](conventions/a.md), "Rules".',
+            'See conventions/a.md, "Rules".',
+            'See "Rules" in .fieldkit/conventions/a.md.',
+            'See "Other" and "Rules" in `conventions/a.md`.',
+            'See `conventions/a.md`, "Other", "Rules".',
+        )
+        self.write({"conventions/a.md": self.TARGET, "conventions/b.md": "## Rules\n"})
+        for form in forms:
+            with self.subTest(form):
+                self.assert_fails(
+                    {"KIT.md": f"{form}\n"},
+                    'KIT.md:1 cites "Rules", which conventions/a.md does not hold',
+                )
+
+    def test_a_renamed_bold_lead_in_fails(self) -> None:
+        self.assert_fails(
+            {"KIT.md": 'As "Counts" in `a.md` says.\n', "conventions/a.md": "- **Totals.** Sum them.\n"},
+            '"Counts"',
+        )
+
+    def test_a_numbered_heading_and_a_lead_in_pass(self) -> None:
+        self.assert_passes(
+            {
+                "KIT.md": 'See "Read the `gh` output" in `a.md` and "Counts." (`a.md`), or `a.md`, "Rating".\n',
+                "conventions/a.md": "## 1. Read the `gh` output\n\n**Counts.** Sum.\n\n- **Rating:** high.\n",
+            }
+        )
+
+    def test_bold_inside_a_sentence_is_not_a_lead_in(self) -> None:
+        self.assert_fails(
+            {"KIT.md": 'See "Counts" in `a.md`.\n', "conventions/a.md": "The **Counts** matter.\n"},
+            '"Counts"',
+        )
+
+    def test_a_heading_inside_a_fenced_block_is_not_held(self) -> None:
+        self.assert_fails(
+            {"KIT.md": 'See "Steps" in `a.md`.\n', "conventions/a.md": "```text\n## Steps\n```\n"},
+            '"Steps"',
+        )
+
+    def test_a_part_of_a_heading_fails(self) -> None:
+        self.assert_fails(
+            {"KIT.md": 'See "Planning" in `a.md`.\n', "conventions/a.md": "## Planning to decide\n"},
+            '"Planning"',
+        )
+
+    def test_a_quote_that_is_lowercase_or_in_code_is_no_citation(self) -> None:
+        self.assert_passes(
+            {"KIT.md": '"carry on" in `a.md`, `echo "Yes"` in `a.md`.\n', "conventions/a.md": self.TARGET}
+        )
+
+    def test_a_heading_renamed_while_a_lead_in_of_its_text_remains_fails(self) -> None:
+        self.assert_fails(
+            {"KIT.md": 'See "Review" in `specs.md`.\n', "conventions/specs.md": "- **Review** - a line.\n"},
+            '"Review", which conventions/specs.md does not hold',
+        )
+
+    def test_a_heading_beside_a_listed_lead_in_of_its_text_passes(self) -> None:
+        self.assert_passes(
+            {"KIT.md": 'See "Review" in `specs.md`.\n', "conventions/specs.md": "## Review\n\n- **Review** - a.\n"}
+        )
+
+    def test_a_cited_name_held_as_a_heading_and_an_unlisted_lead_in_fails(self) -> None:
+        self.assert_fails(
+            {"KIT.md": 'See "Rules" in `a.md`.\n', "conventions/a.md": "## Rules\n\n- **Rules** - a.\n"},
+            '"Rules", which conventions/a.md holds as both a heading and a lead-in',
+        )
+
+    def test_a_file_that_several_answer_to_fails(self) -> None:
+        self.assert_fails(
+            {
+                "KIT.md": 'See "Rules" in `setup.md`.\n',
+                "conventions/a/setup.md": "## Rules\n",
+                "conventions/b/setup.md": "## Rules\n",
+            },
+            'cites "Rules" in setup.md, a name several files answer to',
+        )
+
+    def test_the_file_after_a_name_or_row_wins_over_the_one_before(self) -> None:
+        files = {"conventions/a.md": "## Rules\n\n## Terms\n", "conventions/b.md": "# B\n"}
+        self.write(files)
+        for line, failed in (
+            ('`a.md`, "Rules" in `b.md`.', ['"Rules"']),
+            ('`a.md`, "Rules" and "Terms" in `b.md`.', ['"Rules"', '"Terms"']),
+        ):
+            with self.subTest(line):
+                self.assert_fails({"KIT.md": f"{line}\n"}, *failed)
+        self.assert_passes({"KIT.md": '`b.md`, "Rules" and "Terms" in `a.md`.\n'})
+
+    def test_an_allow_listed_name_that_is_a_heading_fails(self) -> None:
+        self.assert_fails(
+            {"KIT.md": "# Guide\n", "conventions/a.md": "## On yes\n"},
+            'the allow-list lets skills/change-stage/GATE.md cite "On yes", which conventions/a.md holds',
+            'the allow-list lets skills/change-stage/SKILL.md cite "On yes", which conventions/a.md holds',
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
