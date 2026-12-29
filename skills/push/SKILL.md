@@ -12,7 +12,7 @@ Decide, from context in hand plus `conventions/git.md`'s branch and commit rules
 - commit message
 - exact list of files to stage
 
-If the branch has an open PR (`gh pr view --json number,url,title,body,comments,reviewDecision`), check its description against what you're about to push, including `Closes #X` for an issue the push finishes. If stale, draft a revised title/body, keeping the human's wording where it still holds. A **Review** line is rewritten from the PR's comments (`conventions/specs.md`, "The PR body"). `reviewDecision` `APPROVED`: push no finding's fix without the reviewer's yes. The reviewer has ended the reviews (a decline, "no more reviews") and no ending comment says so yet: comment it first (`conventions/specs.md`, "What is said at a gate"). `$ARGUMENTS`, if given, is extra context.
+If the branch has an open PR (`gh pr view --json number,url,title,body,comments,reviewDecision`), check its description against what you're about to push, including `Closes #X` for an issue the push finishes. If stale, draft a revised title/body, keeping the human's wording where it still holds. A **Review** line is rewritten from the PR's comments (`conventions/specs.md`, "The PR body"). `reviewDecision` `APPROVED`: push no finding's fix without the reviewer's yes. The reviewer has ended this PR's reviews (declining the suggested reviews, or "no more reviews") and no ending comment says so yet: comment it first (`conventions/specs.md`, "What is said at a gate"). `$ARGUMENTS`, if given, is extra context.
 
 Then run it, in this turn:
 
@@ -29,4 +29,4 @@ Then run it, in this turn:
 
 Report the commit (short hash and subject), the branch, whether the push succeeded, and any PR edit made.
 
-A review's fixes, or changes the reviewer asked for, all pushed to an open PR: with the report, suggest, once for them all, each review "Which skills" gives (`conventions/specs.md`, "Review", "After a fix"), sized by "Sizing a suggestion" in `skills/change-stage/GATE.md`. Not where a change skill called this (it closes its own stop), or the same request asked for a review (run it). Reviews ended for this PR, in this session or by an ending comment that governs ("What is said at a gate", "Which governs"): suggest nothing, say what has not been reviewed. A decline or "no more reviews" in answer: comment it on the PR, in that section's form.
+A review's fixes, or changes the reviewer asked for, all pushed to an open PR: with the report, suggest, once for them all, each review "Which skills" gives (`conventions/specs.md`, "Review", "After a fix"), sized by "Sizing a suggestion" in `skills/change-stage/GATE.md`. Not where a change skill called this (it closes its own stop). Reviews ended for this PR, in this session or by an ending comment that governs ("What is said at a gate", "Which governs"): suggest nothing, say what has not been reviewed. A decline or "no more reviews" in answer: comment it on the PR, in that section's form.
