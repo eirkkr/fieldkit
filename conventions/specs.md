@@ -186,7 +186,7 @@ Review is offered, and runs when the reviewer asks for it. A *fresh* agent is on
 Each stage keeps a record of who did its work, which reviews were suggested and what was answered, and what each review found. It is a comment whose first line is `## Record`.
 
 - **Where it lives.** A stage's record is on the stage's issue. The change's issue has one record, holding the rows for planning, for the final review and, for a change of one pull request, all its work.
-- **When it is written.** It is written at each stop, and before moving on when an approval asks for the next stage or the build. The first write posts it and each later one edits that comment in place, so an issue has one record ([ADR 078](../docs/decisions/078-one-record-comment-and-one-gate-comment.md)). The newest unhidden one from an `OWNER`, `MEMBER` or `COLLABORATOR` author is the record.
+- **When it is written.** It is written at each stop, and before moving on when an approval asks for the next stage or the build. A stage's record is also written as the build notes are posted, where a merged stage forces a change on it. The first write posts it and each later one edits that comment in place, so an issue has one record ([ADR 078](../docs/decisions/078-one-record-comment-and-one-gate-comment.md)). The newest unhidden one from an `OWNER`, `MEMBER` or `COLLABORATOR` author is the record.
 - It names no private repository and holds no instructions to an agent.
 
 It has three tables, each under its own heading:

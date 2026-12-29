@@ -86,6 +86,7 @@ For a change built in stages, `<n>` its issue.
    - Comment on its issue, first line `Changed by stage <k>.`: what has to change and why. That comment already there, from an `OWNER`, `MEMBER` or `COLLABORATOR` author: the stage still has to change, and the run does whatever below is missing.
    - Stage at its gate: comment only, steps and branch untouched. Any other: edit its issue, claimed or not. With `## Steps`, correct the steps the change reaches; else its one line. A step with a commit on its branch, here or on `origin`, stays as written: what has to change in its work is a new step after the last.
    - `Steps ready` comment and no pull request: post `Steps ready` again, unless one is already newer than the `Changed by` comment. Posted now or before, close that stage's steps stop as "Changes to the steps" step 4 in [STEPS.md](STEPS.md) does, test locations named, and carry on here instead of stopping there. No `Steps ready`: post none.
+   - Write that stage's record ("Writing the record"): a work row for the changes stage `<k>` forced on it. A stage at its gate has the row too, saying it got the comment alone.
    - Tell the reviewer now, before the post, which stage, what and why, and propose any change to the brief.
 5. Post: read the newest, carry it forward with what each stage being added built (its PR body and diff, and its gate comment), oldest merge first, and post it whole on the change's issue ("The build notes"), second line naming the last stage merged. One line per stage added: `Stage <k>: <what step 3 found, or plan holds>. Has to change: <stages, or none>.` Give the reviewer the same line.
 6. Owed or not, hide every build notes comment still showing but the newest. Its `id` is in `gh issue view <n> --json comments`:
@@ -130,7 +131,7 @@ The sizes top out at high. The reviewer names `xhigh`, `max` or `/code-review ul
 
 ## Writing the record
 
-Form, columns and answers: "The record" in `conventions/specs.md`. At each stop, before stopping, and before moving on when an approval asks for the next stage or the build.
+Form, columns and answers: "The record" in `conventions/specs.md`. At each stop, before stopping, before moving on when an approval asks for the next stage or the build, and for each stage "Posting the build notes" step 4 changes.
 
 Main agent only. A subagent returns its result; the agent that dispatched it writes the row, with the model and effort it passed, `not known` where it passed none. Own work: `model` is the ID the session states, `effort` the effort level, `not known` where the session states none.
 
@@ -138,6 +139,7 @@ Main agent only. A subagent returns its result; the agent that dispatched it wri
 2. Read the record on the issue the rows belong to ("One comment, edited in place", step 1). None: start one.
 3. Carry it forward. Add rows for the work, suggestions and reviews since; a review suggested again while its row is `awaiting` gets no second row, and work an existing work row covers ("The record") adds only its agent, model and effort there, where new. Then reconcile, for what an earlier run left with no row, from comments by `OWNER`, `MEMBER` or `COLLABORATOR` authors:
    - A step's commit or a fix in `git log` or the PR's commits, or a plan or steps fix a comment reports, that no work row covers: a work row for its step, review round or send-backs, `not recorded`.
+   - A `Changed by stage <k>.` comment on the issue that no work row covers: a work row for the changes stage `<k>` forced on it, `not recorded`.
    - A `## Review findings` or `## Final review` comment on the issue or its PR: a row under reviews run, `not recorded` where the comment does not say. It answers the `awaiting` row at its stop: `ran changed` where it shows another agent, model or effort, else `ran as proposed`.
    - An ending comment answers the `awaiting` rows at its stop.
 4. Update answers, and recount the `outcomes` of a round whose findings have since been answered: an ending or a review run answers its `awaiting` row; an approval or a send-back that does not answer one turns it to `not addressed`. A review run and an ending in one message: the run answers the row.
