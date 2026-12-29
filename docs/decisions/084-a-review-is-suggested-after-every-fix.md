@@ -2,7 +2,7 @@
 
 ## Decision
 
-After a fix, whether a review found it or the reviewer asked for it, a review of the fix is suggested, whatever its size or kind, and the agent does not advise against running it. There is no suggestion where nothing was fixed or changed, or where a word to build that came with the changes sends the run straight on to build.
+After a fix, whether a review found it or the reviewer's answer led to it, a review of the fix is suggested, whatever its size or kind, and the agent does not advise against running it. There is no suggestion where nothing was fixed or changed, or where a word to build that came with the changes sends the run straight on to build.
 
 It holds on a change's pull request and on an ordinary one, where the `push` skill makes the suggestion, since every fix there is committed through it.
 
