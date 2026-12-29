@@ -511,8 +511,11 @@ class SecondReviewTest(CitationCase):
     def test_a_url_in_backticks_is_not_the_file_beside_a_name(self) -> None:
         self.assert_fails({"KIT.md": '"Gone" in `https://example.com/x.md`.\n'}, '"Gone", but no heading')
 
-    def test_a_fence_with_words_after_it_does_not_close_a_block(self) -> None:
-        self.assert_passes({"KIT.md": "```text\n``` not a close\n`gone.md`\n```\n"})
+    def test_a_second_opening_fence_in_an_open_block_fails_and_does_not_close_it(self) -> None:
+        self.assert_fails(
+            {"KIT.md": "```text\n``` not a close\n`gone.md`\n```\n"},
+            "KIT.md:2 opens a fenced block inside one still open",
+        )
 
     def test_a_links_text_is_still_read_for_bare_names(self) -> None:
         self.assert_fails({"KIT.md": "[see gone.md](conventions/base.md)\n", "conventions/base.md": ""}, "gone.md")
@@ -585,13 +588,27 @@ class ThirdReviewTest(CitationCase):
 class FourthReviewTest(CitationCase):
     """Cases from the fourth review of the pull request."""
 
-    def test_an_unclosed_fence_ends_where_its_list_item_or_quote_block_does(self) -> None:
-        for opened in ("- ```bash\n  x\n- Second item.", "> ```bash\n> x"):
+    def test_a_forgotten_close_is_reported_at_the_next_opening_fence(self) -> None:
+        for opened, line in (
+            ("```bash\nx", 6),
+            ("- ```bash\n  x\n- Second item.", 7),
+            ("1. Step:\n\n   ```bash\n   x\n\n2. Next.", 10),
+        ):
             with self.subTest(opened):
                 self.assert_fails(
                     {"KIT.md": f"{opened}\n\nSee `scripts/gone.sh`.\n\n```bash\nz\n```\n"},
-                    "scripts/gone.sh",
+                    f"KIT.md:{line} opens a fenced block inside one still open",
                 )
+
+    def test_a_forgotten_close_in_a_quote_block_is_reported(self) -> None:
+        self.assert_fails(
+            {"KIT.md": "> ```bash\n> x\n\nSee `scripts/gone.sh`.\n\n```bash\nz\n```\n"},
+            "KIT.md ends inside a fenced block",
+            "KIT.md:6 opens a fenced block inside one still open",
+        )
+
+    def test_a_tab_in_a_fenced_block_on_a_list_line_passes(self) -> None:
+        self.assert_passes({"KIT.md": "1. ```bash\n   if x; then\n\ty\n   fi\n   ```\n"})
 
     def test_a_list_line_fence_shown_inside_an_example_does_not_end_the_opening(self) -> None:
         self.assert_passes(

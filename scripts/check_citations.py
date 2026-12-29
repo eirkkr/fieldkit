@@ -169,8 +169,15 @@ def main() -> int:
 
 def _unreadable(citing: str, text: str) -> Iterator[str]:
     """Yield a message for each thing that would hide citations from the checks."""
-    if _ends_fenced(_body(text)):
+    body = _body(text)
+    if _ends_fenced(body):
         yield f"{citing} ends inside a fenced block, so the rest of it is not read"
+    for number, _, _, reopens in _lines(body):
+        if reopens:
+            yield (
+                f"{citing}:{number} opens a fenced block inside one still open: "
+                "add the closing fence that is missing, or make the outer one longer"
+            )
     for number, line in _prose_lines(_citable(text)):
         rest = _CODE.sub("", line)
         if "`" in rest or rest.count('"') % 2:
@@ -179,7 +186,7 @@ def _unreadable(citing: str, text: str) -> Iterator[str]:
 
 def _missing_files(citing: str, text: str, files: frozenset[str]) -> Iterator[str]:
     """Yield a message for each name in `citing` that no file answers to."""
-    for number, line, fenced in _lines(text):
+    for number, line, fenced, _ in _lines(text):
         # A dict, to report a name once a line however many forms it takes.
         for name, is_link in dict.fromkeys(_names(line, fenced=fenced)):
             # A `<placeholder>`, or `/...` for the rest of a path, names no one file.
@@ -387,26 +394,25 @@ def _ends_fenced(text: str) -> bool:
 
 def _prose_lines(text: str) -> Iterator[tuple[int, str]]:
     """Yield the number and text of each line outside fenced blocks."""
-    return ((number, line) for number, line, fenced in _lines(text) if not fenced)
+    return ((number, line) for number, line, fenced, _ in _lines(text) if not fenced)
 
 
-def _lines(text: str) -> Iterator[tuple[int, str, bool]]:
-    """Yield each line but the fences, with its number and whether it is fenced.
+def _lines(text: str) -> Iterator[tuple[int, str, bool, bool]]:
+    """Yield each line but the fences, numbered, saying whether it is fenced.
 
-    A block closes on a bare fence of the character that opened it, at least as
-    long, in a quote block only if it opened in one, and not on a list item's
-    line. One opened in a quote block or a list item also ends where that does.
+    A block closes only on a bare fence of the character that opened it, at
+    least as long, in a quote block only if it opened in one, and not on a list
+    item's line. The last value marks a fence that would open such a block
+    inside one: stricter than Markdown, it shows a close left out wherever the
+    block stands.
     """
-    opened, in_quote, indent = "", False, 0
+    opened, in_quote = "", False
     for number, line in enumerate(text.splitlines(), 1):
-        stripped = line.lstrip()
-        if opened and stripped and ((in_quote and not stripped.startswith(">")) or len(line) - len(stripped) < indent):
-            opened = ""
         fence = _FENCE.match(line)
         marks, rest = (fence["marks"], fence["rest"]) if fence else ("", "")
-        if marks and not opened and not (marks.startswith("`") and "`" in rest):
+        opens = bool(marks) and not (marks.startswith("`") and "`" in rest)
+        if opens and not opened:
             opened, in_quote = marks, bool(fence["quoted"])
-            indent = fence.start("marks") if fence["bullet"] and not in_quote else 0
         elif (
             opened
             and marks.startswith(opened)
@@ -416,7 +422,15 @@ def _lines(text: str) -> Iterator[tuple[int, str, bool]]:
         ):
             opened = ""
         else:
-            yield number, line, bool(opened)
+            # A quoted fence in an unquoted block is an example being shown.
+            reopens = (
+                bool(opened)
+                and opens
+                and marks.startswith(opened)
+                and bool(rest.strip())
+                and (in_quote or not fence["quoted"])
+            )
+            yield number, line, bool(opened), reopens
 
 
 def _resolve(name: str, citing: str, files: frozenset[str], *, is_link: bool) -> list[str]:
