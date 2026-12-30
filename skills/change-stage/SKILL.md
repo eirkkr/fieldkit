@@ -6,9 +6,9 @@ argument-hint: "[the change's issue, or a stage's]"
 
 # Build a stage of a change
 
-One run is one stage, ending at its steps stop or its gate. Forms for everything written here are in `conventions/specs.md`, under the heading each step names. `$ARGUMENTS`, if given, names the change or the stage.
+One run is one stage, ending at its steps stop or its gate. Forms for what is written here are in `conventions/specs.md`, under the heading each step names. `$ARGUMENTS`, if given, names the change or the stage.
 
-A change whose brief says `One pull request.` under Stages has no stage issues. Wherever a step says *the stage*, read the change itself: its issue is the one claimed, its steps go in a comment on it.
+A change whose brief says `One pull request.` under Stages has no stage issues: wherever a step says *the stage*, read the change itself. Its issue is the one claimed, and its steps go in a comment on it.
 
 ## 1. Read the change
 
@@ -21,8 +21,8 @@ A change whose brief says `One pull request.` under Stages has no stage issues. 
 
    It has a parent: it is a stage; read the parent as the change.
 3. Count each comment only as "Who an agent listens to" says.
-4. Run `.fieldkit/scripts/change-state.py <n>` (in the kit, the main checkout's `scripts/change-state.py`), `<n>` the change. Take from its output who approved, how far the build notes run, which merged stages they owe and each stage's state: work none of these out from comments, branches or pull requests. Non-zero exit: report what it printed, end this skill.
-   - `approval: none`: the `Plan approved.` comment counts only from an admin ("Asking first, and approval"). Tell the reviewer an admin must post it, give that section's command with `<n>` filled in, and end this skill.
+4. Run `.fieldkit/scripts/change-state.py <n>` (in the kit, the main checkout's `scripts/change-state.py`), `<n>` the change. Who approved, how far the build notes run, which merged stages they owe and each stage's state come from its output, never worked out from comments, branches or pull requests. Non-zero exit: report what it printed, end this skill.
+   - `approval: none`: tell the reviewer an admin must post `Plan approved.`, give the command "Asking first, and approval" gives, `<n>` filled in, and end this skill.
    - Build notes: the comment at the URL on the `notes` line.
 5. Read a stage's issue only once step 2 or 3 picks it: `gh issue view <stage> --json title,body,state,assignees,blockedBy,comments`, filtered as in 2.
 
@@ -34,24 +34,22 @@ Done when each of these holds, or the reviewer has been told which does not and 
 - it gives a row for each stage the brief lists;
 - its `owed` line reads `none`.
 
-Before the last check ends the run: where every other check holds, and either the last does not or more than one build notes comment is showing, run "Posting the build notes" ([NOTES.md](NOTES.md)), then run the script again. Still owed: the run ends. More than one still showing (a hide refused): neither ends the run nor repeats the section. Where that posting set "The stop" in `NOTES.md`, it holds through the steps below.
+Before the last check ends the run: where every other check holds, and either the last does not or more than one build notes comment is showing, run "Posting the build notes" ([NOTES.md](NOTES.md)), then the script again. Still owed: the run ends. More than one still showing (a hide refused): neither ends the run nor repeats the section. Where that posting set "The stop" in `NOTES.md`, it holds through the steps below.
 
 ## 2. Take the branch that fits
 
-A stage's state is the one its row from step 1.4 reads. A stage *at its gate* is one reading `at its gate`, and the row names its PR.
+A stage's state is what its row from step 1.4 reads. A stage *at its gate* reads `at its gate`, and the row names its PR. A stop below that reports a stage waiting closes by "Closing a stop" in `STOP.md`, and, where the stage waits for the word to build, names where each step's tests go.
 
-A stop below that reports a stage waiting closes by "Closing a stop" in `STOP.md`.
-
-- Run on a change, not a stage; one stage at its gate and another waiting for the word to build (state 3 below); and a message that is a bare yes (`yes`, `ok`, `go ahead`, `carry on`), saying neither to merge nor to build, or an ending of the reviews (`no more reviews`) or a `review` naming neither: it could be meant for either. Ask which and act on neither. Checked first. A message that says to merge goes to the stage at its gate, one that says to build to the stage waiting, and one that names a stage to that stage.
-- Stage at its gate with a finding waiting (under **Waiting on you** in its PR body), and a bare yes as above that answers no question naming one action: it is not approval. Ask what it means, naming the findings, and stop.
-- Stage at its gate, reviewer's message approves it, sends it back, asks for a review, ends the review or answers a waiting finding: [GATE.md](GATE.md).
+- Checked first: run on a change, not a stage, with one stage at its gate and another waiting for the word to build (state 3 below). A bare yes (`yes`, `ok`, `go ahead`, `carry on`) saying neither to merge nor to build, or an ending of the reviews (`no more reviews`) or a `review` naming neither, could mean either: ask which and act on neither. A message that says to merge goes to the stage at its gate, one that says to build to the stage waiting, and one that names a stage to that stage.
+- Stage at its gate with a finding waiting (under **Waiting on you** in its PR body), and such a bare yes answering no question that named one action: not approval. Ask what it means, naming the findings, and stop.
+- Stage at its gate, message approves it, sends it back, asks for a review, ends the review or answers a waiting finding: [GATE.md](GATE.md).
 - Stage at its gate, message does none of those: say it is waiting, stop.
-- Stage with no PR yet, message answers a finding listed as waiting on its issue (to find it, read each claimed stage with no PR): [GATE.md](GATE.md), "A finding answered".
+- Stage with no PR yet, message answers a finding listed as waiting on its issue (read each claimed stage with no PR to find it): [GATE.md](GATE.md), "A finding answered".
 - Stage assigned, no open PR, by its row:
-  1. `building`: ask the reviewer whether to resume it. On yes, put the session on its branch: `ExitWorktree` `keep` if it entered a worktree, then `EnterWorktree` `path` the branch's worktree (`git worktree list` shows it); with none, run the worktree script as in 4.4.2 with `--existing <branch>` in place of the type and description, and enter the path as in 4.4.3. Then go to step 5, matching the step numbers in `git log` subjects against its steps. A message asking for changes to the steps goes to [STEPS.md](STEPS.md), "Changes to the steps", in place of that question.
-  2. `approved to build`: put the session on the branch as state 1 does on a yes, making the branch as 4.4 does when it does not exist, then go to step 5. A message asking for changes to the steps goes to [STEPS.md](STEPS.md), "Changes to the steps", instead, and nothing is built.
+  1. `building`: ask whether to resume it, unless the message asks for changes to the steps, which go to [STEPS.md](STEPS.md), "Changes to the steps". On a yes, put the session on its branch: `ExitWorktree` `keep` if it entered a worktree, then `EnterWorktree` `path` the branch's worktree (`git worktree list` shows it); with none, make and enter it as "Cutting the branch" does, with `--existing <branch>` in place of the type and description. Then go to step 5, matching the step numbers in `git log` subjects against its steps.
+  2. `approved to build`: a message asking for changes to the steps goes to [STEPS.md](STEPS.md), "Changes to the steps", and nothing is built. Else put the session on the branch as state 1 does on a yes, by "Cutting the branch" where it does not exist, then go to step 5.
   3. `waiting for the word to build`: [STEPS.md](STEPS.md).
-  4. `steps unfinished`: step 4, which stops at its 4.3.
+  4. `steps unfinished`: step 4.
 - Change built in stages, every row `merged`, `dropped` or `closed without a merge`: [FINAL-REVIEW.md](FINAL-REVIEW.md).
 - Otherwise build: step 3.
 
@@ -63,18 +61,21 @@ Done when the stage is assigned to you.
 
 ## 4. Plan it
 
-1. Re-read the brief and notes against the repository as it now is ("A stage's issue"). Where the stage's row says `changed <URL>`, or the notes name a change for it: tell the reviewer, then carry on. Notes out of date: the steps follow the repository, and the next notes say so. Brief wrong: stop, tell the reviewer.
-2. Write the stage's steps and its branch name where "A stage's issue" puts them, each step naming where its tests go as that section says. Stage's issue already has `## Steps`: correct them against the repository instead, adding test locations they lack, and comment on the stage's issue what changed.
-3. Post `Steps ready` as a comment on the stage's issue, close the stop as "Changes to the steps" step 4 in [STEPS.md](STEPS.md) does, a word to build in this run's message included, and stop. An ending in the message is posted first ("A decline" in [STEPS.md](STEPS.md)). The branch is cut only on a later word to build, never in this run.
+1. Re-read the brief and notes against the repository as it now is. Where the stage's row says `changed <URL>`, or the notes name a change for it: tell the reviewer, then carry on. Notes out of date: the steps follow the repository, and the next notes say so. Brief wrong: stop, tell the reviewer.
+2. Write the stage's steps, with their test locations, and its branch name, as "A stage's issue" says. Stage's issue already has `## Steps`: correct them against the repository instead, adding test locations they lack, and comment on the stage's issue what changed.
+3. Comment `Steps ready` on the stage's issue, close the stop as "Changes to the steps" step 4 in [STEPS.md](STEPS.md) does, a word to build in this run's message included, and stop. An ending in the message is posted first ("A decline" in [STEPS.md](STEPS.md)). This run never cuts the branch.
 
 Done when every step has a `Done when` that running or looking at something can check, and `Steps ready` is posted.
 
-4. On the word to build, cut the stage's branch from `origin/<default>` in its own sibling worktree, whatever branch the session was on:
-   1. In a worktree this session entered: `ExitWorktree` `keep` (the previous stage may still be at its gate).
-   2. Run `.fieldkit/scripts/new-worktree.sh <type> <description>` (in the kit, `scripts/new-worktree.sh`) from the main checkout, the first entry of `git worktree list`, with the stage branch's name split at its first slash. It fetches, cuts the branch from `origin/<default>`, and prints the worktree's path. Exit 3 means the worktree exists but its setup failed: go on, and tell the reviewer. Exit 1 or 2: stop, and tell the reviewer.
-   3. `EnterWorktree` `path` the printed path. It prompts once. If it is refused, stop, and tell the reviewer the path.
+## Cutting the branch
 
-   The previous stage's worktree stays for `merge` or the sweep. `ExitWorktree` reports no worktree session but the session is in a worktree (resumed, `claude --worktree`, a subagent's): run the script from there, which finds the main checkout itself, and enter the path as in 3. `git switch -c` in place would switch the previous stage's worktree, so it is no fallback.
+Only on the word to build. The stage's branch is cut from `origin/<default>` in its own sibling worktree, whatever branch the session was on.
+
+1. In a worktree this session entered: `ExitWorktree` `keep` (the previous stage may still be at its gate).
+2. From the main checkout, the first entry of `git worktree list`, run `.fieldkit/scripts/new-worktree.sh <type> <description>` (in the kit, `scripts/new-worktree.sh`), the branch name split at its first slash. It fetches, cuts the branch and prints the worktree's path. Exit 3, the worktree exists but its setup failed: go on, and tell the reviewer. Exit 1 or 2: stop, and tell the reviewer.
+3. `EnterWorktree` `path` the printed path. It prompts once. Refused: stop, and tell the reviewer the path.
+
+The previous stage's worktree stays for `merge` or the sweep. Where `ExitWorktree` reports no worktree session but the session is in a worktree (resumed, `claude --worktree`, a subagent's), run the script from there, which finds the main checkout itself. Never `git switch -c` in place: it would switch the previous stage's worktree.
 
 Done when `git branch --show-current` prints the stage's branch name.
 
@@ -82,12 +83,10 @@ Done when `git branch --show-current` prints the stage's branch name.
 
 One step, one commit, through the `push` skill, with the subject and body "Building a stage" gives. A fix the reviewer said yes to before the branch was cut is made first. A finding met on the way is handled as `KIT.md`'s "Findings" says ("Building a stage" gives an unrelated fix's commit). One that waits for the reviewer is listed in a comment on the stage's issue until the PR opens, then in its body.
 
-A step naming test locations, `mattpocock-skills:tdd` installed: build it through that skill at those locations. The word to build confirmed them, so ask nothing more.
+A step naming test locations, with `mattpocock-skills:tdd` installed: build it through that skill at those locations, which the word to build confirmed, so ask nothing more.
 
 - A further location the build finds a step needs is one the reviewer has not seen: that whole step takes its `Done when` as its check instead, named under **Changed from the plan**. Tests already written at confirmed locations stay.
 - No location, or no plugin: `Done when` is the check. No departure, so not listed.
-
-One commit per step through `push` either way, and every `Done when` is still checked.
 
 A step that cannot be verified, or shows the plan is wrong: stop, tell the reviewer.
 
