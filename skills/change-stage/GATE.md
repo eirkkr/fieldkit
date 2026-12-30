@@ -108,8 +108,8 @@ Applies to every stop that suggests a review (a plan published, the steps writte
 **The size.** Judge it on what the review reads: of a plan the brief, the notes and a priced plan's steps, of steps the steps, of a PR its diff, and of the final review the diffs it reads. A later review is sized over all it reads, as the first. Then:
 
 - *Small*: a rename or rewording only.
-- *Large*: a change to what an agent or a user does.
-- *Medium*: anything else.
+- *Large*: behaviour added, removed or deliberately changed, for an agent or a user. A fix, which makes behaviour do what it was already meant to, is not one.
+- *Medium*: anything else, such a fix included.
 
 Where what it reads holds more than one kind, the larger size wins.
 
