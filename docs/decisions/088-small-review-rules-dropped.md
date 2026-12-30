@@ -14,7 +14,7 @@ This amends [ADR 075](075-the-reviewer-ends-the-review-loop.md) and [ADR 076](07
 
 A run that plans, builds or gates a stage loads a lot of instruction text, much of it for branches it never takes. [The change that cuts it](https://github.com/eirkkr/fieldkit/issues/285) drops rules that cost more than they gave:
 
-- **Exact sizing** had an agent count lines, requirements and files, and read three thresholds, to pick one of three agents. What the change does is what decides how hard it is to review.
+- **Exact sizing** had an agent count changed lines, requirements and files against five limits to reach one of three sizes. What the change does is what decides how hard it is to review.
 - **Two ending texts** kept a decline apart from word that enough had run, for a record that [ADR 086](086-drop-the-stage-record.md) dropped. They needed a rule for choosing between them when the reviewer's word did not say.
 - **The `not confirmed` mark** existed for test locations the reviewer had not seen, which only a word to build sent with changes could produce.
 - **Building in the same message as changes** built from steps the reviewer had never read, which is what the stop after the steps is for.

@@ -116,7 +116,7 @@ A stage is the smallest part of a larger change that leaves the default branch g
     - A stage with `Steps ready` and no pull request gets `Steps ready` posted again, so an earlier word to build no longer stands.
     - A stage already at its gate gets the comment alone.
   - A `Changed by` comment newer than the newest `Steps approved to build` keeps the stage's pull request from opening. Before that stage is merged or a word to build it is taken, the reviewer is told of such a comment and asked, unless they have heard of it in the same session.
-- Two comments on the stage's issue mark the stop after its steps. `Steps ready` is the first line of the comment saying the steps are written and re-read. `Steps approved to build by @<login>.` is the reviewer's word to build, written by the agent on that word and matched on its first line. The newest of each from an `OWNER`, `MEMBER` or `COLLABORATOR` author governs, and a new `Steps ready` voids older approvals, not an ending of the reviews. It is also posted before an approved stage's steps are changed, so that no approval stands over changed steps.
+- Two comments on the stage's issue mark the stop after its steps. `Steps ready` is the first line of the comment saying the steps are written and re-read. `Steps approved to build by @<login>.` is the reviewer's word to build, written by the agent on that word and matched on its first line. The newest of each from an `OWNER`, `MEMBER` or `COLLABORATOR` author governs, and a new `Steps ready` voids older approvals, not an ending of the reviews. It is also posted before the reviewer's changes to an approved stage's steps are made, so that no approval stands over changed steps.
 
 ## Building a stage
 

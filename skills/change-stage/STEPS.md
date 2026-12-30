@@ -43,7 +43,7 @@ Suggest no review. A decline, if the same message made one, was posted first.
 1. Edit `## Steps` in the stage's issue. On an approved stage, post `Steps ready` before the edit as well as after it (step 3), so a run that dies in between leaves no approval standing over changed steps. A step with a commit on the stage's branch, here or on `origin`, stays as written: what has to change in its work is a new step after the last.
 2. Comment what changed and why.
 3. Post `Steps ready` again, which voids older approvals.
-4. Name where each step's tests go ("A stage's issue"), so that a later word to build confirms them. Close the stop by the first that matches, saying what has not been reviewed:
+4. Name where each step's tests go ("A stage's issue"), so that a later word to build confirms them. A word to build in the message: say it was not taken. Close the stop by the first that matches, saying what has not been reviewed:
    - `at steps` ending, or a step review the message asked for: suggest nothing.
    - Changes the reviewer asked for: suggest a review of the steps ("Review", "After a fix").
    - Steps written or corrected otherwise (`SKILL.md` step 4, "Posting the build notes" in `GATE.md`): name each review worth running, or say none is.
