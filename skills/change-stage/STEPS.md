@@ -16,7 +16,7 @@ A *fresh* agent is a subagent given only what is listed here, nothing from this 
    - anything a builder from the steps alone would have to guess.
 
    Ask it to rate each finding `BLOCKING` or `MINOR`, passing the definition's words ("Review", "Rating").
-2. Reproduce each finding, then triage it: fix it by editing `## Steps`; edit it into the later stage that will handle it, with a comment there saying so; list it as an issue to file; or reject it with the reason. "Review", "After a fix" says when a finding is left instead.
+2. Reproduce each finding, then triage it: fix it by editing `## Steps`; edit it into the later stage that will handle it, with a comment there saying so; list it as an issue to file; or reject it with the reason. A fix to a step with a commit on the stage's branch goes in a new step ("Changes to the steps" step 1). "Review", "After a fix" says when a finding is left instead.
 3. Comment the findings, ratings and outcomes on the stage's issue as `## Review findings` ("Review"), `No findings.` when there are none. A round that fixed anything then comments what changed and posts `Steps ready` again, which voids older approvals ("A stage's issue").
 4. Show the reviewer each finding with its outcome, and the counts of every round at this stop ("Review", "Counts"). Name where each step's tests go ("A stage's issue"). Look for an `at steps` ending ("What is said at a gate"): where one governs, suggest nothing. Otherwise close the stop as "Review", "When it is offered" says: suggest a review where "After a fix" gives one, named with its size, reason, agent and effort ("Sizing a suggestion" in `GATE.md`). Say what has not been reviewed. Stop.
 
@@ -39,6 +39,8 @@ Any clear yes to building, as above, save for a stage "The stop" in `GATE.md` ho
 Suggest no review. A decline, if the same message made one, was posted first.
 
 ## Changes to the steps
+
+An ending of the reviews that came with the message is posted first, by "A decline" step 1, unless it already has been.
 
 1. Edit `## Steps` in the stage's issue. On an approved stage, post `Steps ready` before the edit as well as after it (step 3), so a run that dies in between leaves no approval standing over changed steps. A step with a commit on the stage's branch, here or on `origin`, stays as written: what has to change in its work is a new step after the last.
 2. Comment what changed and why.
