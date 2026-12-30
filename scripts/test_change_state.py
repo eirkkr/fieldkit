@@ -53,10 +53,12 @@ CHANGE = 10
 BRIEF = "## Why\n\nBecause.\n\n## Stages\n\n1. One.\n2. Two.\n"
 
 
-def comment(body: str, minute: int = 0, *, by: str = "bot", association: str = "COLLABORATOR", hidden: bool = False) -> dict:
+def comment(
+    body: str, minute: int = 0, *, day: int = 1, by: str = "bot", association: str = "COLLABORATOR", hidden: bool = False
+) -> dict:
     return {
         "body": body,
-        "createdAt": f"2026-01-01T00:{minute:02}:00Z",
+        "createdAt": f"2026-01-{day:02}T00:{minute:02}:00Z",
         "authorAssociation": association,
         "author": {"login": by},
         "isMinimized": hidden,
@@ -103,6 +105,7 @@ class ChangeCase(unittest.TestCase):
     def issue(self, number: int, title: str, body: str = "") -> dict:
         record = {
             "number": number,
+            "createdAt": "2026-01-01T00:00:00Z",
             "title": title,
             "body": body,
             "state": "OPEN",
@@ -295,7 +298,7 @@ class AssignedStageTest(ChangeCase):
         self.pr(5, "feature/x")
         self.assertEqual(self.rows(), ["#11 stage 1: at its gate; branch feature/x; PR #5"])
 
-    def test_the_branch_is_the_first_code_span_under_its_heading(self) -> None:
+    def test_the_branch_is_read_from_under_its_heading_past_the_prose(self) -> None:
         stage = self.claimed()
         stage["body"] = "## Branch\n\n`feature/x`, cut from `origin/main`.\n\n## Notes\n\n`other`\n"
         self.assert_state("steps unfinished")
@@ -305,8 +308,8 @@ class ChangedFlagTest(ChangeCase):
     CHANGED = "Changed by stage 1.\n\nStep 2 moved."
 
     def row_for(self, *comments: dict) -> str:
-        self.stage(11, 1, assigned=True, comments=comments)
-        return self.rows()[0]
+        self.stage(11, 1, branch="feature/x", assigned=True, comments=comments)
+        return self.rows()[0].replace("; branch feature/x", "")
 
     def test_a_change_newer_than_the_word_to_build_is_flagged(self) -> None:
         row = self.row_for(comment(APPROVED, 1), comment(self.CHANGED, 2))
@@ -370,8 +373,8 @@ class UnreadableTest(ChangeCase):
 PLAN_NOTES = "## Build notes\nThrough the plan.\n"
 
 
-def notes(through: int, minute: int = 0, **kwargs: object) -> dict:
-    return comment(f"## Build notes\nThrough stage {through}.\n", minute, **kwargs)
+def notes(through: int, minute: int = 0, *, day: int = 3, **kwargs: object) -> dict:
+    return comment(f"## Build notes\nThrough stage {through}.\n", minute, day=day, **kwargs)
 
 
 class ChangeLineCase(ChangeCase):
@@ -440,7 +443,7 @@ class NotesTest(ChangeLineCase):
 
     def test_a_second_line_saying_more_is_still_read(self) -> None:
         self.merged_stage(11, 1, at=1)
-        self.change["comments"] = [comment("## Build notes\nThrough stage 1 (Stage 1 - Part 1, merged).\n")]
+        self.change["comments"] = [comment("## Build notes\nThrough stage 1 (Stage 1 - Part 1, merged).\n", day=3)]
         self.assertEqual(self.line("notes"), "Through stage 1; 1 showing; https://github.test/comment/0")
         self.assertEqual(self.line("owed"), "none")
 
@@ -479,7 +482,7 @@ class NotesUnreadableTest(ChangeCase):
     def test_notes_through_a_stage_with_no_merge_are_not_guessed_at(self) -> None:
         self.stage(11, 1)
         self.change["comments"] = [notes(1)]
-        self.assert_unreadable("stage 1, which has no merged pull request")
+        self.assert_unreadable("stage 1, which has no merged pull request from before them")
 
     def test_a_failed_permission_read_prints_nothing(self) -> None:
         self.change["comments"] = [comment("Plan approved.", by="owner", association="OWNER")]
@@ -541,6 +544,115 @@ class OnePullRequestTest(ChangeLineCase):
     def test_a_hidden_or_outside_steps_comment_names_no_branch(self) -> None:
         self.change["comments"] = [comment(self.STEPS, 1, hidden=True), comment(self.STEPS, 2, association="NONE")]
         self.assert_row("steps unfinished")
+
+
+class ReviewFindingsTest(ChangeLineCase):
+    """Each case a review of the script reproduced."""
+
+    def merged_stage(self, number: int, k: int, at: int, *, linked: bool = True) -> dict:
+        stage = self.stage(number, k, branch=f"feature/{k}")
+        stage.update(state="CLOSED", stateReason="COMPLETED")
+        self.pr(number + 100, f"feature/{k}", merged=at, closes=stage if linked else None)
+        return stage
+
+    def test_a_merge_github_has_not_linked_still_counts_and_is_owed(self) -> None:
+        self.merged_stage(11, 1, at=1, linked=False)
+        self.change["comments"] = [comment(PLAN_NOTES)]
+        self.assertEqual(self.rows(), ["#11 stage 1: merged; branch feature/1; PR #111"])
+        self.assertEqual(self.line("owed"), "#11 stage 1 (PR #111)")
+
+    def test_an_unlinked_merge_counts_before_github_closes_the_issue(self) -> None:
+        stage = self.merged_stage(11, 1, at=1, linked=False)
+        stage.update(state="OPEN", stateReason="", assignees=[{"login": "bot"}])
+        self.assertEqual(self.rows(), ["#11 stage 1: merged; branch feature/1; PR #111"])
+
+    def test_a_merge_older_than_the_stage_on_a_reused_branch_name_is_not_its_own(self) -> None:
+        stage = self.stage(11, 1, branch="feature/1")
+        stage["createdAt"] = "2026-01-05T00:00:00Z"
+        self.pr(111, "feature/1", merged=1)
+        self.assertEqual(self.rows(), ["#11 stage 1: free; branch feature/1"])
+
+    def test_a_stage_merged_again_does_not_hide_one_merged_between(self) -> None:
+        first = self.merged_stage(11, 1, at=1)
+        self.merged_stage(12, 2, at=2)
+        self.change["comments"] = [notes(1, day=2, minute=1)]
+        self.prs["https://github.test/pull/111"]["mergedAt"] = "2026-01-02T00:00:00Z"
+        self.pr(121, "feature/1", merged=3, closes=first)
+        self.assertEqual(self.line("owed"), "#12 stage 2 (PR #112), #11 stage 1 (PR #121)")
+
+    def test_notes_naming_a_stage_that_had_not_merged_when_posted_stop_the_run(self) -> None:
+        self.merged_stage(11, 1, at=1)
+        self.change["comments"] = [notes(1, day=1)]
+        result = self.run_script()
+        self.assertEqual((result.returncode, result.stdout), (1, ""), result.stderr)
+        self.assertIn("stage 1", result.stderr)
+
+    def test_a_blank_line_above_the_position_is_passed_over(self) -> None:
+        self.change["comments"] = [comment("## Build notes\n\nThrough the plan.\n", 1)]
+        self.assertEqual(self.line("notes"), "Through the plan; 1 showing; https://github.test/comment/1")
+
+    def test_one_pull_request_without_its_full_stop_is_still_one_row(self) -> None:
+        self.change["body"] = "## Stages\n\nOne pull request: the doc and the check.\n"
+        self.assertEqual(self.rows(), ["#10 change: free"])
+
+    def test_the_branch_is_not_the_one_it_was_cut_from(self) -> None:
+        stage = self.stage(11, 1, assigned=True)
+        stage["body"] = "## Branch\n\nCut from `main` and `origin/main`: `feature/x`.\n"
+        self.pr(5, "feature/x")
+        self.assertEqual(self.rows(), ["#11 stage 1: at its gate; branch feature/x; PR #5"])
+
+    def test_posted_steps_naming_no_branch_stop_the_run(self) -> None:
+        self.stage(11, 1, assigned=True, comments=(comment(STEPS_READY, 1),))
+        result = self.run_script()
+        self.assertEqual((result.returncode, result.stdout), (1, ""), result.stderr)
+        self.assertIn("names no branch", result.stderr)
+
+    def test_a_branch_deleted_on_origin_is_not_read_from_a_stale_ref(self) -> None:
+        self.stage(11, 1, branch="feature/x", assigned=True)
+        self.git("switch", "--quiet", "--create", "feature/x")
+        self.commit("feat: do it (1.1)")
+        self.git("push", "--quiet", "origin", "feature/x")
+        self.git("switch", "--quiet", "main")
+        self.git("branch", "--quiet", "--delete", "--force", "feature/x")
+        self.git("-C", str(self.root / "origin.git"), "branch", "--quiet", "--delete", "--force", "feature/x")
+        self.assertEqual(self.rows(), ["#11 stage 1: steps unfinished; branch feature/x"])
+
+    def test_a_clone_of_one_branch_still_sees_pushed_step_commits(self) -> None:
+        self.stage(11, 1, branch="feature/x", assigned=True)
+        self.git("switch", "--quiet", "--create", "feature/x")
+        self.commit("feat: do it (1.1)")
+        self.git("push", "--quiet", "origin", "feature/x")
+        self.git("switch", "--quiet", "main")
+        self.git("branch", "--quiet", "--delete", "--force", "feature/x")
+        self.git("update-ref", "-d", "refs/remotes/origin/feature/x")
+        self.git("config", "remote.origin.fetch", "+refs/heads/main:refs/remotes/origin/main")
+        self.assertEqual(self.rows(), ["#11 stage 1: building; branch feature/x"])
+
+
+class UntestedRuleTest(ChangeLineCase):
+    """Rules the script held that no case failed without."""
+
+    def test_the_newest_of_two_merges_names_the_stage(self) -> None:
+        stage = self.stage(11, 1)
+        stage.update(state="CLOSED", stateReason="COMPLETED")
+        self.pr(5, "feature/a", merged=1, closes=stage)
+        self.pr(6, "feature/b", merged=2, closes=stage)
+        self.change["comments"] = [comment(PLAN_NOTES)]
+        self.assertEqual(self.rows(), ["#11 stage 1: merged; PR #6"])
+        self.assertEqual(self.line("owed"), "#11 stage 1 (PR #6)")
+
+    def test_a_list_of_blockers_cut_short_is_not_taken_as_whole(self) -> None:
+        stage = self.stage(11, 1)
+        stage["blockedBy"] = {"nodes": [], "totalCount": 1}
+        result = self.run_script()
+        self.assertEqual((result.returncode, result.stdout), (1, ""), result.stderr)
+        self.assertIn("blockers", result.stderr)
+
+    def test_an_owner_and_a_member_are_heard(self) -> None:
+        for association in ("OWNER", "MEMBER"):
+            with self.subTest(association):
+                self.change["comments"] = [comment(PLAN_NOTES, 1, association=association)]
+                self.assertEqual(self.line("notes"), "Through the plan; 1 showing; https://github.test/comment/1")
 
 
 if __name__ == "__main__":
