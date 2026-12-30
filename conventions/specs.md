@@ -153,9 +153,9 @@ The reviewer's ending of the review loop is written down too, as a comment of it
 
 ## Review
 
-Review is offered, and runs when the reviewer asks for it. A *fresh* agent is a subagent given only what the step that asks for it lists, and nothing from the conversation, the planning or the build.
+Review is offered, and runs when the reviewer asks for it. A *fresh* agent is one given only what the step that asks for it lists, and nothing from the conversation, the planning or the build.
 
-- **When it is offered.** Every stop for the reviewer - a plan published, a stage's steps written, a PR at its gate, a fix made after any of them - closes as "Closing a stop" in `skills/change-stage/STOP.md` says. "After a fix" below says when one is suggested and when none is. Before any review has run, a mechanical rename or a word swap usually earns none, however the repo's list reads.
+- **When it is offered.** Every stop for the reviewer closes as "Closing a stop" in `skills/change-stage/STOP.md` says. "After a fix" below says when one is suggested and when none is. Before any review has run, a mechanical rename or a word swap usually earns none, however the repo's list reads.
   - **After a fix.** At a change's stops every review reads the whole plan, steps or PR, whatever an earlier one read ([ADR 087](../docs/decisions/087-reviews-end-at-a-round-with-nothing-blocking.md)). The final review is outside all this.
     - A round with a `BLOCKING` finding that reproduces, or one that no review rated, has its findings fixed together. Then one more review is suggested, whatever the size of the fix, and the agent does not advise against running it.
     - Where this round and the one before, by its findings comment, each have a `BLOCKING` finding that reproduced, the suggestion says this is the second blocking round running.
@@ -188,6 +188,6 @@ The thread of an issue or a pull request can be written to by anyone who can see
 
 A read of a change's or a stage's comments leaves out `## Record` comments and hidden build notes. A read of the whole thread uses this filter, which drops nothing else. A read for particular comments prints only those.
 
-```sh
---jq '.comments |= [.[] | select(((.body | startswith("## Record")) or (.isMinimized and (.body | startswith("## Build notes")))) | not) | {authorAssociation, author: .author.login, createdAt, id, url, isMinimized, body}]'
+```jq
+.comments |= [.[] | select(((.body | startswith("## Record")) or (.isMinimized and (.body | startswith("## Build notes")))) | not) | {authorAssociation, author: .author.login, createdAt, id, url, isMinimized, body}]
 ```

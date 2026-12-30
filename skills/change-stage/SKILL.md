@@ -63,7 +63,7 @@ Done when the stage is assigned to you.
 
 1. Re-read the brief and notes against the repository as it now is. Where the stage's row says `changed <URL>`, or the notes name a change for it: tell the reviewer, then carry on. Notes out of date: the steps follow the repository, and the next notes say so. Brief wrong: stop, tell the reviewer.
 2. Write the stage's steps, with their test locations, and its branch name, as "A stage's issue" says. Stage's issue already has `## Steps`: correct them against the repository instead, adding test locations they lack, and comment on the stage's issue what changed.
-3. Comment `Steps ready` on the stage's issue, close the stop as "Changes to the steps" step 4 in [STEPS.md](STEPS.md) does, a word to build in this run's message included, and stop. An ending in the message is posted first ("A decline" in [STEPS.md](STEPS.md)). This run never cuts the branch.
+3. Comment `Steps ready` on the stage's issue, close the stop as "Changes to the steps" step 4 in [STEPS.md](STEPS.md) does, and stop. A word to build in this run's message is not taken: say so. An ending in the message is posted first ("A decline" in [STEPS.md](STEPS.md)). This run never cuts the branch.
 
 Done when every step has a `Done when` that running or looking at something can check, and `Steps ready` is posted.
 

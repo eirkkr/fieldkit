@@ -1,6 +1,6 @@
 # A change's final review
 
-Reached from [SKILL.md](SKILL.md) when every stage of a change built in stages is closed. What its comment holds is in `conventions/specs.md`, "The final review". The change's and stages' comments are read as "Who an agent listens to" says.
+Reached when every stage of a change built in stages is closed: from [SKILL.md](SKILL.md), or from the last stage's approval. What its comment holds is in `conventions/specs.md`, "The final review". The change's and stages' comments are read as "Who an agent listens to" says.
 
 Brief's Not yet specified still holds work: tell the reviewer the change has stages left to plan, and stop.
 

@@ -4,7 +4,7 @@ Reached from [SKILL.md](SKILL.md) step 2: state 3, where `Steps ready` is posted
 
 A message that only started the run (`/change-stage <n>`), and an answer to "resume this stage?", are not the word to build. Nor is an approval, of the plan or of a stage's PR, or "carry on", which is the word to start a stage. A message that says to build this stage's steps (`build it`, `yes, build`) is, even when it started the run, but only for steps already posted: a run that writes or corrects them (`SKILL.md` step 4) takes no word to build.
 
-A word to build in the same message as changes to the steps is not taken, as the reviewer has not seen the steps as changed: make the changes ("Changes to the steps") and tell them it was not. Nor is one in the same message as a step review: run the review, post no word, and it comes in their next message. An ending that comes with changes or a step review is posted first ("A decline").
+A word to build in the same message as changes to the steps is not taken, as the reviewer has not seen the steps as changed: make the changes ("Changes to the steps") and tell them it was not. Nor is one in the same message as a step review: run the review, post no word, and it comes in their next message. An ending that comes with any other answer is posted first ("A decline").
 
 ## A step review
 
@@ -34,7 +34,7 @@ Any clear yes to building, as above, save for a stage that a posting earlier in 
 1. Comment `Steps approved to build by @<login>.` on the stage's issue, the login being the author of the change's `Plan approved.` comment.
 2. Put the session on the stage's branch as `SKILL.md` step 2, state 2 says, then go to step 5, matching the step numbers in `git log` subjects against the steps. Steps renumbered since the commits were made (a commit's step number names a step whose text differs from its subject): tell the reviewer, and stop.
 
-Suggest no review of the steps. An ending in the same message is posted first ("A decline").
+Suggest no review of the steps.
 
 ## Changes to the steps
 
@@ -43,6 +43,6 @@ An ending of the reviews that came with the message is posted first, by "A decli
 1. Edit `## Steps` in the stage's issue, a committed step staying as written ("A stage's issue"). On an approved stage, post `Steps ready` before the edit too, so a run that dies in between leaves no approval standing over changed steps.
 2. Comment what changed and why.
 3. Post `Steps ready` again, which voids older approvals.
-4. Name where each step's tests go, so that a later word to build confirms them. A word to build in the message: say it was not taken. Close the stop ("Closing a stop" in `STOP.md`). A step review the message asked for governs as an ending does, and is then run ("A step review"). The reviews that apply:
+4. Name where each step's tests go, so that a later word to build confirms them. A word to build in the message: say it was not taken. A step review the message asked for is run now, in place of closing the stop, and nothing else is suggested ("A step review"). Else close the stop ("Closing a stop" in `STOP.md`). The reviews that apply:
    - Changes the reviewer asked for: a review of the steps ("Review", "After a fix").
    - Steps written or corrected otherwise (`SKILL.md` step 4, "Posting the build notes" in `NOTES.md`): each worth running.

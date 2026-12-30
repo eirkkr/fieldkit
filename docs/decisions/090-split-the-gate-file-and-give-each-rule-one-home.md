@@ -4,7 +4,7 @@
 
 The `change-stage` skill's gate file is three files. `GATE.md` holds the answers a reviewer gives about a stage at its gate or about a finding. `STOP.md` holds what every stop may need: how a stop closes, what an ending sent with another ask does, sizing a suggested review, and editing or hiding a comment. `NOTES.md` holds the posting of build notes that follows a merge.
 
-Each rule of the change skills and `conventions/specs.md` is written in one place, and other places cite it. The convention says what a thing must contain, and a skill says who does what and when. A rule every change run needs, and no one skill owns, such as the filter for reading a change's issue, is in the convention.
+Each rule of the change skills and `conventions/specs.md` is written in one place, and other places cite it. A few stay in two, where a run can reach one without the other. The convention says what a thing must contain, and a skill says who does what and when. A rule every change run needs, and no one skill owns, such as the filter for reading a change's issue, is in the convention.
 
 `KIT.md` keeps its own copies of the rules a session must have before any skill loads.
 
@@ -24,5 +24,5 @@ Rejected:
 
 - A change run loads less, most at the stops that are not gates. The figures are on [stage 5's issue](https://github.com/eirkkr/fieldkit/issues/291).
 - A skill now relies on the run having read `specs.md` for a definition or a filter it no longer repeats.
-- `specs.md` cites two skill files, for what happens to a later stage after a merge and for how the final review is run.
+- `specs.md` cites three skill files: for how a stop closes, what happens to a later stage after a merge, and how the final review is run.
 - `just lint` checks that each cited heading exists. It does not check a citation by step or state number, or that a rule is written only once.
