@@ -18,7 +18,7 @@ A *fresh* agent is a subagent given only what is listed here, nothing from this 
    Ask it to rate each finding `BLOCKING` or `MINOR`, passing the definition's words ("Review", "Rating").
 2. Reproduce each finding, then triage it: fix it by editing `## Steps`; edit it into the later stage that will handle it, with a comment there saying so; list it as an issue to file; or reject it with the reason. "Review", "After a fix" says when a finding is left instead.
 3. Comment the findings, ratings and outcomes on the stage's issue as `## Review findings` ("Review"), `No findings.` when there are none. A round that fixed anything then comments what changed and posts `Steps ready` again, which voids older approvals ("A stage's issue").
-4. Show the reviewer each finding with its outcome, and the counts of every round at this stop ("Review", "Counts"). Remove each `not confirmed` from `## Steps` and name where each step's tests go ("A stage's issue"). Look for an `at steps` ending ("What is said at a gate"): where one governs, suggest nothing. Otherwise close the stop as "Review", "When it is offered" says: suggest a review where "After a fix" gives one, named with its size, reason, agent and effort ("Sizing a suggestion" in `GATE.md`). Say what has not been reviewed. Stop.
+4. Show the reviewer each finding with its outcome, and the counts of every round at this stop ("Review", "Counts"). Name where each step's tests go ("A stage's issue"). Look for an `at steps` ending ("What is said at a gate"): where one governs, suggest nothing. Otherwise close the stop as "Review", "When it is offered" says: suggest a review where "After a fix" gives one, named with its size, reason, agent and effort ("Sizing a suggestion" in `GATE.md`). Say what has not been reviewed. Stop.
 
 Done when every finding has an outcome, the round has its comment and the reviewer has the counts.
 
@@ -40,10 +40,10 @@ Suggest no review. A decline, if the same message made one, was posted first.
 
 ## Changes to the steps
 
-1. Edit `## Steps` in the stage's issue. Word to build in the same message, and posted by this run: the reviewer has not seen a new or changed test location their message did not name, so write `not confirmed` beside each such one (`SKILL.md` step 5). One they named themselves is confirmed.
+1. Edit `## Steps` in the stage's issue.
 2. Comment what changed and why.
 3. Post `Steps ready` again, which voids older approvals.
-4. Where this run will post no word to build (step 1), remove each `not confirmed` from `## Steps` and name where each step's tests go ("A stage's issue"), so that a later word to build confirms them. Close the stop by the first that matches, saying what has not been reviewed:
+4. Where this run will post no word to build, name where each step's tests go ("A stage's issue"), so that a later word to build confirms them. Close the stop by the first that matches, saying what has not been reviewed:
    - `at steps` ending, a word to build this run posts, or a step review the message asked for: suggest nothing.
    - Changes the reviewer asked for: suggest a review of the steps ("Review", "After a fix").
    - Steps written or corrected otherwise (`SKILL.md` step 4, "Posting the build notes" in `GATE.md`): name each review worth running, or say none is.
