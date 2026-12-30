@@ -54,3 +54,5 @@ Rejected:
 | Approved change found to delete the wrong file | Hold the merge and ask |
 
 > Amended by [087](087-reviews-end-at-a-round-with-nothing-blocking.md): at a change's stops, the findings of a review round with nothing blocking are not fixed, unless the reviewer names one.
+>
+> Amended by [090](090-split-the-gate-file-and-give-each-rule-one-home.md): `conventions/specs.md` no longer restates which findings are fixed, wait or are filed. `KIT.md` ("Findings") holds that, and `specs.md` what the findings comment says.

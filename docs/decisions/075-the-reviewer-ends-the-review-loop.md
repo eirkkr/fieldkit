@@ -47,3 +47,5 @@ Why the choices above:
 > Amended by [087](087-reviews-end-at-a-round-with-nothing-blocking.md): the reviews also end on their own, at the first round with nothing blocking.
 >
 > Amended by [088](088-small-review-rules-dropped.md): the endings have one text, `Review ended by the reviewer at <stop>.`, with the older forms still counting. The Review line reads `Not run.` or `Run.` and then `Ended by the reviewer.`, with no round count, and a review's size follows the kind of change it reads.
+>
+> Amended by [090](090-split-the-gate-file-and-give-each-rule-one-home.md): "Sizing a suggestion" is in `skills/change-stage/STOP.md`, with how a stop closes and what an ending sent with another ask does. `conventions/specs.md` keeps what an ending covers and how it is written.

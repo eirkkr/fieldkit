@@ -37,3 +37,5 @@ Why the choices above:
 > Amended by [082](082-notes-follow-every-merge.md): a word to build for a stage a merge has changed is not taken in the run that finds the change, and a later session that has not told the reviewer of it names it and asks before taking one.
 >
 > Amended by [088](088-small-review-rules-dropped.md): the ending at the steps stop is `Review ended by the reviewer at steps.`. A word to build that comes with changes to the steps is not taken, and `Steps ready` is also posted before the reviewer's changes to an approved stage's steps are made.
+>
+> Amended by [090](090-split-the-gate-file-and-give-each-rule-one-home.md): what is and is not the word to build is in `skills/change-stage/STEPS.md`, and `conventions/specs.md` keeps the two marks that record the stop and what an ending there covers.

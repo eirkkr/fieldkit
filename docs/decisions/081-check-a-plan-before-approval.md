@@ -22,3 +22,5 @@ Rejected:
 
 - Drafting a plan takes longer, and may need data or access the agent does not have. What it cannot settle is named under **Least sure of**.
 - No automated test checks that an agent follows these rules.
+
+> Amended by [090](090-split-the-gate-file-and-give-each-rule-one-home.md): what a plan review asks, the state walk included, is in `skills/change-plan/ANSWER.md`. `conventions/specs.md` keeps the rules on claims and assumptions.

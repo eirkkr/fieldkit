@@ -28,3 +28,5 @@ Rejected:
 - No automated test checks that an agent follows these rules.
 
 > Amended by [086](086-drop-the-stage-record.md): there is no record, so posting the build notes writes none.
+>
+> Amended by [090](090-split-the-gate-file-and-give-each-rule-one-home.md): the procedure is in `skills/change-stage/NOTES.md`, which also says when a posting follows a merge and what a merge does to a later stage. `conventions/specs.md` keeps what the notes contain.
