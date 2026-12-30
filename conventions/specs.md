@@ -141,7 +141,7 @@ The PR body is the reviewer's page, and holds only what needs them. Write and re
 - **Waiting on you** - each finding waiting for the reviewer, a proposed issue included, with what is proposed and why, until it is answered. Left out when none waits. Before the PR is open, they are listed in a comment on the stage's issue, or the change's.
 - **Yours to overturn** - choices the agent made between real alternatives, or one line saying there were none.
 - **Try it** - one thing to do by hand and what a good result looks like, saying whether the agent was able to do it itself. Copy the steps and the expected result from the repo's manual-testing guide, where it has one.
-- **Review** - `Review: Not run.` or `Review: <n> round(s) run.`, written with the letters `(s)` as shown. Once the reviewer has ended the loop, the same line continues with `Ended by the reviewer (declined).` or `Ended by the reviewer (no more needed).` Whoever rewrites the line derives it again from the comments, the count from the findings comments and the ending from the newest ending comment, and does not copy the old line.
+- **Review** - `Review: Not run.` or `Review: Run.`, the second once the PR has a `## Review findings` comment from an `OWNER`, `MEMBER` or `COLLABORATOR` author. Once it has an ending comment from such an author ("What is said at a gate"), the same line continues with `Ended by the reviewer.` Whoever rewrites the line derives it again from the comments and does not copy the old line.
 
 Every other command in the body was run as written. The body closes the stage's issue, or for a change of one pull request, the change's.
 

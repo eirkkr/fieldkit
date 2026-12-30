@@ -55,7 +55,7 @@ The reviewer declines the suggested reviews, or says no more is needed ("Review"
 2. Rewrite the PR body's Review line from the comments ("The PR body").
 3. Suggest no review. Say what has not been reviewed, and stop.
 
-Done when the ending is a comment on the PR and the Review line carries it. A run that dies after step 1 is repaired by the next rewrite of the line, which recounts from the comments.
+Done when the ending is a comment on the PR and the Review line carries it. A run that dies after step 1 is repaired by the next rewrite of the line, which reads the comments again.
 
 ## Approved
 
