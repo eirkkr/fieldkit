@@ -4,6 +4,12 @@ Reached from [SKILL.md](SKILL.md) once a plan is published and the reviewer has 
 
 Find the plan first: the issue named, else the open `change` issue with no approval comment (`gh issue list --label change --state open`). Several: ask.
 
+Read a change's issue, this one or another, only filtered, dropping `## Record` comments and hidden build notes:
+
+```sh
+gh issue view <n> --json title,body,comments,subIssues --jq '.comments |= [.[] | select(((.body | startswith("## Record")) or (.isMinimized and (.body | startswith("## Build notes")))) | not) | {authorAssociation, author: .author.login, createdAt, id, url, isMinimized, body}]'
+```
+
 One message can do several of these. Take them in this order:
 
 1. An ending of the reviews: "A review ended" step 1.

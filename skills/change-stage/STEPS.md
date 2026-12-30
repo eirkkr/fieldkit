@@ -1,6 +1,6 @@
 # The reviewer's answer at the steps stop
 
-Reached from [SKILL.md](SKILL.md) step 2, state 3: the stage's steps are written and re-read, `Steps ready` is posted on the stage's issue, and the reviewer has not yet said to build. It is also reached from states 1 and 2, an approved stage with no pull request, when the message asks for changes to the steps ("Changes to the steps"). Forms are in `conventions/specs.md`, under the headings named. The reviewer's answer is one of four, or none of them: a message that is none says the stage is waiting for their word, and stops, as `SKILL.md` step 2 gives for a waiting stage.
+Reached from [SKILL.md](SKILL.md) step 2, state 3: the stage's steps are written and re-read, `Steps ready` is posted on the stage's issue, and the reviewer has not yet said to build. It is also reached from states 1 and 2, an approved stage with no pull request, when the message asks for changes to the steps ("Changes to the steps"). Forms are in `conventions/specs.md`, under the headings named. Every read of the stage's comments is filtered as `SKILL.md` step 1.2 does. The reviewer's answer is one of four, or none of them: a message that is none says the stage is waiting for their word, and stops, as `SKILL.md` step 2 gives for a waiting stage.
 
 A message that only started the run (`/change-stage <n>`) and an answer to "resume this stage?" are not the word to build. Nor is "carry on", which is the word to start a stage. A message that says to build this stage's steps (`build it`, `yes, build`) is, even when it started the run, but only for steps already posted: a run that writes or corrects them (`SKILL.md` step 4) takes no word to build.
 
@@ -31,7 +31,7 @@ The reviewer declines the suggested review of the steps, or says no more is need
 
 ## The word to build
 
-Any clear yes to building, as above, save for a stage "The stop" in `GATE.md` holds. First read the stage's comments: a `Changed by` one from an `OWNER`, `MEMBER` or `COLLABORATOR` author, newer than the newest `Steps approved to build` (any, where there is none), that the reviewer has not been told of in this session: name it, ask whether to build the steps as they stand, and post no approval before a yes.
+Any clear yes to building, as above, save for a stage "The stop" in `GATE.md` holds. First run the state script again (`SKILL.md` step 1.4). Where the stage's row says `changed <URL>` for a comment the reviewer has not been told of in this session: name it, ask whether to build the steps as they stand, and post no approval before a yes.
 
 1. Comment on the stage's issue `Steps approved to build by @<login>.`, the login being the author of the change's `Plan approved.` comment.
 2. Put the session on the stage's branch as `SKILL.md` step 2, state 2 says, then go to step 5, matching the step numbers in `git log` subjects against the steps as state 1 does. Steps renumbered since the commits were made (a commit's step number names a step whose text differs from the commit's subject): tell the reviewer, and stop.

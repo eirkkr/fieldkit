@@ -1,6 +1,6 @@
 # A change's final review
 
-Reached from [SKILL.md](SKILL.md) when every stage of a change built in stages is closed. Rules are in `conventions/specs.md`, "The final review". A *fresh* agent is a subagent given only what a step lists, nothing from this conversation.
+Reached from [SKILL.md](SKILL.md) when every stage of a change built in stages is closed. Rules are in `conventions/specs.md`, "The final review". Every read of the change's or a stage's comments is filtered as `SKILL.md` step 1.2 does. A *fresh* agent is a subagent given only what a step lists, nothing from this conversation.
 
 Brief's Not yet specified still holds work: tell the reviewer, and stop; the change has stages left to plan.
 

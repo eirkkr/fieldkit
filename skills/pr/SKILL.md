@@ -20,11 +20,11 @@ Reaching this skill means opening the PR is approved (user typed `/pr`, caller a
 
      ```sh
      gh api --paginate 'repos/{owner}/{repo}/issues/<n>/sub_issues' -q '.[] | select(.state == "open" and ((.body // "") | contains("<branch>"))) | {number, body}'
-     gh issue view <n> --json comments -q '.comments[] | select((.isMinimized | not) and (.body | contains("## Branch")) and (.body | contains("<branch>"))) | {authorAssociation, body}'
+     gh issue view <n> --json comments -q '.comments[] | select((.isMinimized | not) and (.body | startswith("## Record") | not) and (.body | contains("## Branch")) and (.body | contains("<branch>"))) | {authorAssociation, body}'
      ```
 
      The match also gives the number the body closes: the stage's issue, or else `<n>`.
-   - Body: 1-3 bullet summary points plus a test plan checklist, naming each unrelated fix and listing each waiting finding under **Waiting on you** (`KIT.md`, "Findings"). A change's pull request takes the body `conventions/specs.md`, "The PR body", gives instead, written against the brief, the steps and the unhidden comments on their issues, and `mattpocock-skills:pr` is not used for it.
+   - Body: 1-3 bullet summary points plus a test plan checklist, naming each unrelated fix and listing each waiting finding under **Waiting on you** (`KIT.md`, "Findings"). A change's pull request takes the body `conventions/specs.md`, "The PR body", gives instead, written against the brief, the steps and the unhidden comments on their issues, records aside (`gh issue view <n> --json body,comments --jq '.comments |= [.[] | select((.isMinimized or (.body | startswith("## Record"))) | not) | {authorAssociation, body}]'`), and `mattpocock-skills:pr` is not used for it.
    - `Closes #X` for each issue merging finishes. Read `conventions/git.md`'s `Closes #X` rule first: confirm every number is an issue. No number in hand: no such line.
    - Both are published verbatim, every line written for a reader who never saw this conversation, saying what the change is. Notes to yourself and accounts of what was left out stay in the conversation, waiting findings aside.
 6. **Open it:** `gh pr create` against the default branch (`gh repo view --json defaultBranchRef -q .defaultBranchRef.name`), title and body verbatim; body via `--body-file` or heredoc, keeping formatting.
