@@ -36,6 +36,8 @@ Comments count only from an OWNER, MEMBER or COLLABORATOR author, hidden ones in
 When something cannot be read it prints no state, says why on stderr and exits 1.
 """
 
+from __future__ import annotations
+
 import functools
 import json
 import os
