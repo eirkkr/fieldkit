@@ -8,8 +8,12 @@ A stop is where a run ends its turn for the reviewer: a plan published or awaiti
 
 1. Say what has not been reviewed.
 2. Look for this stop's newest ending comment ("What is said at a gate"). Where one governs, suggest nothing.
-3. Else name each review that applies, with its size, a reason drawn from what changed, and the agent and effort proposed ("Sizing a suggestion"), either of which the reviewer may change before it runs; or say in one line that none is. The step that cites this says which apply; where it does not, "After a fix" does.
+3. Else name each review that applies, with its size, a reason drawn from what changed, and the agent and effort proposed ("Sizing a suggestion"); or say in one line that none is. The step that cites this says which apply; where it does not, "After a fix" does.
 4. Stop.
+
+## An ending with another ask
+
+An ending that comes with something else is recorded first, and the rest of the message is then acted on as it would be alone: a change asked for is a send-back, an approval is approval, a review asked for still runs. None of them suggests another review. Nor do the edits an approval itself brings, such as data confirming an assumption or a record of what the gate decided.
 
 ## Sizing a suggestion
 

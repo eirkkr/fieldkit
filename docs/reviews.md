@@ -1,6 +1,6 @@
 # Reviews
 
-Reviews to offer on this repo's plans, stage steps and PRs; `conventions/specs.md`'s "Review" covers when, what a review reads and how findings are handled; the skills size and run a review.
+Reviews to offer on this repo's plans, stage steps and PRs; `conventions/specs.md`'s "Review" covers when, which review and how findings are rated and handled; the skills say what each review reads, and size and run it.
 
 | Skill or agent | When to offer |
 | --- | --- |

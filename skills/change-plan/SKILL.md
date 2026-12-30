@@ -47,7 +47,7 @@ Done when every section of the brief is filled or says it is empty, every requir
 
 1. File the issue with the `change` label (create the label if the repo lacks it), and `--blocked-by <n>` for a change it waits on.
 2. Post the notes as its first comment.
-3. Plan priced to decide: create each stage in order as a sub-issue (`gh issue create --parent <n>`), titled and filled as "A stage's issue" gives it, with its steps; mark one blocked (`gh issue edit <stage> --add-blocked-by <other>`) where it cannot be built without the other.
+3. Plan priced to decide: create each stage in order as a sub-issue (`gh issue create --parent <n>`), titled and filled as "A stage's issue" gives it, with its steps; mark one blocked (`gh issue edit <stage> --add-blocked-by <other>`) where "A stage's issue" calls for it.
 4. Show the reviewer the brief as published and the issue's URL.
 5. Close the stop ("Closing a stop" in `skills/change-stage/STOP.md`): each review of the plan worth running ("Review") applies.
 
