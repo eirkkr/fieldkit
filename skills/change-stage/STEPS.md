@@ -31,7 +31,7 @@ The reviewer declines the suggested review of the steps, or says no more is need
 
 ## The word to build
 
-Any clear yes to building, as above, save for a stage "The stop" in `GATE.md` holds. First check the stage's row (`SKILL.md` step 1.4): it says `changed <URL>` for a comment the reviewer has not been told of in this session: name it, ask whether to build the steps as they stand, and post no approval before a yes.
+Any clear yes to building, as above, save for a stage "The stop" in `GATE.md` holds. First run the state script again (`SKILL.md` step 1.4). Where the stage's row says `changed <URL>` for a comment the reviewer has not been told of in this session: name it, ask whether to build the steps as they stand, and post no approval before a yes.
 
 1. Comment on the stage's issue `Steps approved to build by @<login>.`, the login being the author of the change's `Plan approved.` comment.
 2. Put the session on the stage's branch as `SKILL.md` step 2, state 2 says, then go to step 5, matching the step numbers in `git log` subjects against the steps as state 1 does. Steps renumbered since the commits were made (a commit's step number names a step whose text differs from the commit's subject): tell the reviewer, and stop.

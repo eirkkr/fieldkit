@@ -46,9 +46,9 @@ A stop below that reports a stage waiting closes as "Review", "When it is offere
 - Stage at its gate with a finding waiting (under **Waiting on you** in its PR body), and a bare yes as above that answers no question naming one action: it is not approval. Ask what it means, naming the findings, and stop.
 - Stage at its gate, reviewer's message approves it, sends it back, asks for a review, ends the review or answers a waiting finding: [GATE.md](GATE.md).
 - Stage at its gate, message does none of those: say it is waiting, stop.
-- Stage with no PR yet, message answers a finding listed as waiting on its issue: [GATE.md](GATE.md), "A finding answered".
+- Stage with no PR yet, message answers a finding listed as waiting on its issue (to find it, read each claimed stage with no PR): [GATE.md](GATE.md), "A finding answered".
 - Stage assigned, no open PR, by its row:
-  1. `building`: ask the reviewer whether to resume it. On yes, put the session on its branch: `ExitWorktree` `keep` if it entered a worktree, then `EnterWorktree` `path` the branch's worktree (`git worktree list` shows it); with none, run the script as in 4.4.2 with `--existing <branch>` in place of the type and description, and enter the path as in 4.4.3. Then go to step 5, matching the step numbers in `git log` subjects against its steps. A message asking for changes to the steps goes to [STEPS.md](STEPS.md), "Changes to the steps", in place of that question.
+  1. `building`: ask the reviewer whether to resume it. On yes, put the session on its branch: `ExitWorktree` `keep` if it entered a worktree, then `EnterWorktree` `path` the branch's worktree (`git worktree list` shows it); with none, run the worktree script as in 4.4.2 with `--existing <branch>` in place of the type and description, and enter the path as in 4.4.3. Then go to step 5, matching the step numbers in `git log` subjects against its steps. A message asking for changes to the steps goes to [STEPS.md](STEPS.md), "Changes to the steps", in place of that question.
   2. `approved to build`: put the session on the branch as in 1's "On yes", making the branch as 4.4 does when it does not exist, then go to step 5. A message asking for changes to the steps goes to [STEPS.md](STEPS.md), "Changes to the steps", instead, and nothing is built.
   3. `waiting for the word to build`: [STEPS.md](STEPS.md).
   4. `steps unfinished`: step 4, which stops at its 4.3.
@@ -57,13 +57,13 @@ A stop below that reports a stage waiting closes as "Review", "When it is offere
 
 ## 3. Claim a stage
 
-Take the stage named, else the first row that reads `free` (rows are in the brief's order). A named stage whose row reads anything else is reported to the reviewer, not claimed. Claim it: `gh issue edit <stage> --add-assignee @me`.
+Take the stage named, else the first in the brief's order whose row reads `free`. A named stage whose row reads anything else is reported to the reviewer, not claimed. Claim it: `gh issue edit <stage> --add-assignee @me`.
 
 Done when the stage is assigned to you.
 
 ## 4. Plan it
 
-1. Re-read the brief and notes against the repository as it now is ("A stage's issue"). The stage's row says `changed <URL>`, or the notes name a change for it: tell the reviewer, then carry on. Brief wrong: stop, tell the reviewer.
+1. Re-read the brief and notes against the repository as it now is ("A stage's issue"). Where the stage's row says `changed <URL>`, or the notes name a change for it: tell the reviewer, then carry on. Brief wrong: stop, tell the reviewer.
 2. Write the stage's steps and its branch name where "A stage's issue" puts them, each step naming where its tests go as that section says. Stage's issue already has `## Steps`: correct them against the repository instead, adding test locations they lack, and comment on the stage's issue what changed.
 3. Post `Steps ready` as a comment on the stage's issue, close the stop as "Changes to the steps" step 4 in [STEPS.md](STEPS.md) does, and stop. A word to build in this run's message is not taken, and the reviewer is told so: they have not seen the steps. An ending in it is posted first ("A decline" in [STEPS.md](STEPS.md)). The branch is cut only on the reviewer's word to build (state 2, [STEPS.md](STEPS.md)), never in this run.
 
@@ -95,7 +95,7 @@ Done when every step has a commit, its `Done when` checked, and the repo's full 
 
 ## 6. Open the PR, and stop
 
-First run the script again (step 1.4). The stage's row says `changed <URL>`: a merged stage has changed this one since its steps were approved: stop, tell the reviewer, and open no pull request.
+First run the state script again (step 1.4). Where the stage's row says `changed <URL>`, a merged stage has changed this one since its steps were approved: stop, tell the reviewer, and open no pull request.
 
 1. Open through the `pr` skill, body as "The PR body" gives it, with `Review: Not run.`
 2. `gh pr checks --watch`; fix a red check.
