@@ -51,11 +51,11 @@ Done when the finding is off the list, and its round's comment gives what became
 
 The reviewer declines the suggested reviews, or says no more is needed ("Review"). With another ask in the same message, do steps 1 and 2, then that other outcome, and skip step 3: nothing is suggested, and a review the reviewer asked for still runs, as "A review asked for".
 
-1. Comment the ending on the PR, in the form and with the choice of text "What is said at a gate" gives.
+1. Comment the ending on the PR, in the form "What is said at a gate" gives.
 2. Rewrite the PR body's Review line from the comments ("The PR body").
 3. Suggest no review. Say what has not been reviewed, and stop.
 
-Done when the ending is a comment on the PR and the Review line carries it. A run that dies after step 1 is repaired by the next rewrite of the line, which recounts from the comments.
+Done when the ending is a comment on the PR and the Review line carries it. A run that dies after step 1 is repaired by the next rewrite of the line, which reads the comments again.
 
 ## Approved
 
@@ -105,13 +105,13 @@ A refusal that skips step 5, or a write refused in step 5: tell the reviewer wha
 
 Applies to every stop that suggests a review (a plan published, the steps written, a PR at its gate or just opened, a fix made, the final review's offer), not only to an answer at a gate. A suggestion names the review, its size, its reason, and the agent and effort proposed, so the reviewer can change either before it runs. A review the reviewer asks for that no suggestion proposed is sized the same way.
 
-**The size.** Count every review over all it reads, a later one as the first: of a plan the brief, the notes and a priced plan's steps, of steps the steps, of a PR its diff, and of the final review the diffs it reads, summed. For requirements, count the brief's for a plan, the stage's for steps or a PR, and the change's for the final review; a PR with no stage counts the change's if it has them, else none. Then:
+**The size.** Judge it on what the review reads: of a plan the brief, the notes and a priced plan's steps, of steps the steps, of a PR its diff, and of the final review the diffs it reads. A later review is sized over all it reads, as the first. Then:
 
-- *Small*: at most 50 changed lines, at most two requirements, and no choices beyond a rename or a rewording.
-- *Large*: over 300 changed lines, or five or more requirements, or three or more files that change what an agent does (skill files, hooks, and the instruction docs an agent loads: `KIT.md`, `CLAUDE.md` and `conventions/`).
-- *Medium*: anything else.
+- *Small*: a rename or rewording only.
+- *Large*: behaviour added, removed or deliberately changed, for an agent or a user. A fix, which makes behaviour do what it was already meant to, is not one.
+- *Medium*: anything else, such a fix included.
 
-Where the signals disagree, the larger size wins.
+Where what it reads holds more than one kind, the larger size wins.
 
 **The agent and effort.**
 

@@ -91,3 +91,4 @@ Lightweight architecture decision records (ADRs) for non-obvious design choices.
 | 085 | [Lint checks what instructions cite, not their size](085-lint-checks-citations-not-size.md) | Accepted |
 | 086 | [The per-stage record is dropped](086-drop-the-stage-record.md) | Accepted |
 | 087 | [Reviews end at the first round with nothing blocking](087-reviews-end-at-a-round-with-nothing-blocking.md) | Accepted |
+| 088 | [Five small review rules are simpler](088-small-review-rules-dropped.md) | Accepted |

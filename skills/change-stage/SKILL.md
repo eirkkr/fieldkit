@@ -41,8 +41,8 @@ A stop below that reports a stage waiting closes as "Review", "When it is offere
 - Stage at its gate, message does none of those: say it is waiting, stop.
 - Stage with no PR yet, message answers a finding listed as waiting on its issue: [GATE.md](GATE.md), "A finding answered".
 - Stage assigned, no open PR: `git fetch origin`, then read its state, in this order.
-  1. A commit on `<branch>` or `origin/<branch>` carries one of its step numbers, and no `Steps ready` comment is newer than the newest `Steps approved to build` (no approval counts as older than any `Steps ready`): ask the reviewer whether to resume it. On yes, put the session on its branch: `ExitWorktree` `keep` if it entered a worktree, then `EnterWorktree` `path` the branch's worktree (`git worktree list` shows it); with none, run the script as in 4.4.2 with `--existing <branch>` in place of the type and description, and enter the path as in 4.4.3. Then go to step 5, matching the step numbers in `git log` subjects against its steps.
-  2. Else a `Steps approved to build` comment is newer than the newest `Steps ready`: put the session on the branch as in 1's "On yes", making the branch as 4.4 does when it does not exist, then go to step 5.
+  1. A commit on `<branch>` or `origin/<branch>` carries one of its step numbers, and no `Steps ready` comment is newer than the newest `Steps approved to build` (no approval counts as older than any `Steps ready`): ask the reviewer whether to resume it. On yes, put the session on its branch: `ExitWorktree` `keep` if it entered a worktree, then `EnterWorktree` `path` the branch's worktree (`git worktree list` shows it); with none, run the script as in 4.4.2 with `--existing <branch>` in place of the type and description, and enter the path as in 4.4.3. Then go to step 5, matching the step numbers in `git log` subjects against its steps. A message asking for changes to the steps goes to [STEPS.md](STEPS.md), "Changes to the steps", in place of that question.
+  2. Else a `Steps approved to build` comment is newer than the newest `Steps ready`: put the session on the branch as in 1's "On yes", making the branch as 4.4 does when it does not exist, then go to step 5. A message asking for changes to the steps goes to [STEPS.md](STEPS.md), "Changes to the steps", instead, and nothing is built.
   3. Else a `Steps ready` comment exists: the stage is waiting for the reviewer's word to build. [STEPS.md](STEPS.md).
   4. Else its steps are unfinished: step 4, which stops at its 4.3.
 - Change built in stages, every stage closed: [FINAL-REVIEW.md](FINAL-REVIEW.md).
@@ -77,7 +77,7 @@ One step, one commit, through the `push` skill, with the subject and body "Build
 
 A step naming test locations, `mattpocock-skills:tdd` installed: build it through that skill at those locations. The word to build confirmed them, so ask nothing more.
 
-- Location the reviewer neither saw nor named is not confirmed: one marked `not confirmed` in `## Steps` ([STEPS.md](STEPS.md), "Changes to the steps"), or a further one the build finds the step needs. That whole step takes its `Done when` as its check instead, named under **Changed from the plan**. Tests already written at confirmed locations stay.
+- A further location the build finds a step needs is one the reviewer has not seen: that whole step takes its `Done when` as its check instead, named under **Changed from the plan**. Tests already written at confirmed locations stay.
 - No location, or no plugin: `Done when` is the check. No departure, so not listed.
 
 One commit per step through `push` either way, and every `Done when` is still checked.
