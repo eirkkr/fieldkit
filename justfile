@@ -27,7 +27,7 @@ ci:
     @"{{ justfile_directory() }}/scripts/ci.sh"
 
 # Run the tests of the kit's scripts and hooks; the Test workflow runs it when started.
-test: test-new-worktree test-worktree-edit-hook test-merge-message-hook test-install-guard test-register-hooks test-check-pr-title test-citations
+test: test-new-worktree test-worktree-edit-hook test-merge-message-hook test-install-guard test-register-hooks test-check-pr-title test-citations test-change-state
 
 # Lint markdown and shell scripts, check that every file and heading the instructions cite exists, and that every registered PreToolUse hook is named in the docs.
 lint: rumdl check-shell check-citations check-hooks-documented
@@ -73,6 +73,12 @@ test-citations:
     #!/usr/bin/env bash
     set -euo pipefail
     uv run python "{{ justfile_directory() }}/scripts/test_check_citations.py" 2>&1 | sed 's/^/test-citations: /'
+
+# Test the script that says where a change stands, against a fake gh and throwaway repos.
+test-change-state:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    uv run python "{{ justfile_directory() }}/scripts/test_change_state.py" 2>&1 | sed 's/^/test-change-state: /'
 
 # Lint all markdown.
 rumdl:
