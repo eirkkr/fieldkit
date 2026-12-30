@@ -34,7 +34,7 @@ Done when each of these holds, or the reviewer has been told which does not and 
 - it gives a row for each stage the brief lists;
 - its `owed` line reads `none`.
 
-Before the last check ends the run: where every other check holds, and either the last does not or more than one build notes comment is showing, run "Posting the build notes" ([GATE.md](GATE.md)), then run the script again. Still owed: the run ends. More than one still showing (a hide refused): neither ends the run nor repeats the section. "The stop" in `GATE.md`, where set, holds through the steps below.
+Before the last check ends the run: where every other check holds, and either the last does not or more than one build notes comment is showing, run "Posting the build notes" ([NOTES.md](NOTES.md)), then run the script again. Still owed: the run ends. More than one still showing (a hide refused): neither ends the run nor repeats the section. Where that posting set "The stop" in `NOTES.md`, it holds through the steps below.
 
 ## 2. Take the branch that fits
 
@@ -49,7 +49,7 @@ A stop below that reports a stage waiting closes as "Review", "When it is offere
 - Stage with no PR yet, message answers a finding listed as waiting on its issue (to find it, read each claimed stage with no PR): [GATE.md](GATE.md), "A finding answered".
 - Stage assigned, no open PR, by its row:
   1. `building`: ask the reviewer whether to resume it. On yes, put the session on its branch: `ExitWorktree` `keep` if it entered a worktree, then `EnterWorktree` `path` the branch's worktree (`git worktree list` shows it); with none, run the worktree script as in 4.4.2 with `--existing <branch>` in place of the type and description, and enter the path as in 4.4.3. Then go to step 5, matching the step numbers in `git log` subjects against its steps. A message asking for changes to the steps goes to [STEPS.md](STEPS.md), "Changes to the steps", in place of that question.
-  2. `approved to build`: put the session on the branch as in 1's "On yes", making the branch as 4.4 does when it does not exist, then go to step 5. A message asking for changes to the steps goes to [STEPS.md](STEPS.md), "Changes to the steps", instead, and nothing is built.
+  2. `approved to build`: put the session on the branch as state 1 does on a yes, making the branch as 4.4 does when it does not exist, then go to step 5. A message asking for changes to the steps goes to [STEPS.md](STEPS.md), "Changes to the steps", instead, and nothing is built.
   3. `waiting for the word to build`: [STEPS.md](STEPS.md).
   4. `steps unfinished`: step 4, which stops at its 4.3.
 - Change built in stages, every row `merged`, `dropped` or `closed without a merge`: [FINAL-REVIEW.md](FINAL-REVIEW.md).
@@ -100,6 +100,6 @@ First run the state script again (step 1.4). Where the stage's row says `changed
 1. Open through the `pr` skill, body as "The PR body" gives it, with `Review: Not run.`
 2. `gh pr checks --watch`; fix a red check.
 3. Show the reviewer the PR body and its URL.
-4. Name each review worth running ("Review"), the review, its size, its reason drawn from this diff, and the agent and effort proposed ("Sizing a suggestion" in `skills/change-stage/GATE.md`), or say in one line that none is worth running. In the same message, report what was fixed outside the steps, and each finding waiting, with what you propose and why.
+4. Name each review worth running ("Review"), the review, its size, its reason drawn from this diff, and the agent and effort proposed ("Sizing a suggestion" in `skills/change-stage/STOP.md`), or say in one line that none is worth running. In the same message, report what was fixed outside the steps, and each finding waiting, with what you propose and why.
 
 Then stop. The reviewer's answer is the next step; [GATE.md](GATE.md) handles it.

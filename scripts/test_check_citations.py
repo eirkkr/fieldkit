@@ -383,9 +383,8 @@ class CitedBesideTest(CitationCase):
 
     def test_an_allow_listed_name_that_is_a_heading_fails(self) -> None:
         self.assert_fails(
-            {"KIT.md": "# Guide\n", "conventions/a.md": "## On yes\n"},
-            'ALLOWED_NAMES lets skills/change-stage/GATE.md quote "On yes", but conventions/a.md has',
-            'ALLOWED_NAMES lets skills/change-stage/SKILL.md quote "On yes", but conventions/a.md has',
+            {"KIT.md": "# Guide\n", "conventions/a.md": "## CI has not run\n"},
+            'ALLOWED_NAMES lets conventions/ci.md quote "CI has not run", but conventions/a.md has',
         )
 
 
