@@ -61,7 +61,6 @@ ALLOWED_NAMES: dict[tuple[str, str], str] = {
     ("conventions/bot-account.md", "Allow GitHub Actions to create and approve pull requests"): "a GitHub setting",
     ("conventions/ci.md", "CI has not run"): "what the merge skill concludes",
     ("conventions/records.md", "Done when"): "the words that open a step's check",
-    ("conventions/specs.md", "No more reviews"): "the reviewer's words",
     ("conventions/specs.md", "None - a fresh agent"): "a cell of a repo's review table",
     ("conventions/specs.md", "When to offer"): "a column of a repo's review table",
     ("python-skills/update-deps/SKILL.md", "All checks passed"): "a tool's output",

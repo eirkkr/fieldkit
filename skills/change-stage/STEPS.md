@@ -26,7 +26,7 @@ Done when every finding has an outcome, the round has its comment and the review
 
 The reviewer declines the suggested review of the steps, or says no more is needed.
 
-1. Comment on the stage's issue `Review ended by the reviewer at steps (declined).` or `Review ended by the reviewer at steps (no more needed).`, with the choice of text "What is said at a gate" gives.
+1. Comment on the stage's issue `Review ended by the reviewer at steps.` ("What is said at a gate").
 2. Suggest no review. Say what has not been reviewed, and stop.
 
 ## The word to build

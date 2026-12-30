@@ -155,12 +155,12 @@ The reviewer's ending of the review loop is written down too, as a comment of it
 
 | Stop | Comment, where it goes |
 | --- | --- |
-| A PR at its gate | `Review ended by the reviewer at PR (declined).` or `(no more needed).`, on the PR |
-| A published plan | the same with `at plan`, on the plan's issue |
-| A stage's steps | the same with `at steps`, on the stage's issue |
+| A PR at its gate | `Review ended by the reviewer at PR.`, on the PR |
+| A published plan | `Review ended by the reviewer at plan.`, on the plan's issue |
+| A stage's steps | `Review ended by the reviewer at steps.`, on the stage's issue |
 
 - **Which governs.** The newest such comment for that stop from an `OWNER`, `MEMBER` or `COLLABORATOR` author, so a second ending replaces the first.
-- **Which text.** The reviewer's own word chooses it: `(declined)` for a no to the suggestions, `(no more needed)` for word that enough has run. Where the word does not say which, the count decides: `(declined)` if no round has run, else `(no more needed)`. "No more reviews" is such a word.
+- **Older forms.** An ending is matched on its words up to the stop's name, so one posted in an older form, with `(declined).` or `(no more needed).` after it, counts.
 - **What counts as a round there.** At a plan, a `## Review findings` comment on its issue from an `OWNER`, `MEMBER` or `COLLABORATOR` author. At the steps stop, such a comment on the stage's issue posted after the first `Steps ready` (a change of one pull request keeps its plan's rounds on the same issue).
 
 ## Review
