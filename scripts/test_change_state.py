@@ -320,6 +320,13 @@ class ChangedFlagTest(ChangeCase):
         row = self.row_for(comment(self.CHANGED, 1), comment(APPROVED, 2))
         self.assertEqual(row, "#11 stage 1: approved to build")
 
+    def test_every_change_newer_than_the_word_to_build_is_named_oldest_first(self) -> None:
+        row = self.row_for(comment(self.CHANGED, 4), comment(APPROVED, 2), comment(self.CHANGED, 3), comment(self.CHANGED, 1))
+        self.assertEqual(
+            row,
+            "#11 stage 1: approved to build; changed https://github.test/comment/3 https://github.test/comment/4",
+        )
+
     def test_no_change_comment_is_no_flag(self) -> None:
         self.assertEqual(self.row_for(), "#11 stage 1: steps unfinished")
 

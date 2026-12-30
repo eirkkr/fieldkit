@@ -6,9 +6,9 @@ It fetches origin, then prints the change and one row per stage, in the brief's 
 
     change #<n>: <title>
     approval: by @<login> | none
-    notes: Through the plan | stage <k>; <count> showing; <URL of the newest> | none
+    notes: Through the plan | Through stage <k>; <count> showing; <URL of the newest> | none
     owed: #<issue> stage <k> (PR #<p>), ... | none
-    #<issue> stage <k>: <state>[; branch <b>][; PR #<p> | by #<blocker>][; changed <comment URL>]
+    #<issue> stage <k>: <state>[; branch <b>][; PR #<p> | by #<blocker>][; changed <comment URL> ...]
 
 The first state that matches:
 
@@ -30,7 +30,8 @@ A change of one pull request has one row, `#<n> change: ...`, its branch read fr
 merged stages the newest showing build notes do not yet cover, oldest merge first, whatever state their
 issues are in; a change of one pull request owes nothing.
 
-`changed` marks a `Changed by stage` comment with no approval to build, or only older ones.
+`changed` names each `Changed by stage` comment newer than the newest approval to build, or every one
+with no approval.
 Comments count only from an OWNER, MEMBER or COLLABORATOR author, hidden ones included.
 When something cannot be read it prints no state, says why on stderr and exits 1.
 """
@@ -90,12 +91,16 @@ def merges(issue: dict) -> list[dict]:
     return [pr for pr in linked_prs if pr["state"] == "MERGED"]
 
 
-def newest(issue: dict, opening: str) -> dict | None:
-    """The newest comment from a trusted author whose first line opens with `opening`, hidden or not."""
+def said(issue: dict, opening: str) -> list[dict]:
+    """The comments from trusted authors whose first line opens with `opening`, hidden or not, oldest first."""
     hits = [
         c for c in issue["comments"] if c["authorAssociation"] in TRUSTED and c["body"].startswith(opening)
     ]
-    return max(hits, key=lambda c: c["createdAt"], default=None)
+    return sorted(hits, key=lambda c: c["createdAt"])
+
+
+def newest(issue: dict, opening: str) -> dict | None:
+    return (said(issue, opening) or [None])[-1]
 
 
 def newer(comment: dict | None, than: dict | None) -> bool:
@@ -169,9 +174,10 @@ def row(label: str, issue: dict, k: int, branch: str | None, merged: list[dict])
     if branch:
         parts.append(f"branch {branch}")
     parts += beside
-    changed = newest(issue, "Changed by stage")
-    if newer(changed, newest(issue, "Steps approved to build")):
-        parts.append(f"changed {changed['url']}")
+    approved = newest(issue, "Steps approved to build")
+    changed = [c["url"] for c in said(issue, "Changed by stage") if newer(c, approved)]
+    if changed:
+        parts.append(f"changed {' '.join(changed)}")
     return "; ".join(parts)
 
 

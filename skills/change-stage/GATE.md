@@ -70,7 +70,7 @@ Change of one pull request: the merge closes the change. Report the merge, stop.
 Change built in stages, carry on:
 
 4. Run "Posting the build notes", below. `merge` ran it in step 3, so this posts nothing where `merge` posted them, and posts them where it did not.
-5. Check that one build notes comment is showing on the change's issue. More than one, where a hide was refused, is no reason to stop: carry on.
+5. Run the state script again (`SKILL.md` step 1.4): its `notes` line should count one showing. More than one, where a hide was refused, is no reason to stop: carry on.
 6. Report the stage has merged. Something under the brief's Not yet specified can now be said in a line: propose it as a stage; on the reviewer's yes, add it to the brief with its comment and create its sub-issue.
 7. That was the last stage: offer the final review ("The final review") with its size, agent and effort ("Sizing a suggestion"), ask whether to close the change. [FINAL-REVIEW.md](FINAL-REVIEW.md) takes the answer to either.
 
@@ -80,15 +80,14 @@ Then stop, unless the approval also asked for the next stage and no posting in t
 
 For a change built in stages, `<n>` its issue.
 
-1. Read notes and merges. Build notes count only from an `OWNER`, `MEMBER` or `COLLABORATOR` author. Read comments only by these, which print no record and no hidden notes: the first for the change's showing notes, the second for a stage's state:
+1. Run `.fieldkit/scripts/change-state.py <n>` (in the kit, the main checkout's `scripts/change-state.py`): its `owed` line is the merged stages this posting adds, oldest merge first, and each row a stage's state. Non-zero exit: report what it printed and write nothing; the notes stay owed. Build notes count only from an `OWNER`, `MEMBER` or `COLLABORATOR` author. Read comments only by these, which print no record and no hidden notes: the first for the change's showing notes, the second for a stage's:
 
    ```sh
    gh issue view <n> --json comments --jq '.comments[] | select((.isMinimized | not) and (.body | startswith("## Build notes"))) | {authorAssociation, createdAt, id, url, body}'
    gh issue view <stage> --json comments --jq '.comments[] | select(.body | startswith("Changed by stage") or startswith("Steps ready") or startswith("Steps approved to build")) | {authorAssociation, createdAt, url, body}'
    ```
 
-   Stage merged: its sub-issue, closed ones included (`gh issue view <n> --json subIssues`), lists a pull request (`gh issue view <stage> --json closedByPullRequestsReferences`) that has merged (`gh pr view <pr> --json state,mergedAt`; the list holds open ones too). Merge order: `mergedAt`. The stage `merge` has just merged counts, its issue closed yet or not: GitHub closes it a moment after.
-2. Owed: a stage merged after the stage the newest notes' second line names, or any stage merged while that line reads `Through the plan.`. Not owed: post nothing, go to step 6.
+2. `owed: none`: post nothing, go to step 6.
 3. Each stage being added, oldest merge first: did it disprove an assumption in the notes, depart from the plan (its PR body's **Changed from the plan**, unrelated fixes aside, and its gate comment), or change an interface a later stage relies on (read the diff: the body may not say)? Any of these, or a stage left already has a `Changed by stage <k>.` comment (`<k>` the stage added): re-read the stages left for which have to change.
 4. Change each stage that has to change, before the post. A `Changed by` comment, issue edit or `Steps ready` refused here: no further write on that stage's issue, so no step is edited without its `Changed by` comment; the other stages still get theirs; then skip step 5.
    - Comment on its issue, first line `Changed by stage <k>.`: what has to change and why. That comment already there, from an `OWNER`, `MEMBER` or `COLLABORATOR` author: the stage still has to change, and the run does whatever below is missing.
