@@ -40,7 +40,7 @@ A *fresh* agent is a subagent given only what is listed here, nothing from this 
 
    Ask it to rate each finding `BLOCKING` or `MINOR`, passing the definition's words ("Review", "Rating"), and, for each `BLOCKING` one, to name the requirement, rule or central promise it breaks.
 2. Reproduce each finding, settling for yourself what each `BLOCKING` one breaks, whatever the review named. Before fixing any, read the round before (the issue's previous `## Review findings` comment, from an author "Who an agent listens to" allows). Both rounds with a `BLOCKING` finding against the same requirement, rule or central promise: find what they share before fixing the new one ("Review", "A shared cause", gives which findings count). Then triage each against the repo: fix the brief, the notes or a priced plan's steps, or record why the finding is wrong. "Review", "After a fix" says when a finding is left instead. Before writing a fix, check its claims and settle what it assumes, as "Changes asked for" step 1 does. A decision a fix adds or changes without the reviewer takes `Proposed, not asked.` ("The brief", **Decisions**). Brief, notes or steps edited: comment on the issue what changed and why, and on a stage's issue whose steps changed. Notes edited: post them again too, as "Changes asked for" step 2 does.
-3. Post the round's findings, ratings and outcomes on the issue as `## Review findings` ("Review"), `No findings.` when there are none, so every round leaves its comment. Each `BLOCKING` finding there names what it breaks, and a shared cause found is written in it. Show the reviewer each finding with its outcome, and the counts of every round at this stop ("Review", "Counts"). Then close the stop as "Review", "When it is offered" says, looking for the newest ending comment on the issue ("What is said at a gate"): where one governs, suggest nothing. Else suggest a review where "After a fix" gives one, named with its size, reason, agent and effort ("Sizing a suggestion" in `skills/change-stage/STOP.md`). Stop.
+3. Post the round's findings, ratings and outcomes on the issue as `## Review findings` ("Review"), `No findings.` when there are none, so every round leaves its comment. Each `BLOCKING` finding there names what it breaks, and a shared cause found is written in it. Show the reviewer each finding with its outcome, and the counts of every round at this stop ("Review", "Counts"). Then close the stop ("Closing a stop" in `skills/change-stage/STOP.md`), the review "After a fix" gives applying.
 
 Done when every finding has an outcome, the round has its comment with each rating and what each `BLOCKING` one breaks, and the reviewer has the counts of every round.
 
@@ -48,14 +48,14 @@ Done when every finding has an outcome, the round has its comment with each rati
 
 1. Check each claim about existing code the change adds or alters against that code, and settle each assumption that can now be settled, new or old, before writing the change ("The build notes"). Edit the brief; comment on the issue what changed and why. A priced plan's steps the change reaches are edited in their stage issues, each with a comment there. A decision the reviewer answered loses its `Proposed, not asked.` mark, one kept as it was included.
 2. Contracts, assumptions or the central promise moved, an assumption was settled, or a claim about existing code was added or changed: post the notes again, whole, their second line unchanged, and hide every earlier one still showing, as "Hiding a comment" in `skills/change-stage/STOP.md` says.
-3. Show the reviewer the brief again, then close the stop as "Review", "When it is offered" says, looking for the newest ending comment on the issue ("What is said at a gate"): where one governs, suggest nothing. Else, brief, notes or steps edited: suggest a review ("After a fix"), named with its size, reason, agent and effort ("Sizing a suggestion" in `skills/change-stage/STOP.md`). Stop.
+3. Show the reviewer the brief again, then close the stop ("Closing a stop" in `skills/change-stage/STOP.md`): where the brief, notes or steps were edited, a review applies ("After a fix").
 
 ## A review ended
 
 The reviewer declines the suggested reviews, or says no more is needed ("Review"). With another ask in the same message, do step 1, then that other outcome, and skip step 2: nothing is suggested, and a review the reviewer asked for still runs, as "A review asked for".
 
 1. Comment the ending on the issue, in the `at plan` form "What is said at a gate" gives.
-2. Suggest no review. Say what has not been reviewed, and stop.
+2. Close the stop ("Closing a stop" in `skills/change-stage/STOP.md`), the ending just posted governing.
 
 ## Approved
 

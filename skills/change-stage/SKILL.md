@@ -40,7 +40,7 @@ Before the last check ends the run: where every other check holds, and either th
 
 A stage's state is the one its row from step 1.4 reads. A stage *at its gate* is one reading `at its gate`, and the row names its PR.
 
-A stop below that reports a stage waiting closes as "Review", "When it is offered" says, suggesting nothing where an ending governs ("What is said at a gate").
+A stop below that reports a stage waiting closes by "Closing a stop" in `STOP.md`.
 
 - Run on a change, not a stage; one stage at its gate and another waiting for the word to build (state 3 below); and a message that is a bare yes (`yes`, `ok`, `go ahead`, `carry on`), saying neither to merge nor to build, or an ending of the reviews (`no more reviews`) or a `review` naming neither: it could be meant for either. Ask which and act on neither. Checked first. A message that says to merge goes to the stage at its gate, one that says to build to the stage waiting, and one that names a stage to that stage.
 - Stage at its gate with a finding waiting (under **Waiting on you** in its PR body), and a bare yes as above that answers no question naming one action: it is not approval. Ask what it means, naming the findings, and stop.
@@ -100,6 +100,6 @@ First run the state script again (step 1.4). Where the stage's row says `changed
 1. Open through the `pr` skill, body as "The PR body" gives it, with `Review: Not run.`
 2. `gh pr checks --watch`; fix a red check.
 3. Show the reviewer the PR body and its URL.
-4. Name each review worth running ("Review"), the review, its size, its reason drawn from this diff, and the agent and effort proposed ("Sizing a suggestion" in `skills/change-stage/STOP.md`), or say in one line that none is worth running. In the same message, report what was fixed outside the steps, and each finding waiting, with what you propose and why.
+4. Close the stop ("Closing a stop" in `STOP.md`): each review worth running ("Review") applies. In the same message, report what was fixed outside the steps, and each finding waiting, with what you propose and why.
 
-Then stop. The reviewer's answer is the next step; [GATE.md](GATE.md) handles it.
+The reviewer's answer is the next step; [GATE.md](GATE.md) handles it.

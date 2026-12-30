@@ -18,7 +18,7 @@ A *fresh* agent is a subagent given only what is listed here, nothing from this 
    Ask it to rate each finding `BLOCKING` or `MINOR`, passing the definition's words ("Review", "Rating").
 2. Reproduce each finding, then triage it: fix it by editing `## Steps`; edit it into the later stage that will handle it, with a comment there saying so; list it as an issue to file; or reject it with the reason. A fix to a step with a commit on the stage's branch goes in a new step ("Changes to the steps" step 1). "Review", "After a fix" says when a finding is left instead.
 3. Comment the findings, ratings and outcomes on the stage's issue as `## Review findings` ("Review"), `No findings.` when there are none. A round that fixed anything then comments what changed and posts `Steps ready` again, which voids older approvals ("A stage's issue").
-4. Show the reviewer each finding with its outcome, and the counts of every round at this stop ("Review", "Counts"). Name where each step's tests go ("A stage's issue"). Look for an `at steps` ending ("What is said at a gate"): where one governs, suggest nothing. Otherwise close the stop as "Review", "When it is offered" says: suggest a review where "After a fix" gives one, named with its size, reason, agent and effort ("Sizing a suggestion" in `STOP.md`). Say what has not been reviewed. Stop.
+4. Show the reviewer each finding with its outcome, and the counts of every round at this stop ("Review", "Counts"). Name where each step's tests go ("A stage's issue"). Close the stop ("Closing a stop" in `STOP.md`), the review "After a fix" gives applying.
 
 Done when every finding has an outcome, the round has its comment and the reviewer has the counts.
 
@@ -27,7 +27,7 @@ Done when every finding has an outcome, the round has its comment and the review
 The reviewer declines the suggested review of the steps, or says no more is needed.
 
 1. Comment on the stage's issue `Review ended by the reviewer at steps.` ("What is said at a gate").
-2. Suggest no review. Say what has not been reviewed, and stop.
+2. Close the stop ("Closing a stop" in `STOP.md`), the ending just posted governing.
 
 ## The word to build
 
@@ -45,9 +45,6 @@ An ending of the reviews that came with the message is posted first, by "A decli
 1. Edit `## Steps` in the stage's issue. On an approved stage, post `Steps ready` before the edit as well as after it (step 3), so a run that dies in between leaves no approval standing over changed steps. A step with a commit on the stage's branch, here or on `origin`, stays as written: what has to change in its work is a new step after the last.
 2. Comment what changed and why.
 3. Post `Steps ready` again, which voids older approvals.
-4. Name where each step's tests go ("A stage's issue"), so that a later word to build confirms them. A word to build in the message: say it was not taken. Close the stop by the first that matches, saying what has not been reviewed:
-   - `at steps` ending, or a step review the message asked for: suggest nothing.
-   - Changes the reviewer asked for: suggest a review of the steps ("Review", "After a fix").
-   - Steps written or corrected otherwise (`SKILL.md` step 4, "Posting the build notes" in `NOTES.md`): name each review worth running, or say none is.
-
-   Size any named ("Sizing a suggestion" in `STOP.md`). Message asked for a step review: run it ("A step review"). Else stop.
+4. Name where each step's tests go ("A stage's issue"), so that a later word to build confirms them. A word to build in the message: say it was not taken. Close the stop ("Closing a stop" in `STOP.md`). A step review the message asked for governs as an ending does, and is then run ("A step review"). The reviews that apply:
+   - Changes the reviewer asked for: a review of the steps ("Review", "After a fix").
+   - Steps written or corrected otherwise (`SKILL.md` step 4, "Posting the build notes" in `NOTES.md`): each worth running.
