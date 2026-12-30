@@ -2,8 +2,12 @@
 """Say where a change and each of its stages stand. Reads only.
 
 Usage: change-state.py <change issue number>, from inside the change's repository.
-It fetches origin, then prints one row per stage, in the brief's order:
+It fetches origin, then prints the change and one row per stage, in the brief's order:
 
+    change #<n>: <title>
+    approval: by @<login> | none
+    notes: Through the plan | stage <k>; <count> showing; <URL of the newest> | none
+    owed: #<issue> stage <k> (PR #<p>), ... | none
     #<issue> stage <k>: <state>[; branch <b>][; PR #<p> | by #<blocker>][; changed <comment URL>]
 
 The first state that matches:
@@ -19,6 +23,12 @@ The first state that matches:
 - steps unfinished: assigned.
 - blocked: unassigned, with an open blocker.
 - free: unassigned.
+
+A change of one pull request has one row, `#<n> change: ...`, its branch read from its steps comment.
+
+`approval` counts a `Plan approved.` comment only from an author with admin permission. `owed` lists the
+merged stages the newest showing build notes do not yet cover, oldest merge first, whatever state their
+issues are in; a change of one pull request owes nothing.
 
 `changed` marks a `Changed by stage` comment with no approval to build, or only older ones.
 Comments count only from an OWNER, MEMBER or COLLABORATOR author, hidden ones included.
@@ -134,14 +144,13 @@ def claimed_state(issue: dict, k: int, branch: str | None) -> tuple[str, list[st
     return ("waiting for the word to build" if ready else "steps unfinished"), []
 
 
-def state(issue: dict, k: int, branch: str | None) -> tuple[str, list[str]]:
+def state(issue: dict, k: int, branch: str | None, merged: list[dict]) -> tuple[str, list[str]]:
     """The issue's state, and the pull request or blockers its row names."""
     closed = issue["state"] == "CLOSED"
     if closed and issue["stateReason"] == "NOT_PLANNED":
         return "dropped", []
     # A reopened issue is not done because its old pull request merged.
-    merged = merges(issue) if closed or issue["stateReason"] != "REOPENED" else []
-    if merged:
+    if merged and (closed or issue["stateReason"] != "REOPENED"):
         latest = max(merged, key=lambda pr: pr["mergedAt"])
         return "merged", [f"PR #{latest['number']}"]
     if closed:
@@ -154,9 +163,8 @@ def state(issue: dict, k: int, branch: str | None) -> tuple[str, list[str]]:
     return "free", []
 
 
-def row(label: str, issue: dict, k: int) -> str:
-    branch = branch_of(issue["body"])
-    name, beside = state(issue, k, branch)
+def row(label: str, issue: dict, k: int, branch: str | None, merged: list[dict]) -> str:
+    name, beside = state(issue, k, branch, merged)
     parts = [f"{label}: {name}"]
     if branch:
         parts.append(f"branch {branch}")
@@ -167,21 +175,87 @@ def row(label: str, issue: dict, k: int) -> str:
     return "; ".join(parts)
 
 
-STAGE_FIELDS = "number,title,body,state,stateReason,assignees,blockedBy,comments,closedByPullRequestsReferences"
+def approval(change: dict) -> str:
+    """`by @<login>` where an admin approved the plan, else `none`."""
+    said = [
+        c
+        for c in change["comments"]
+        if c["authorAssociation"] in TRUSTED and c["body"].split("\n")[0].strip() == "Plan approved."
+    ]
+    for login in dict.fromkeys(c["author"]["login"] for c in sorted(said, key=lambda c: c["createdAt"], reverse=True)):
+        path = f"repos/{{owner}}/{{repo}}/collaborators/{login}/permission"
+        if run("gh", "api", path, "-q", ".permission").strip() == "admin":
+            return f"by @{login}"
+    return "none"
+
+
+def build_notes(change: dict) -> tuple[str, int | None]:
+    """The notes line, and the stage they run through: 0 for the plan, None with no notes showing."""
+    showing = [
+        c
+        for c in change["comments"]
+        if c["authorAssociation"] in TRUSTED and not c["isMinimized"] and c["body"].startswith("## Build notes")
+    ]
+    if not showing:
+        return "none", None
+    latest = max(showing, key=lambda c: c["createdAt"])
+    second = (latest["body"].splitlines() + [""])[1].strip()
+    found = re.match(r"Through the plan\b|Through stage (\d+)\b", second)
+    if not found:
+        raise Unreadable(f"the build notes' second line says neither the plan nor a stage: {latest['url']}")
+    return f"{found[0]}; {len(showing)} showing; {latest['url']}", int(found[1] or 0)
+
+
+def owed(stages: list[tuple[int, dict, list[dict]]], through: int | None) -> str:
+    """The merged stages the notes do not yet cover, oldest merge first."""
+    merged = sorted(
+        (max(pr["mergedAt"] for pr in prs), k, issue["number"], max(prs, key=lambda pr: pr["mergedAt"])["number"])
+        for k, issue, prs in stages
+        if prs
+    )
+    if through:
+        covered = [at for at, k, _, _ in merged if k == through]
+        if not covered:
+            raise Unreadable(f"the build notes run through stage {through}, which has no merged pull request")
+        merged = [stage for stage in merged if stage[0] > covered[0]]
+    return ", ".join(f"#{number} stage {k} (PR #{pr})" for _, k, number, pr in merged) or "none"
+
+
+def steps_branch(change: dict) -> str | None:
+    """The branch a change of one pull request names, in its steps comment."""
+    named = [
+        c
+        for c in change["comments"]
+        if c["authorAssociation"] in TRUSTED and not c["isMinimized"] and branch_of(c["body"])
+    ]
+    return branch_of(max(named, key=lambda c: c["createdAt"])["body"]) if named else None
+
+
+ISSUE_FIELDS = "number,title,body,state,stateReason,assignees,blockedBy,comments,closedByPullRequestsReferences"
 
 
 def report(number: int) -> list[str]:
-    change = view(number, "title,body,parent,subIssues")
+    change = view(number, f"{ISSUE_FIELDS},parent,subIssues")
     if change["parent"]:
         raise Unreadable(f"#{number} is a stage of #{change['parent']['number']}: run this on the change")
     if not re.search(r"^## Stages\s*$", change["body"], re.MULTILINE):
         raise Unreadable(f"#{number} is not a change: its body has no `## Stages` heading")
     run("git", "fetch", "--quiet", "origin")
-    stages = [view(node["number"], STAGE_FIELDS) for node in linked(change["subIssues"], "sub-issues")]
-    lines = [f"change #{number}: {change['title']}"]
-    for stage in sorted(stages, key=stage_number):
-        k = stage_number(stage)
-        lines.append(row(f"#{stage['number']} stage {k}", stage, k))
+    notes, through = build_notes(change)
+    lines = [f"change #{number}: {change['title']}", f"approval: {approval(change)}", f"notes: {notes}"]
+
+    if re.search(r"^## Stages\s+`?One pull request\.", change["body"], re.MULTILINE):
+        # It has no posting after a merge, so it never owes one. Its steps are numbered as stage 1's.
+        return [*lines, "owed: none", row(f"#{number} change", change, 1, steps_branch(change), merges(change))]
+
+    stages = []
+    for node in linked(change["subIssues"], "sub-issues"):
+        issue = view(node["number"], ISSUE_FIELDS)
+        stages.append((stage_number(issue), issue, merges(issue)))
+    stages.sort(key=lambda stage: stage[0])
+    lines.append(f"owed: {owed(stages, through)}")
+    for k, issue, merged in stages:
+        lines.append(row(f"#{issue['number']} stage {k}", issue, k, branch_of(issue["body"]), merged))
     return lines
 
 

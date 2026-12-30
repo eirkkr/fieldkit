@@ -360,5 +360,181 @@ class UnreadableTest(ChangeCase):
         self.assert_unreadable("#12 is not a change", 12)
 
 
+PLAN_NOTES = "## Build notes\nThrough the plan.\n"
+
+
+def notes(through: int, minute: int = 0, **kwargs: object) -> dict:
+    return comment(f"## Build notes\nThrough stage {through}.\n", minute, **kwargs)
+
+
+class ChangeLineCase(ChangeCase):
+    def line(self, name: str) -> str:
+        found = [line for line in self.output() if line.startswith(f"{name}: ")]
+        self.assertEqual(len(found), 1, found)
+        return found[0].removeprefix(f"{name}: ")
+
+
+class ApprovalTest(ChangeLineCase):
+    APPROVED = "Plan approved."
+
+    def approval(self, *comments: dict) -> str:
+        self.change["comments"] = list(comments)
+        return self.line("approval")
+
+    def test_no_approval_comment_is_none(self) -> None:
+        self.assertEqual(self.approval(), "none")
+
+    def test_an_admins_approval_names_them(self) -> None:
+        said = comment(self.APPROVED, by="owner", association="OWNER")
+        self.assertEqual(self.approval(said), "by @owner")
+
+    def test_a_hidden_approval_still_counts(self) -> None:
+        said = comment(self.APPROVED, by="owner", association="OWNER", hidden=True)
+        self.assertEqual(self.approval(said), "by @owner")
+
+    def test_an_approval_from_a_non_admin_is_none(self) -> None:
+        self.assertEqual(self.approval(comment(self.APPROVED, by="bot")), "none")
+
+    def test_an_admins_approval_counts_beside_a_newer_non_admins(self) -> None:
+        said = comment(self.APPROVED, 1, by="owner", association="OWNER")
+        self.assertEqual(self.approval(said, comment(self.APPROVED, 2, by="bot")), "by @owner")
+
+    def test_a_first_line_saying_more_is_not_the_approval(self) -> None:
+        said = comment("Plan approved. Once step 2 is fixed.", by="owner", association="OWNER")
+        self.assertEqual(self.approval(said), "none")
+
+
+class NotesTest(ChangeLineCase):
+    def merged_stage(self, number: int, k: int, at: int) -> dict:
+        stage = self.stage(number, k)
+        stage.update(state="CLOSED", stateReason="COMPLETED")
+        self.pr(number + 100, f"feature/{k}", merged=at, closes=stage)
+        return stage
+
+    def test_no_notes_are_said_to_be_none(self) -> None:
+        self.assertEqual(self.line("notes"), "none")
+
+    def test_the_newest_showing_notes_give_the_position(self) -> None:
+        self.merged_stage(11, 1, at=1)
+        self.change["comments"] = [comment(PLAN_NOTES, 1, hidden=True), notes(1, 2)]
+        self.assertEqual(self.line("notes"), "Through stage 1; 1 showing; https://github.test/comment/2")
+
+    def test_hidden_notes_are_never_the_newest(self) -> None:
+        self.change["comments"] = [comment(PLAN_NOTES, 1), notes(1, 2, hidden=True)]
+        self.assertEqual(self.line("notes"), "Through the plan; 1 showing; https://github.test/comment/1")
+
+    def test_an_outside_authors_notes_are_not_read(self) -> None:
+        self.change["comments"] = [comment(PLAN_NOTES, 1), notes(1, 2, association="NONE")]
+        self.assertEqual(self.line("notes"), "Through the plan; 1 showing; https://github.test/comment/1")
+
+    def test_two_showing_are_counted(self) -> None:
+        self.change["comments"] = [comment(PLAN_NOTES, 1), comment(PLAN_NOTES, 2)]
+        self.assertEqual(self.line("notes"), "Through the plan; 2 showing; https://github.test/comment/2")
+
+    def test_a_second_line_saying_more_is_still_read(self) -> None:
+        self.merged_stage(11, 1, at=1)
+        self.change["comments"] = [comment("## Build notes\nThrough stage 1 (Stage 1 - Part 1, merged).\n")]
+        self.assertEqual(self.line("notes"), "Through stage 1; 1 showing; https://github.test/comment/0")
+        self.assertEqual(self.line("owed"), "none")
+
+    def test_through_the_plan_owes_every_merged_stage_oldest_merge_first(self) -> None:
+        self.merged_stage(11, 1, at=2)
+        self.merged_stage(12, 2, at=1)
+        self.stage(13, 3)
+        self.change["comments"] = [comment(PLAN_NOTES)]
+        self.assertEqual(self.line("owed"), "#12 stage 2 (PR #112), #11 stage 1 (PR #111)")
+
+    def test_through_a_stage_owes_only_those_merged_after_it(self) -> None:
+        self.merged_stage(11, 1, at=1)
+        self.merged_stage(12, 2, at=3)
+        self.merged_stage(13, 3, at=2)
+        self.change["comments"] = [notes(3)]
+        self.assertEqual(self.line("owed"), "#12 stage 2 (PR #112)")
+
+    def test_a_merged_stage_is_owed_whatever_its_issues_state(self) -> None:
+        stage = self.merged_stage(11, 1, at=1)
+        stage.update(state="OPEN", stateReason="REOPENED")
+        self.change["comments"] = [comment(PLAN_NOTES)]
+        self.assertEqual(self.line("owed"), "#11 stage 1 (PR #111)")
+        self.assertEqual(self.rows(), ["#11 stage 1: free"])
+
+
+class NotesUnreadableTest(ChangeCase):
+    def assert_unreadable(self, expected: str) -> None:
+        result = self.run_script()
+        self.assertEqual((result.returncode, result.stdout), (1, ""), result.stderr)
+        self.assertIn(expected, result.stderr)
+
+    def test_a_second_line_that_places_nothing_is_not_guessed_at(self) -> None:
+        self.change["comments"] = [comment("## Build notes\nMost of the way.\n")]
+        self.assert_unreadable("second line")
+
+    def test_notes_through_a_stage_with_no_merge_are_not_guessed_at(self) -> None:
+        self.stage(11, 1)
+        self.change["comments"] = [notes(1)]
+        self.assert_unreadable("stage 1, which has no merged pull request")
+
+    def test_a_failed_permission_read_prints_nothing(self) -> None:
+        self.change["comments"] = [comment("Plan approved.", by="owner", association="OWNER")]
+        self.env["FAKE_GH_FAILS"] = "/permission"
+        self.assert_unreadable("`gh api")
+
+
+class OnePullRequestTest(ChangeLineCase):
+    STEPS = "## Steps\n\n1. Do it.\n\n## Branch\n\n`feature/x`\n"
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.change["body"] = "## Stages\n\nOne pull request.\n"
+        self.change["assignees"] = [{"login": "bot"}]
+
+    def steps(self, *comments: dict) -> None:
+        self.change["comments"] = [comment(self.STEPS), *comments]
+
+    def assert_row(self, expected: str) -> None:
+        self.assertEqual(self.rows(), [f"#10 change: {expected}"])
+
+    def test_free_and_blocked(self) -> None:
+        self.change["assignees"] = []
+        self.assert_row("free")
+        self.change["blockedBy"] = {"nodes": [{"number": 9, "state": "OPEN"}], "totalCount": 1}
+        self.assert_row("blocked; by #9")
+
+    def test_claimed_with_no_steps(self) -> None:
+        self.assert_row("steps unfinished")
+
+    def test_waiting_approved_and_building(self) -> None:
+        self.steps(comment(STEPS_READY, 1))
+        self.assert_row("waiting for the word to build; branch feature/x")
+        self.steps(comment(STEPS_READY, 1), comment(APPROVED, 2))
+        self.assert_row("approved to build; branch feature/x")
+        self.git("switch", "--quiet", "--create", "feature/x")
+        self.commit("feat: do it (1.1)")
+        self.assert_row("building; branch feature/x")
+
+    def test_at_its_gate(self) -> None:
+        self.steps()
+        self.pr(5, "feature/x")
+        self.assert_row("at its gate; branch feature/x; PR #5")
+
+    def test_merged_and_owing_nothing(self) -> None:
+        self.change.update(state="CLOSED", stateReason="COMPLETED")
+        self.steps()
+        self.pr(5, "feature/x", merged=1, closes=self.change)
+        self.change["comments"].append(comment(PLAN_NOTES, 1))
+        self.assert_row("merged; branch feature/x; PR #5")
+        self.assertEqual(self.line("owed"), "none")
+
+    def test_closed_without_a_merge_and_dropped(self) -> None:
+        self.change.update(state="CLOSED", stateReason="COMPLETED")
+        self.assert_row("closed without a merge")
+        self.change["stateReason"] = "NOT_PLANNED"
+        self.assert_row("dropped")
+
+    def test_a_hidden_or_outside_steps_comment_names_no_branch(self) -> None:
+        self.change["comments"] = [comment(self.STEPS, 1, hidden=True), comment(self.STEPS, 2, association="NONE")]
+        self.assert_row("steps unfinished")
+
+
 if __name__ == "__main__":
     unittest.main()
