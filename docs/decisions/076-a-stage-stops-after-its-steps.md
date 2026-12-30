@@ -35,3 +35,5 @@ Why the choices above:
 > Changed after [the change's final review](https://github.com/eirkkr/fieldkit/issues/173): a new `Steps ready` still voids older approvals, but no longer voids an ending. A decline of the step review lasts through changed steps, as a decline at a gate lasts through its fixes; asking again after a no was what the change set out to stop.
 >
 > Amended by [082](082-notes-follow-every-merge.md): a word to build for a stage a merge has changed is not taken in the run that finds the change, and a later session that has not told the reviewer of it names it and asks before taking one.
+>
+> Amended by [088](088-small-review-rules-dropped.md): the ending at the steps stop is `Review ended by the reviewer at steps.`. A word to build that comes with changes to the steps is not taken, and `Steps ready` is also posted before an approved stage's steps are changed.

@@ -45,3 +45,5 @@ Why the choices above:
 > Amended by [086](086-drop-the-stage-record.md): there is no record, so nothing keeps each suggested review's answer. The two ending texts stand, carrying what the reviewer said.
 >
 > Amended by [087](087-reviews-end-at-a-round-with-nothing-blocking.md): the reviews also end on their own, at the first round with nothing blocking.
+>
+> Amended by [088](088-small-review-rules-dropped.md): the endings have one text, `Review ended by the reviewer at <stop>.`, with the older forms still counting. The Review line reads `Not run.` or `Run.` and then `Ended by the reviewer.`, with no round count, and a review's size follows the kind of change it reads.
