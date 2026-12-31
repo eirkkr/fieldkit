@@ -65,8 +65,6 @@ ALLOWED_NAMES: dict[tuple[str, str], str] = {
     ("conventions/specs.md", "When to offer"): "a column of a repo's review table",
     ("python-skills/update-deps/SKILL.md", "All checks passed"): "a tool's output",
     ("python-skills/update-deps/SKILL.md", "ParamType is now generic"): "an example line of a changelog",
-    ("skills/change-stage/GATE.md", "On yes"): "no heading or lead-in: a sentence inside SKILL.md step 2",
-    ("skills/change-stage/SKILL.md", "On yes"): "no heading or lead-in: a sentence inside its own step 2",
 }
 # Bold lead-ins that share a heading's text and are never what a citation means,
 # as (file, name): what the lead-in is.
