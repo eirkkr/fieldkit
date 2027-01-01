@@ -118,3 +118,5 @@ The evidence is ten changes in one consumer repo, six of them review-gated, read
 > Amended by [082](082-notes-follow-every-merge.md): the `merge` skill posts the notes too, and a later `change-stage` run posts any still owed.
 >
 > Amended by [083](083-a-stage-pr-says-how-hard-it-is-to-undo.md): the PR body also says how hard the merge is to undo and who is affected.
+>
+> Amended by [092](092-split-the-specs-convention.md): the rules a change follows are in `conventions/specs.md` and the `specs-*.md` files beside it. What a brief holds and what pricing a plan is for are in `specs-plan.md`, and what a stage's issue holds in `specs-stage.md`.

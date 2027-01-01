@@ -24,3 +24,5 @@ Rejected:
 - A priced plan that is approved already has its stages. `change-plan` creates none on approval, and `change-stage` corrects the existing steps against the repository when a stage starts, instead of writing them, saying what it changed in a comment.
 - A turned-down plan closes more issues: the change and each of its stages, all as not planned.
 - A consumer's older evaluation folder can move onto this: a change issue for the plan, a sub-issue per stage with its steps, all closed as not planned, and the ADR that turned it down linking the change.
+
+> Amended by [092](092-split-the-specs-convention.md): "Planning to decide, not only to build" is in `conventions/specs-plan.md`.

@@ -28,3 +28,5 @@ A reviewer who iterates at a gate fills the threads. In one stage in a consumer 
 - An edit that GitHub refuses falls back to a new comment, and the newest governs.
 
 > Amended by [086](086-drop-the-stage-record.md): the record is dropped. Each pull request still has one gate comment, edited in place.
+>
+> Amended by [092](092-split-the-specs-convention.md): the gate comment's rules are in `conventions/specs-stage.md`.

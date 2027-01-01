@@ -18,3 +18,5 @@ The idea comes from the plugin's `pr` skill, which has a section of the same nam
 - Amends [054](054-a-change-is-an-issue.md): the PR body holds one more thing.
 - The answer is the agent's own judgement, written before the gate. A change sent back can make it stale, so whoever revises the body has to check it.
 - No automated test checks that an agent writes it.
+
+> Amended by [092](092-split-the-specs-convention.md): "The PR body" is in `conventions/specs-stage.md`.

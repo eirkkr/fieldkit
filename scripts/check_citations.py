@@ -61,16 +61,16 @@ ALLOWED_NAMES: dict[tuple[str, str], str] = {
     ("conventions/bot-account.md", "Allow GitHub Actions to create and approve pull requests"): "a GitHub setting",
     ("conventions/ci.md", "CI has not run"): "what the merge skill concludes",
     ("conventions/records.md", "Done when"): "the words that open a step's check",
-    ("conventions/specs.md", "None - a fresh agent"): "a cell of a repo's review table",
-    ("conventions/specs.md", "When to offer"): "a column of a repo's review table",
+    ("conventions/specs-review.md", "None - a fresh agent"): "a cell of a repo's review table",
+    ("conventions/specs-review.md", "When to offer"): "a column of a repo's review table",
     ("python-skills/update-deps/SKILL.md", "All checks passed"): "a tool's output",
     ("python-skills/update-deps/SKILL.md", "ParamType is now generic"): "an example line of a changelog",
 }
 # Bold lead-ins that share a heading's text and are never what a citation means,
 # as (file, name): what the lead-in is.
 NOT_CITABLE: dict[tuple[str, str], str] = {
-    ("conventions/specs.md", "Review"): "the PR body's line of that name",
-    ("conventions/specs.md", "Stages"): "the brief's section of that name",
+    ("conventions/specs-stage.md", "Review"): "the PR body's line of that name",
+    ("conventions/specs-plan.md", "Stages"): "the brief's section of that name",
 }
 
 _KIT_PATH = re.compile(r"(?:\.fieldkit|~/src/fieldkit)/[^\s`\"'(),;|\]]*")

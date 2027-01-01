@@ -24,3 +24,5 @@ Rejected:
 - No automated test checks that an agent follows these rules.
 
 > Amended by [090](090-split-the-gate-file-and-give-each-rule-one-home.md): what a plan review asks, the state walk included, is in `skills/change-plan/ANSWER.md`. `conventions/specs.md` keeps the rules on claims and assumptions.
+>
+> Amended by [092](092-split-the-specs-convention.md): the rules on claims and assumptions are in `conventions/specs-notes.md`.
