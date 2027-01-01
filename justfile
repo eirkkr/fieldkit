@@ -11,6 +11,7 @@ install:
     @"{{ justfile_directory() }}/scripts/register-dir.sh" "{{ justfile_directory() }}"
     @"{{ justfile_directory() }}/scripts/disable-attribution.sh" "{{ justfile_directory() }}"
     @"{{ justfile_directory() }}/scripts/configure-worktree.sh" "{{ justfile_directory() }}"
+    @"{{ justfile_directory() }}/scripts/configure-excludes.sh" "{{ justfile_directory() }}"
     @"{{ justfile_directory() }}/scripts/register-statusline.sh" "{{ justfile_directory() }}"
     @"{{ justfile_directory() }}/scripts/register-hooks.sh" "{{ justfile_directory() }}"
 
@@ -27,7 +28,7 @@ ci:
     @"{{ justfile_directory() }}/scripts/ci.sh"
 
 # Run the tests of the kit's scripts and hooks; the Test workflow runs it when started.
-test: test-new-worktree test-worktree-edit-hook test-merge-message-hook test-install-guard test-register-hooks test-check-pr-title test-citations test-change-state
+test: test-new-worktree test-worktree-edit-hook test-merge-message-hook test-install-guard test-register-hooks test-configure-excludes test-check-pr-title test-citations test-change-state
 
 # Lint markdown and shell scripts, check that every file and heading the instructions cite exists, and that every registered PreToolUse hook is named in the docs.
 lint: rumdl check-shell check-citations check-hooks-documented
@@ -67,6 +68,12 @@ test-register-hooks:
     #!/usr/bin/env bash
     set -euo pipefail
     uv run python "{{ justfile_directory() }}/scripts/test_register_hooks.py" 2>&1 | sed 's/^/test-register-hooks: /'
+
+# Test the settings that keep the kit's CLAUDE.md out of consumers, against a scratch settings file.
+test-configure-excludes:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    uv run python "{{ justfile_directory() }}/scripts/test_configure_excludes.py" 2>&1 | sed 's/^/test-configure-excludes: /'
 
 # Test the citation check against throwaway repos.
 test-citations:
