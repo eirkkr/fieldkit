@@ -345,13 +345,21 @@ class ParentedChangeTest(ChangeCase):
     def setUp(self) -> None:
         super().setUp()
         self.change["parent"] = {"number": 3, "url": ROADMAP_URL}
-        roadmap = self.issue(3, "Roadmap")
-        roadmap["labels"] = [{"name": "enhancement"}]
+        self.roadmap = self.issue(3, "Roadmap")
+        self.roadmap["labels"] = [{"name": "enhancement"}]
         self.issues[ROADMAP_URL] = self.issues.pop("3")
+        # This repository's #3, which a read by number would take for the roadmap.
+        self.issue(3, "Another change")["labels"] = [{"name": "change"}]
 
     def test_a_change_under_an_issue_that_is_not_a_change_is_reported(self) -> None:
         self.stage(11, 1)
         self.assertEqual(self.rows(), ["#11 stage 1: free"])
+
+    def test_a_parent_change_in_another_repository_is_named_by_its_url(self) -> None:
+        self.roadmap["labels"] = [{"name": "change"}]
+        result = self.run_script()
+        self.assertEqual((result.returncode, result.stdout), (1, ""), result.stderr)
+        self.assertIn(f"#10 is a stage of {ROADMAP_URL}", result.stderr)
 
 
 class UnreadableTest(ChangeCase):
@@ -383,7 +391,12 @@ class UnreadableTest(ChangeCase):
 
     def test_a_stage_given_as_the_change_names_the_change(self) -> None:
         self.stage(11, 1)
-        self.assert_unreadable("#11 is a stage of #10", 11)
+        self.assert_unreadable(f"#11 is a stage of {CHANGE_URL}", 11)
+
+    def test_a_stage_of_a_change_missing_its_label_names_the_parent(self) -> None:
+        self.change["labels"] = []
+        self.stage(11, 1)
+        self.assert_unreadable(f"its parent {CHANGE_URL} is not labelled `change`", 11)
 
     def test_a_failed_read_of_the_parents_labels_prints_no_state(self) -> None:
         self.stage(11, 1)
