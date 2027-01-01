@@ -20,7 +20,7 @@ A change whose brief says `One pull request.` under Stages has no stage issues: 
    ```
 
    It has a parent: read the parent's labels (`gh issue view <parent URL> --json labels`, as `parent` does not give them). Labelled `change`: the issue is a stage; read the parent as the change. Otherwise the issue is the change itself.
-3. Count each comment only as "Who an agent listens to" in `conventions/specs.md` says.
+3. Count each comment only as that section says.
 4. Run `.fieldkit/scripts/change-state.py <n>` (in the kit, the main checkout's `scripts/change-state.py`), `<n>` the change. Who approved, how far the build notes run, which merged stages they owe and each stage's state come from its output, never worked out from comments, branches or pull requests. Non-zero exit: report what it printed, end this skill.
    - `approval: none`: tell the reviewer an admin must post `Plan approved.`, give the command "Asking first, and approval" in `conventions/specs.md` gives, `<n>` filled in, and end this skill.
    - Build notes: the comment at the URL on the `notes` line.
@@ -45,7 +45,7 @@ A stage's state is what its row from step 1.4 reads. A stage *at its gate* reads
 - Stage at its gate, message approves it, sends it back, asks for a review, ends the review or answers a waiting finding: [GATE.md](GATE.md).
 - Stage at its gate, message does none of those: say it is waiting, stop.
 - Stage with no PR yet, message answers a finding listed as waiting on its issue (read each claimed stage with no PR to find it): [GATE.md](GATE.md), "A finding answered".
-- Stage assigned, no open PR, by its row:
+- Stage assigned, no open PR ("A stage's issue" in `conventions/specs-stage.md` says whose it is), by its row:
   1. `building`: ask whether to resume it, unless the message asks for changes to the steps, which go to [STEPS.md](STEPS.md), "Changes to the steps". On a yes, put the session on its branch: `ExitWorktree` `keep` if it entered a worktree, then `EnterWorktree` `path` the branch's worktree (`git worktree list` shows it); with none, make and enter it as "Cutting the branch" does, with `--existing <branch>` in place of the type and description. Then go to step 5, matching the step numbers in `git log` subjects against its steps.
   2. `approved to build`: a message asking for changes to the steps goes to [STEPS.md](STEPS.md), "Changes to the steps", and nothing is built. Else put the session on the branch as state 1 does on a yes, by "Cutting the branch" where it does not exist, then go to step 5.
   3. `waiting for the word to build`: [STEPS.md](STEPS.md).

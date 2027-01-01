@@ -1,15 +1,15 @@
 # Planning a change
 
-What a change's brief holds, and what planning takes. One part of [specs.md](specs.md).
+What a change's brief holds, and what planning takes. It is one part of [specs.md](specs.md).
 
 ## The brief
 
-The change's issue is labelled `change`, and its body is the brief: all the reviewer reads to approve the plan. Each section is a `##` heading with exactly this name, in this order, and an empty one says so:
+The brief is all the reviewer reads to approve the plan. Each heading that "The brief's sections" in [specs.md](specs.md) lists holds what follows, and an empty one says so:
 
 - **Why** - two sentences at most.
 - **What you get** - what is different once the change lands, as its user sees it.
 - **Requirements** - `R1`, `R2`, and so on, each one sentence saying what the software must do, plain to read and exact enough for a test to hold.
-- **Decisions** - a line for each choice the reviewer could have made differently: what was chosen, and over what. One not put to them says `Proposed, not asked.`, and the mark goes once they answer it, even by keeping it. Approval answers every decision as it then stands, and marks left stay as written; one added or changed later is answered only by the reviewer.
+- **Decisions** - a line for each choice the reviewer could have made differently: what was chosen, and over what. One not put to them, or changed without them, says `Proposed, not asked.`, and the mark goes once they answer it, even by keeping it. Approval answers every decision as it then stands, and marks left stay as written; one added or changed later is answered only by the reviewer.
 - **Yours to decide** - what asking could not settle before the brief was written.
 - **Least sure of** - where the plan is likeliest wrong.
 - **Out of scope** - what someone might expect of this change and will not get.

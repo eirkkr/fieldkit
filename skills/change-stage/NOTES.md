@@ -19,7 +19,7 @@ For a change built in stages, `<n>` its issue. Each merge of a stage, however ma
    - Comment on its issue, first line `Changed by stage <k>.`: what has to change and why. That comment already there, from an `OWNER`, `MEMBER` or `COLLABORATOR` author: the stage still has to change, and the run does whatever below is missing.
    - Stage at its gate: comment only, steps and branch untouched. Any other: edit its issue, claimed or not. With `## Steps`, correct the steps the change reaches, a committed step staying as written ("A stage's issue" in `conventions/specs-stage.md`); else its one line.
    - `Steps ready` comment and no pull request: post `Steps ready` again, unless one is already newer than the `Changed by` comment. Posted now or before, close that stage's steps stop as "Changes to the steps" step 4 in [STEPS.md](STEPS.md) does, and carry on here instead of stopping there. No `Steps ready`: post none.
-   - Tell the reviewer now, before the post, which stage, what and why, and propose any change to the brief.
+   - Tell the reviewer now, before the post, which stage, what and why, and propose any change to the brief ("The brief" in `conventions/specs-plan.md`).
 5. Post the next notes on the change's issue as "The build notes" in `conventions/specs-notes.md` says, adding what each stage being added built (its PR body, diff and gate comment), oldest merge first, the second line naming the last stage merged. One line per stage added: `Stage <k>: <what step 3 found, or plan holds>. Has to change: <stages, or none>.` Give the reviewer the same line.
 6. Owed or not, hide every build notes comment still showing but the newest, as "Hiding a comment" in `STOP.md` says, taking each `id` from step 1's first command, run again.
 
