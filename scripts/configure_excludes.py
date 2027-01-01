@@ -14,9 +14,10 @@ import settings_edit
 KEY = "claudeMdExcludes"
 PATTERN = "**/.fieldkit/CLAUDE.md"
 # The setting blocks an import of the file too, and a session says nothing of it.
+# Printed before any question, so it holds whatever the answer.
 WARNING = (
-    "A repo importing @.fieldkit/CLAUDE.md gets none of the shared rules with this set: "
-    "change that line to @.fieldkit/KIT.md"
+    f"Excluding the kit's CLAUDE.md in {KEY} also blocks an import of it. A repo importing "
+    "@.fieldkit/CLAUDE.md would get none of the shared rules: change that line to @.fieldkit/KIT.md"
 )
 
 

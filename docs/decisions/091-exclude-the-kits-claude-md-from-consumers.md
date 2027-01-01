@@ -31,4 +31,5 @@ Alternatives rejected:
 
 - A consumer still importing `@.fieldkit/CLAUDE.md` loses the shared rules once the setting is on. `just install` says so when it adds the pattern, but no session reports it. The line has to be `@.fieldkit/KIT.md` before `just install` is next run on a machine with such a repository. `/kit-reconcile` does not check for this: only repositories set up before ADR 037 can have the old line.
 - The pattern relies on the link being named `.fieldkit`, as the setup steps name it.
+- Only 2.1.358 was tried. The memory documentation says that before 2.1.239 a pattern for a rules file matched only a link's target. It does not say whether `CLAUDE.md` did the same, so an older version might ignore this pattern without saying so.
 - A machine gets the setting only when `just install` is run again.
