@@ -81,7 +81,7 @@ Done when `git branch --show-current` prints the stage's branch name.
 
 ## 5. Build
 
-One step, one commit, through the `push` skill, with the subject and body "Building a stage" in `conventions/specs-stage.md` gives. A fix the reviewer said yes to before the branch was cut is made first. A finding met on the way is handled as `KIT.md`'s "Findings" says ("Building a stage" in `conventions/specs-stage.md` gives an unrelated fix's commit). One that waits for the reviewer is listed in a comment on the stage's issue until the PR opens, then in its body.
+Commit each step through the `push` skill, with the subject and body "Building a stage" in `conventions/specs-stage.md` gives. A fix the reviewer said yes to before the branch was cut is made first. A finding met on the way is handled as `KIT.md`'s "Findings" says ("Building a stage" in `conventions/specs-stage.md` gives an unrelated fix's commit). One that waits for the reviewer is listed in a comment on the stage's issue until the PR opens, then in its body.
 
 A step naming test locations, with `mattpocock-skills:tdd` installed: build it through that skill at those locations, which the word to build confirmed, so ask nothing more.
 
