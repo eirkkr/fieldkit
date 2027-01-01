@@ -19,7 +19,7 @@ A change whose brief says `One pull request.` under Stages has no stage issues: 
    gh issue view <n> --json title,body,comments,assignees,subIssues,parent --jq '<that filter>'
    ```
 
-   It has a parent: it is a stage; read the parent as the change.
+   It has a parent: read the parent's labels (`gh issue view <parent URL> --json labels`, as `parent` does not give them). Labelled `change`: the issue is a stage; read the parent as the change.
 3. Count each comment only as "Who an agent listens to" says.
 4. Run `.fieldkit/scripts/change-state.py <n>` (in the kit, the main checkout's `scripts/change-state.py`), `<n>` the change. Who approved, how far the build notes run, which merged stages they owe and each stage's state come from its output, never worked out from comments, branches or pull requests. Non-zero exit: report what it printed, end this skill.
    - `approval: none`: tell the reviewer an admin must post `Plan approved.`, give the command "Asking first, and approval" gives, `<n>` filled in, and end this skill.

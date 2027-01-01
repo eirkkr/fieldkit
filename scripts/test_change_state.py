@@ -50,6 +50,9 @@ else:
 """
 
 CHANGE = 10
+CHANGE_URL = f"https://github.test/issues/{CHANGE}"
+# In another repository, where its number could be any issue's here.
+ROADMAP_URL = "https://github.test/roadmap/issues/3"
 BRIEF = "## Why\n\nBecause.\n\n## Stages\n\n1. One.\n2. Two.\n"
 
 
@@ -95,6 +98,7 @@ class ChangeCase(unittest.TestCase):
         self.prs: dict[str, dict] = {}
         self.admins = ["owner"]
         self.change = self.issue(CHANGE, "A change", BRIEF)
+        self.change["labels"] = [{"name": "change"}]
 
     def git(self, *args: str, at: pathlib.Path | None = None) -> None:
         subprocess.run(["git", "-C", str(at or self.work), *args], check=True, capture_output=True, env=self.env)
@@ -111,6 +115,7 @@ class ChangeCase(unittest.TestCase):
             "state": "OPEN",
             "stateReason": "",
             "assignees": [],
+            "labels": [],
             "parent": None,
             "subIssues": {"nodes": [], "totalCount": 0},
             "blockedBy": {"nodes": [], "totalCount": 0},
@@ -125,7 +130,7 @@ class ChangeCase(unittest.TestCase):
         if branch:
             body += f"\n## Steps\n\n1. Do it.\n\n## Branch\n\n`{branch}`\n"
         record = self.issue(number, f"Stage {k} - Part {k}", body)
-        record["parent"] = {"number": CHANGE}
+        record["parent"] = {"number": CHANGE, "url": CHANGE_URL}
         record["comments"] = list(comments)
         if assigned:
             record["assignees"] = [{"login": "bot"}]
@@ -146,7 +151,9 @@ class ChangeCase(unittest.TestCase):
             closes["closedByPullRequestsReferences"].append({"number": number, "url": url})
 
     def run_script(self, number: int = CHANGE) -> subprocess.CompletedProcess[str]:
-        data = {"issues": self.issues, "prs": self.prs, "admins": self.admins}
+        # `gh issue view` takes a URL as well as a number.
+        issues = {**self.issues, CHANGE_URL: self.change}
+        data = {"issues": issues, "prs": self.prs, "admins": self.admins}
         (self.root / "gh.json").write_text(json.dumps(data))
         return subprocess.run([str(SCRIPT), str(number)], cwd=self.work, capture_output=True, text=True, env=self.env)
 
@@ -334,6 +341,19 @@ class ChangedFlagTest(ChangeCase):
         self.assertEqual(self.row_for(), "#11 stage 1: steps unfinished")
 
 
+class ParentedChangeTest(ChangeCase):
+    def setUp(self) -> None:
+        super().setUp()
+        self.change["parent"] = {"number": 3, "url": ROADMAP_URL}
+        roadmap = self.issue(3, "Roadmap")
+        roadmap["labels"] = [{"name": "enhancement"}]
+        self.issues[ROADMAP_URL] = self.issues.pop("3")
+
+    def test_a_change_under_an_issue_that_is_not_a_change_is_reported(self) -> None:
+        self.stage(11, 1)
+        self.assertEqual(self.rows(), ["#11 stage 1: free"])
+
+
 class UnreadableTest(ChangeCase):
     def assert_unreadable(self, expected: str, number: int = CHANGE) -> None:
         result = self.run_script(number)
@@ -364,6 +384,11 @@ class UnreadableTest(ChangeCase):
     def test_a_stage_given_as_the_change_names_the_change(self) -> None:
         self.stage(11, 1)
         self.assert_unreadable("#11 is a stage of #10", 11)
+
+    def test_a_failed_read_of_the_parents_labels_prints_no_state(self) -> None:
+        self.stage(11, 1)
+        self.env["FAKE_GH_FAILS"] = f"issue view {CHANGE_URL}"
+        self.assert_unreadable("`gh issue view` failed", 11)
 
     def test_an_issue_that_is_not_a_change_is_refused(self) -> None:
         self.issue(12, "A bug", "## Steps to reproduce\n\nRun it.\n")
