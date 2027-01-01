@@ -26,3 +26,5 @@ Rejected:
 - A skill now relies on the run having read `specs.md` for a definition or a filter it no longer repeats.
 - `specs.md` cites three skill files: for how a stop closes, what happens to a later stage after a merge, and how the final review is run.
 - `just lint` checks that each cited heading exists. It does not check a citation by step or state number, or that a rule is written only once.
+
+> Amended by [092](092-split-the-specs-convention.md): `conventions/specs.md` is five files. One home for each rule holds across them, and the ones that cite skill files are `specs-stage.md` and `specs-review.md`.

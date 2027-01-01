@@ -95,3 +95,4 @@ Lightweight architecture decision records (ADRs) for non-obvious design choices.
 | 089 | [A script says where a change stands](089-a-script-says-where-a-change-stands.md) | Accepted |
 | 090 | [Split the gate file, and give each change rule one home](090-split-the-gate-file-and-give-each-rule-one-home.md) | Accepted |
 | 091 | [Exclude the kit's CLAUDE.md from consumer sessions](091-exclude-the-kits-claude-md-from-consumers.md) | Accepted |
+| 092 | [Split the specs convention by the part of a change](092-split-the-specs-convention.md) | Accepted |

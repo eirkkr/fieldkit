@@ -40,3 +40,5 @@ Starting unasked costs more than tokens:
 > [086](086-drop-the-stage-record.md) drops the per-stage record, so the gate's file no longer holds "Writing the record".
 >
 > Amended by [090](090-split-the-gate-file-and-give-each-rule-one-home.md): "Sizing a suggestion" and "Posting the build notes" leave the gate's file, for `STOP.md` and `NOTES.md`, so a run that is building no longer meets the steps after approval.
+>
+> Amended by [092](092-split-the-specs-convention.md): the rule is in `conventions/specs-stage.md`, "Building a stage".
