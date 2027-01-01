@@ -13,6 +13,6 @@ When they ask for it:
 3. Re-read every issue the change cites in code, comments and docs: open, and about the thing cited.
 4. Reproduce each finding, then triage: one more stage to fix it, an issue to file, or rejected with the reason.
 5. Post the findings comment on the change's issue ("The final review" in `conventions/specs-review.md`).
-6. Tell the reviewer the counts of every final review round ("Review", "Counts" in `conventions/specs-review.md`), and each stage proposed and issue to file, or that there is nothing left. On their yes to a stage, add it to the brief with its comment and create its sub-issue. Nothing left: ask whether to close the change, and close it on their yes.
+6. Tell the reviewer the counts of every final review round ("Review", "Counts" in `conventions/specs-review.md`), and each stage proposed and issue to file, or that there is nothing left. On their yes to a stage, add it to the brief with its comment ("The brief" in `conventions/specs-plan.md`) and create its sub-issue ("A stage's issue" in `conventions/specs-stage.md`). Nothing left: ask whether to close the change, and close it on their yes.
 
 Done when every requirement in the brief has been reported as met with a named test, or as a finding, and the reviewer has the counts and has been asked.

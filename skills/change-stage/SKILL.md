@@ -88,7 +88,7 @@ A step naming test locations, with `mattpocock-skills:tdd` installed: build it t
 - A further location the build finds a step needs is one the reviewer has not seen: that whole step takes its `Done when` as its check instead, named under **Changed from the plan**. Tests already written at confirmed locations stay.
 - No location, or no plugin: `Done when` is the check. No departure, so not listed.
 
-A step that cannot be verified, or shows the plan is wrong: stop, tell the reviewer.
+A step that cannot be verified, or shows the plan is wrong: stop, tell the reviewer. A step that settles an assumption the build notes list: "The build notes" in `conventions/specs-notes.md` says what may be kept and posted.
 
 Done when every step has a commit, its `Done when` checked, and the repo's full check passes.
 

@@ -8,7 +8,7 @@ A word to build in the same message as changes to the steps is not taken, as the
 
 ## A step review
 
-1. Run it at the agent and effort proposed or the reviewer's change ("Sizing a suggestion" in `STOP.md`). Give it the stage's steps, the brief, the notes, `conventions/specs.md` and the repository, and ask for (or run the skill the reviewer named):
+1. Run it at the agent and effort proposed or the reviewer's change ("Sizing a suggestion" in `STOP.md`). Give it the stage's steps, the brief, the notes, `conventions/specs.md`, `conventions/specs-stage.md` and the repository, and ask for (or run the skill the reviewer named):
    - each `Done when` that running or looking at something could not check;
    - each step that breaks the stage rules ("Stages" and "A stage's issue" in `conventions/specs-stage.md`);
    - anything a builder from the steps alone would have to guess.

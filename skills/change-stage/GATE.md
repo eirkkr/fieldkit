@@ -63,7 +63,7 @@ Done when the ending is a comment on the PR and the Review line carries it. A ru
 
 Any clear yes is approval, and the word to merge, save where `SKILL.md` step 2 asks what was meant, and for a stage "The stop" in `NOTES.md` holds. Findings still waiting do not stop the merge; name them again once it has happened. An ending that comes with it ("looks good, no review needed") goes first ("A review ended").
 
-1. Write down what the gate decided ("What is said at a gate" in `conventions/specs-stage.md`): in the PR's gate comment ("One comment, edited in place" in `STOP.md`); in the brief with its comment if the plan changed; in an ADR committed to the stage's branch if it outlasts the change. Rewrite the PR body's Review line from the comments ("The PR body" in `conventions/specs-stage.md`), so that a run that died after an ending still records it.
+1. Write down what the gate decided ("What is said at a gate" in `conventions/specs-stage.md`): in the PR's gate comment ("One comment, edited in place" in `STOP.md`); in the brief with its comment if the plan changed ("The brief" in `conventions/specs-plan.md`; where that alters the build notes, "The build notes" in `conventions/specs-notes.md`); in an ADR committed to the stage's branch if it outlasts the change. Rewrite the PR body's Review line from the comments ("The PR body" in `conventions/specs-stage.md`), so that a run that died after an ending still records it.
 2. File the issues the reviewer said yes to.
 3. Merge through the `merge` skill. The approval survives one push, step 1's ADR commit, and the approved sha is the head it leaves; a fix the reviewer asked for is not that push. A finding met now is handled as the `merge` skill says. `merge` stops without merging: stop.
 
@@ -73,7 +73,7 @@ Change built in stages, carry on:
 
 4. Run "Posting the build notes" in `NOTES.md`: it posts what `merge` did not, and nothing where `merge` posted them.
 5. Run the state script again (`SKILL.md` step 1.4): its `notes` line should count one showing. More than one, where a hide was refused, is no reason to stop.
-6. Report the stage has merged. Something under the brief's Not yet specified can now be said in a line: propose it as a stage; on the reviewer's yes, add it to the brief with its comment and create its sub-issue.
+6. Report the stage has merged. Something under the brief's Not yet specified can now be said in a line: propose it as a stage; on the reviewer's yes, add it to the brief with its comment ("The brief" in `conventions/specs-plan.md`) and create its sub-issue ("A stage's issue" in `conventions/specs-stage.md`).
 7. That was the last stage: go on to [FINAL-REVIEW.md](FINAL-REVIEW.md), which offers the final review and takes the answer.
 
 Then stop, unless the approval also asked for the next stage and no posting in this run, `merge`'s included, set "The stop" of `NOTES.md`: then start again at `SKILL.md` step 1, which takes that stage up to its steps. The build waits for the word to build (`STEPS.md`).

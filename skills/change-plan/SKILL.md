@@ -36,6 +36,7 @@ Done when every question has the reviewer's answer, or their word that it stays 
 
 Write the brief ("The brief" in `conventions/specs-plan.md`) for the reviewer, in plain words, and the first build notes ("The build notes" in `conventions/specs-notes.md`) for the next agent. As you write, check each claim they, or a priced plan's steps, make about existing code against that code, and settle before publishing each assumption that can be settled now ("The build notes" in `conventions/specs-notes.md`). A result that raises a question only the reviewer can decide goes back to step 2. Run the plan past "What a plan tends to miss" in `conventions/specs-plan.md`.
 
+- Divide the work into stages as "Stages" in `conventions/specs-stage.md` says.
 - A change fitting one pull request says so under Stages, with no stage lines.
 - A plan priced to decide also has every stage's steps, as "A stage's issue" in `conventions/specs-stage.md` gives them, ready for its sub-issues.
 - An existing issue asking for the change stays as is; the brief names it.
