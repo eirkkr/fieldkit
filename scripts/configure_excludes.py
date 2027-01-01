@@ -13,6 +13,11 @@ import settings_edit
 
 KEY = "claudeMdExcludes"
 PATTERN = "**/.fieldkit/CLAUDE.md"
+# The setting blocks an import of the file too, and a session says nothing of it.
+WARNING = (
+    "A repo importing @.fieldkit/CLAUDE.md gets none of the shared rules with this set: "
+    "change that line to @.fieldkit/KIT.md"
+)
 
 
 def main() -> None:
@@ -23,10 +28,11 @@ def main() -> None:
         print(f"{KEY} already excludes the kit's CLAUDE.md in ~/.claude/settings.json, no change")
         return
 
-    message = f"Added the kit's CLAUDE.md to {KEY} in ~/.claude/settings.json"
+    print(WARNING)
     # Filling a missing or null key, or adding to a list, replaces nothing.
     if held is None or isinstance(held, list):
-        settings_edit.create({**data, KEY: [*(held or []), PATTERN]}, message)
+        settings_edit.write({**data, KEY: [*(held or []), PATTERN]})
+        print(f"Added the kit's CLAUDE.md to {KEY} in ~/.claude/settings.json")
         return
 
     settings_edit.confirm_and_write(

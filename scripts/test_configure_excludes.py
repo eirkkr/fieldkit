@@ -18,6 +18,8 @@ import configure_excludes
 import settings_edit
 
 PATTERN = "**/.fieldkit/CLAUDE.md"
+# The line telling a consumer on the old import what to change it to.
+WARNING = "change that line to @.fieldkit/KIT.md"
 
 
 class ConfigureExcludesTest(unittest.TestCase):
@@ -47,7 +49,7 @@ class ConfigureExcludesTest(unittest.TestCase):
         return json.loads(self.settings.read_text(encoding="utf-8"))
 
     def test_a_missing_file_is_created_with_the_pattern(self) -> None:
-        self.configure()
+        self.assertIn(WARNING, self.configure())
         self.assertEqual(self.written(), {"claudeMdExcludes": [PATTERN]})
 
     def test_a_missing_or_null_key_is_filled_and_other_settings_kept(self) -> None:
@@ -59,17 +61,21 @@ class ConfigureExcludesTest(unittest.TestCase):
 
     def test_the_users_own_entries_stay_ahead_of_the_pattern(self) -> None:
         self.seed({"claudeMdExcludes": ["**/vendor/CLAUDE.md"]})
-        self.configure()
+        self.assertIn(WARNING, self.configure())
         self.assertEqual(self.written(), {"claudeMdExcludes": ["**/vendor/CLAUDE.md", PATTERN]})
 
     def test_a_list_already_holding_the_pattern_is_left_alone(self) -> None:
         text = self.seed({"claudeMdExcludes": [PATTERN, "**/vendor/CLAUDE.md"]})
-        self.assertIn("no change", self.configure())
+        out = self.configure()
+        self.assertIn("no change", out)
+        self.assertNotIn(WARNING, out)
         self.assertEqual(self.settings.read_text(encoding="utf-8"), text)
 
     def test_a_value_that_is_not_a_list_is_replaced_only_on_a_yes(self) -> None:
         text = self.seed({"claudeMdExcludes": "**/vendor/CLAUDE.md"})
-        self.assertIn("Skipped", self.configure(reply="n"))
+        out = self.configure(reply="n")
+        self.assertIn("Skipped", out)
+        self.assertIn(WARNING, out)
         self.assertEqual(self.settings.read_text(encoding="utf-8"), text)
         self.configure(reply="y")
         self.assertEqual(self.written(), {"claudeMdExcludes": [PATTERN]})
