@@ -21,3 +21,5 @@ Alternatives rejected:
 - A reconcile can now produce a fix with an empty commit range: the references are checked whatever the range says, so a run that reviews no new kit commits may still change a path. The marker bump still happens either way.
 - The wider sweep can turn up `.fieldkit/...` paths in human-facing docs. Those are corrected as paths; the reconcile still leaves human tooling itself alone.
 - The check knows the kit's current layout only through the checkout it is reading, so a reference that resolves is not proof the target still says what the repo assumed - that remains the audit's job.
+
+*[091](091-exclude-the-kits-claude-md-from-consumers.md) corrects the example above: the rename did not invalidate the old line. It still resolves, since the kit's `CLAUDE.md` exists and imports `KIT.md`, so a check that references resolve passes it.*
