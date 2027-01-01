@@ -79,6 +79,16 @@ def linked(connection: dict, what: str) -> list[dict]:
     return connection["nodes"]
 
 
+def stage_of(issue: dict) -> str | None:
+    """The URL of the change this issue is a stage of: its parent, where that is labelled `change`."""
+    parent = issue["parent"]
+    if not parent:
+        return None
+    # By URL: a parent can be in another repository, where its number is another's.
+    labels = view(parent["url"], "labels")["labels"]
+    return parent["url"] if any(label["name"] == "change" for label in labels) else None
+
+
 def stage_number(issue: dict) -> int:
     found = re.match(r"Stage (\d+)\b", issue["title"])
     if not found:
@@ -249,10 +259,15 @@ ISSUE_FIELDS = "number,createdAt,title,body,state,stateReason,assignees,blockedB
 
 def report(number: int) -> list[str]:
     change = view(number, f"{ISSUE_FIELDS},parent,subIssues")
-    if change["parent"]:
-        raise Unreadable(f"#{number} is a stage of #{change['parent']['number']}: run this on the change")
+    above = stage_of(change)
+    if above:
+        raise Unreadable(f"#{number} is a stage of {above}: run this on the change")
     if not re.search(r"^## Stages\s*$", change["body"], re.MULTILINE):
-        raise Unreadable(f"#{number} is not a change: its body has no `## Stages` heading")
+        reason = f"#{number} is not a change: its body has no `## Stages` heading"
+        if change["parent"]:
+            # A stage, if the change above it has only lost its label.
+            reason += f", and its parent {change['parent']['url']} is not labelled `change`"
+        raise Unreadable(reason)
     # Every branch, whatever the clone was set to fetch, and no ref of one since deleted.
     run("git", "fetch", "--quiet", "--prune", "origin", "+refs/heads/*:refs/remotes/origin/*")
     notes, through, posted = build_notes(change)
