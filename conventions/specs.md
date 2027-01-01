@@ -1,6 +1,6 @@
 # Planning and building a change
 
-A change is planned, built and reviewed on GitHub: an issue holds the plan, and each stage is a sub-issue closed by one pull request. Nothing about it goes in the repository's files ([ADR 054](../docs/decisions/054-a-change-is-an-issue.md)). This file holds what belongs to no one part, and "Where the rest is" lists the parts.
+A change is planned, built and reviewed on GitHub: an issue holds the plan, and each stage is a sub-issue closed by one pull request. Nothing about it goes in the repository's files ([ADR 054](../docs/decisions/054-a-change-is-an-issue.md)). This file holds what applies to every part, and "Where the rest is" lists the parts.
 
 ## Plugin skills
 
@@ -24,7 +24,7 @@ The change's issue is labelled `change`, and its body is the brief, with these `
 
 - Approval is the reviewer saying yes with no conditions; anything less asks for changes. It is recorded as a comment on the issue whose first line is `Plan approved.`, and a change is built once it has that comment.
 - The comment counts only from an author with admin permission on the repository: `gh api repos/{owner}/{repo}/collaborators/<author login>/permission -q .permission` prints `admin`. `maintain` and lower roles do not count, so the bot account's comment never does, as `bot-account.md` gives it Write.
-- An agent without admin gives the reviewer this command, `<n>` the plan's issue:
+- An agent without admin gives the reviewer this command, where `<n>` is the plan's issue number:
 
   ```bash
   gh issue comment <n> --body "Plan approved."
@@ -45,7 +45,7 @@ A read of a change's or a stage's comments leaves out `## Record` comments and h
 
 ## Where the rest is
 
-- "The brief", "Planning to decide, not only to build" and "What a plan tends to miss" in [specs-plan.md](specs-plan.md).
-- "The build notes" in [specs-notes.md](specs-notes.md).
-- "Stages", "A stage's issue", "Building a stage", "The PR body" and "What is said at a gate" in [specs-stage.md](specs-stage.md).
-- "Review", "The final review" and "How an ending is written" in [specs-review.md](specs-review.md).
+- To plan, or to write or edit a brief: "The brief", "Planning to decide, not only to build" and "What a plan tends to miss" in [specs-plan.md](specs-plan.md).
+- To write or post build notes: "The build notes" in [specs-notes.md](specs-notes.md).
+- To work on a stage, its issue or its pull request: "Stages", "A stage's issue", "Building a stage", "The PR body" and "What is said at a gate" in [specs-stage.md](specs-stage.md).
+- To review, or to end the reviews: "Review", "The final review" and "How an ending is written" in [specs-review.md](specs-review.md).

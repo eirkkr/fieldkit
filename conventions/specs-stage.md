@@ -1,6 +1,6 @@
 # A change's stages
 
-What a stage, its issue and its pull request contain. One part of [specs.md](specs.md).
+What a stage, its issue and its pull request contain. It is one part of [specs.md](specs.md).
 
 ## Stages
 
@@ -11,7 +11,7 @@ A stage is the smallest part of a larger change that leaves the default branch g
 - **One idea.** The reviewer can say what the stage did in a sentence.
 - **Three to six steps, eight at the most.** When the choice is open, split: a smaller stage is a cheaper review.
 - **Walking skeleton first.** Get the whole thing running end to end, on stubs where it must, before deepening any part. A stage that tests a risky assumption comes early, while changing course is cheap.
-- **Independently mergeable.** Anything half-built when the stage ends is complete to the user or unreachable. Cheapest first:
+- **Independently mergeable.** Anything half-built when the stage ends is complete to the user or unreachable. There are three ways, cheapest first:
   - **Not wired up.** Built and tested, but nothing reaches it (a route not registered, a command in no group, a function with no caller): nothing to clean up.
   - **Behind a flag.** Off until a later stage switches it on, and removed by a step in the stage that finishes the work.
   - **Beside the old path.** Build the replacement alongside and swap in one stage.

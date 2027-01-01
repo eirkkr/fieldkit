@@ -2,7 +2,7 @@
 
 ## Decision
 
-The specs convention is five files, flat in `conventions/`. `specs.md` holds what belongs to no one part of a change and an index of the rest. `specs-plan.md` holds the brief and what planning takes, `specs-notes.md` the build notes, `specs-stage.md` stages, their issues and their pull requests, and `specs-review.md` reviews and how an ending of them is written.
+The specs convention is five files, flat in `conventions/`. `specs.md` holds what applies to every part of a change, and an index of the rest. `specs-plan.md` holds the brief and what planning takes, `specs-notes.md` the build notes, `specs-stage.md` stages, their issues and their pull requests, and `specs-review.md` reviews and how an ending of them is written.
 
 A run opens one of these files only where a line it reads sends it there, so each citation names its file.
 
@@ -25,5 +25,5 @@ Rejected:
 
 ## Consequences
 
-- A run that builds, merges or pushes loads less. A planning run reaches every file and gains little. The figures are on [stage 6's issue](https://github.com/eirkkr/fieldkit/issues/292).
+- Most stage runs, a merge of a stage, the final review, and `/push` or `/pr` on a change's pull request load less. A planning run and a gate approval that edits the brief load about the same or slightly more, and merging or pushing an ordinary pull request is unchanged. The figures are on [stage 6's issue](https://github.com/eirkkr/fieldkit/issues/292).
 - A rule that no line sends a run to is not read by that run. `just lint` checks that each cited heading exists, not that every run is sent to the rules it acts on, so a new rule or route needs that checked by hand.
