@@ -288,13 +288,13 @@ class CitedBesideTest(CitationCase):
 
     def test_a_heading_renamed_while_a_lead_in_of_its_text_remains_fails(self) -> None:
         self.assert_fails(
-            {"KIT.md": 'See "Review" in `specs.md`.\n', "conventions/specs.md": "- **Review** - a line.\n"},
-            '"Review", which conventions/specs.md does not hold',
+            {"KIT.md": 'See "Review" in `specs-stage.md`.\n', "conventions/specs-stage.md": "- **Review** - a line.\n"},
+            '"Review", which conventions/specs-stage.md does not hold',
         )
 
     def test_a_heading_beside_a_listed_lead_in_of_its_text_passes(self) -> None:
         self.assert_passes(
-            {"KIT.md": 'See "Review" in `specs.md`.\n', "conventions/specs.md": "## Review\n\n- **Review** - a.\n"}
+            {"KIT.md": 'See "Review" in `specs-stage.md`.\n', "conventions/specs-stage.md": "## Review\n\n- **Review** - a.\n"}
         )
 
     def test_a_cited_name_held_as_a_heading_and_an_unlisted_lead_in_fails(self) -> None:

@@ -6,29 +6,29 @@ argument-hint: "[the change's issue, or a stage's]"
 
 # Build a stage of a change
 
-One run is one stage, ending at its steps stop or its gate. Forms for what is written here are in `conventions/specs.md`, under the heading each step names. `$ARGUMENTS`, if given, names the change or the stage.
+One run is one stage, ending at its steps stop or its gate. `$ARGUMENTS`, if given, names the change or the stage.
 
 A change whose brief says `One pull request.` under Stages has no stage issues: wherever a step says *the stage*, read the change itself. Its issue is the one claimed, and its steps go in a comment on it.
 
 ## 1. Read the change
 
 1. Find it: the issue named, whatever its labels, else `gh issue list --label change --state open`. Several and none named, or none found: ask.
-2. Read it through the filter "Who an agent listens to" gives:
+2. Read it through the filter "Who an agent listens to" in `conventions/specs.md` gives:
 
    ```sh
    gh issue view <n> --json title,body,comments,assignees,subIssues,parent --jq '<that filter>'
    ```
 
    It has a parent: read the parent's labels (`gh issue view <parent URL> --json labels`, as `parent` does not give them). Labelled `change`: the issue is a stage; read the parent as the change. Otherwise the issue is the change itself.
-3. Count each comment only as "Who an agent listens to" says.
+3. Count each comment only as "Who an agent listens to" in `conventions/specs.md` says.
 4. Run `.fieldkit/scripts/change-state.py <n>` (in the kit, the main checkout's `scripts/change-state.py`), `<n>` the change. Who approved, how far the build notes run, which merged stages they owe and each stage's state come from its output, never worked out from comments, branches or pull requests. Non-zero exit: report what it printed, end this skill.
-   - `approval: none`: tell the reviewer an admin must post `Plan approved.`, give the command "Asking first, and approval" gives, `<n>` filled in, and end this skill.
+   - `approval: none`: tell the reviewer an admin must post `Plan approved.`, give the command "Asking first, and approval" in `conventions/specs.md` gives, `<n>` filled in, and end this skill.
    - Build notes: the comment at the URL on the `notes` line.
 5. Read a stage's issue only once step 2 or 3 picks it: `gh issue view <stage> --json title,body,state,assignees,blockedBy,comments`, filtered as in 2.
 
 Done when each of these holds, or the reviewer has been told which does not and this skill ends:
 
-- the body has every `##` heading "The brief" lists, by name;
+- the body has every `##` heading "The brief's sections" in `conventions/specs.md` lists, by name;
 - its requirements are numbered, each named by a stage line or under Not yet specified, unless Stages says `One pull request.`;
 - the script names an approver and showing build notes;
 - it gives a row for each stage the brief lists;
@@ -62,7 +62,7 @@ Done when the stage is assigned to you.
 ## 4. Plan it
 
 1. Re-read the brief and notes against the repository as it now is. Where the stage's row says `changed <URL>`, or the notes name a change for it: tell the reviewer, then carry on. Notes out of date: the steps follow the repository, and the next notes say so. Brief wrong: stop, tell the reviewer.
-2. Write the stage's steps, with their test locations, and its branch name, as "A stage's issue" says. Stage's issue already has `## Steps`: correct them against the repository instead, adding test locations they lack, and comment on the stage's issue what changed.
+2. Write the stage's steps, with their test locations, and its branch name, as "A stage's issue" in `conventions/specs-stage.md` says. Stage's issue already has `## Steps`: correct them against the repository instead, adding test locations they lack, and comment on the stage's issue what changed.
 3. Comment `Steps ready` on the stage's issue, close the stop as "Changes to the steps" step 4 in [STEPS.md](STEPS.md) does, and stop. A word to build in this run's message is not taken: say so. An ending in the message is posted first ("A decline" in [STEPS.md](STEPS.md)). This run never cuts the branch.
 
 Done when every step has a `Done when` that running or looking at something can check, and `Steps ready` is posted.
@@ -81,7 +81,7 @@ Done when `git branch --show-current` prints the stage's branch name.
 
 ## 5. Build
 
-One step, one commit, through the `push` skill, with the subject and body "Building a stage" gives. A fix the reviewer said yes to before the branch was cut is made first. A finding met on the way is handled as `KIT.md`'s "Findings" says ("Building a stage" gives an unrelated fix's commit). One that waits for the reviewer is listed in a comment on the stage's issue until the PR opens, then in its body.
+One step, one commit, through the `push` skill, with the subject and body "Building a stage" in `conventions/specs-stage.md` gives. A fix the reviewer said yes to before the branch was cut is made first. A finding met on the way is handled as `KIT.md`'s "Findings" says ("Building a stage" in `conventions/specs-stage.md` gives an unrelated fix's commit). One that waits for the reviewer is listed in a comment on the stage's issue until the PR opens, then in its body.
 
 A step naming test locations, with `mattpocock-skills:tdd` installed: build it through that skill at those locations, which the word to build confirmed, so ask nothing more.
 
@@ -96,9 +96,9 @@ Done when every step has a commit, its `Done when` checked, and the repo's full 
 
 First run the state script again (step 1.4). Where the stage's row says `changed <URL>`, a merged stage has changed this one since its steps were approved: stop, tell the reviewer, and open no pull request.
 
-1. Open through the `pr` skill, body as "The PR body" gives it, with `Review: Not run.`
+1. Open through the `pr` skill, body as "The PR body" in `conventions/specs-stage.md` gives it, with `Review: Not run.`
 2. `gh pr checks --watch`; fix a red check.
 3. Show the reviewer the PR body and its URL.
-4. Close the stop ("Closing a stop" in `STOP.md`): each review worth running ("Review") applies. In the same message, report what was fixed outside the steps, and each finding waiting, with what you propose and why.
+4. Close the stop ("Closing a stop" in `STOP.md`): each review worth running ("Review" in `conventions/specs-review.md`) applies. In the same message, report what was fixed outside the steps, and each finding waiting, with what you propose and why.
 
 The reviewer's answer is the next step; [GATE.md](GATE.md) handles it.

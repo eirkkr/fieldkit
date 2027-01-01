@@ -1,14 +1,14 @@
 # Suggestions and comments at a stop
 
-Taken wherever a run suggests a review, edits a comment in place or hides one. Forms are in `conventions/specs.md`, under the headings named.
+Taken wherever a run suggests a review, edits a comment in place or hides one.
 
 ## Closing a stop
 
 A stop is where a run ends its turn for the reviewer: a plan published or awaiting its answer, a stage's steps or a stage waiting, a PR at its gate or just opened, and a fix made after any of them. To close one:
 
 1. Say what has not been reviewed.
-2. Look for this stop's newest ending comment ("What is said at a gate"). Where one governs, suggest nothing.
-3. Else name each review that applies, as "Sizing a suggestion" gives, its reason drawn from what changed, or say in one line that none is. The step that cites this says which apply. Where it does not: each worth running ("Review") where none has run at this stop, else what "After a fix" gives.
+2. Look for this stop's newest ending comment ("How an ending is written" in `conventions/specs-review.md`). Where one governs, suggest nothing.
+3. Else name each review that applies, as "Sizing a suggestion" gives, its reason drawn from what changed, or say in one line that none is. The step that cites this says which apply. Where it does not: each worth running ("Review" in `conventions/specs-review.md`) where none has run at this stop, else what "After a fix" in `conventions/specs-review.md` gives.
 4. Stop.
 
 ## An ending with another ask
